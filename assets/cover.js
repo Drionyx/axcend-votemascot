@@ -1,3 +1,5 @@
+import {championName} from './champion-names.js';
+import {tr} from './language.js';
 import {animate, reducedMotion} from './motion.js';
 import {session} from './client.js';
 
@@ -65,14 +67,14 @@ function changeCover() {
     names.push(name);
   }
   firstCover = false;
-  art.setAttribute('aria-label', names.join(' · '));
+  art.setAttribute('aria-label', names.map(championName).join(' · '));
   lastNames = names;
   session.setItem('woofia_cover', names.join('|'));
 }
 function schedule() {
   clearInterval(timer);
   if (!paused && !document.hidden) timer = setInterval(changeCover, 9000);
-  pause.setAttribute('aria-label', paused ? 'Reproducir portada' : 'Pausar portada');
+  pause.setAttribute('aria-label', paused ? tr("Reproducir portada") : tr("Pausar portada"));
   pause.title = pause.getAttribute('aria-label');
   pause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
 }

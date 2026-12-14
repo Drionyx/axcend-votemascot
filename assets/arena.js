@@ -1,3 +1,5 @@
+import {championName, matchesChampion, paintChampionName} from './champion-names.js';
+import {tr, local, quantity} from './language.js';
 import {animate, presentAward, stopWatchingAward, reducedMotion, updateMedals} from './motion.js';
 import {preferences, session, pinDigest} from "./client.js";
 import {db, safeHTML, escapeHTML, roundUnavailable, reportConfig} from "./common.js";
@@ -5,7 +7,7 @@ import {roster as PERSONAJES, normalized, roundId, now, watchTime, participate, 
 import {ref, runTransaction, get, onValue, push} from "./vendor/firebase-database.js";
 import {certificateName, certificateSize} from './shadow-achievement.js';
 import {setShadowAccount, setShadowRound, shadowMarks, hasBoyFriend} from './shadow.js';
-import {setThemeAccount} from "./themes.js";
+import {setThemeAccount,clearAccountTheme} from "./themes.js";
 import "./cover.js";
 import {renderClock} from "./clock.js";
 watchTime(db);
@@ -39,6 +41,7 @@ watchTime(db);
   let accionModal = "votar";
   let usernameActual = "";
   let usernameOriginalActual = "";
+  let unsubscribeAccount = null;
   let unsubscribeVotanteActual = null;
   let unsubscribeRescatadorActual = null;
   let appInicializada = false;
@@ -177,7 +180,7 @@ watchTime(db);
   }
   function coincideBusqueda(nombreNorm, q) {
     if (!q) return true;
-    if (nombreNorm.includes(q)) return true;
+    if (nombreNorm.includes(q) || matchesChampion(nombreNorm, q)) return true;
     if (q.length < 3) return false;
     const palabras = nombreNorm.split(/[\s_]+/).filter(Boolean);
     const threshold = q.length <= 4 ? 1 : q.length <= 6 ? 2 : 3;
@@ -215,7 +218,7 @@ watchTime(db);
       if (current?.pin_hash) return;
       return {...current,nombreOriginal:current?.nombreOriginal || original,pin_hash:hash,creado:current?.creado || now()};
     },{applyLocally:false});
-    if (!tx.committed) throw Error('Este usuario ya tiene PIN. Volvé e ingresá con tu clave.');
+    if (!tx.committed) throw Error(tr("Este usuario ya tiene PIN. Volvé e ingresá con tu clave."));
   }
 
   async function verificarPin(normalized, pin) {
@@ -230,11 +233,11 @@ watchTime(db);
     const hash = await pinDigest(nuevo);
     await get(ref(db,'usuarios/'+user));
     const tx = await runTransaction(ref(db,'usuarios/'+user), current => {
-      if (!current && previous) return null; // Le permite al servidor reenviar el valor vigente en un reintento.
+      if (!current) return;
       if ((current?.pin_hash || null) !== previous) return;
       return {...current,nombreOriginal:current?.nombreOriginal || original,pin_hash:hash};
     },{applyLocally:false});
-    if (!tx.committed) throw Error('El PIN actual cambió. Volvé a ingresar.');
+    if (!tx.committed) throw Error(tr("El PIN actual cambió. Volvé a ingresar."));
   }
 
   function mostrarLoginModal() {
@@ -276,11 +279,11 @@ watchTime(db);
   async function continuarLogin() {
     const original = document.getElementById("inputUsername").value.trim();
     const msg = document.getElementById("loginMsg1");
-    if (original.length < 2) { msg.textContent = "El nombre debe tener al menos 2 caracteres."; msg.className = "lm-msg"; return; }
+    if (original.length < 2) { msg.textContent = tr("El nombre debe tener al menos 2 caracteres."); msg.className = "lm-msg"; return; }
     const normalized = normalizarNombre(original);
-    if (normalized.length < 2) { msg.textContent = "El nombre contiene caracteres no válidos."; msg.className = "lm-msg"; return; }
-    if (roundUnavailable) { msg.textContent = "Necesitás conexión con la ronda para ingresar."; msg.className = "lm-msg"; return; }
-    msg.textContent = "Verificando..."; msg.className = "lm-msg loading";
+    if (normalized.length < 2) { msg.textContent = tr("El nombre contiene caracteres no válidos."); msg.className = "lm-msg"; return; }
+    if (roundUnavailable) { msg.textContent = tr("Necesitás conexión con la ronda para ingresar."); msg.className = "lm-msg"; return; }
+    msg.textContent = tr("Verificando..."); msg.className = "lm-msg loading";
 
     try {
       const user = await obtenerUsuario(normalized);
@@ -301,9 +304,9 @@ watchTime(db);
         document.getElementById("loginStep2Create").style.display = "block";
         const desc = document.getElementById("createDesc");
         if (legacy) {
-          desc.innerHTML = safeHTML(`Bienvenido de vuelta, <strong>${escapeHTML(original)}</strong>. Por seguridad, ahora necesitás <strong>crear un PIN</strong> (4-8 dígitos) para proteger tu cuenta.`);
+          desc.innerHTML = safeHTML(`${tr("Bienvenido de vuelta, <strong>")}${escapeHTML(original)}${tr("</strong>. Por seguridad, ahora necesitás <strong>crear un PIN</strong> (4-8 dígitos) para proteger tu cuenta.")}`);
         } else {
-          desc.innerHTML = safeHTML(`¡Hola, <strong>${escapeHTML(original)}</strong>! Elegí un <strong>PIN de 4-8 dígitos</strong> para proteger tu cuenta y votar.`);
+          desc.innerHTML = safeHTML(`${tr("¡Hola, <strong>")}${escapeHTML(original)}${tr("</strong>! Elegí un <strong>PIN de 4-8 dígitos</strong> para proteger tu cuenta y votar.")}`);
         }
         document.getElementById("inputPinNew").value = "";
         document.getElementById("inputPinConfirm").value = "";
@@ -314,25 +317,25 @@ watchTime(db);
       }
       msg.textContent = ""; msg.className = "lm-msg";
     } catch (e) {
-      msg.textContent = "Error: " + e.message; msg.className = "lm-msg";
+      msg.textContent = tr("Error: ") + e.message; msg.className = "lm-msg";
     }
   }
 
   async function procesarPinLogin() {
     const pin = document.getElementById("inputPin").value;
     const msg = document.getElementById("loginMsg2");
-    if (!/^\d{4,8}$/.test(pin)) { msg.textContent = "El PIN debe tener entre 4 y 8 dígitos numéricos."; msg.className = "lm-msg"; return; }
-    msg.textContent = "Verificando..."; msg.className = "lm-msg loading";
+    if (!/^\d{4,8}$/.test(pin)) { msg.textContent = tr("El PIN debe tener entre 4 y 8 dígitos numéricos."); msg.className = "lm-msg"; return; }
+    msg.textContent = tr("Verificando..."); msg.className = "lm-msg loading";
     try {
       const ok = await verificarPin(loginTemp.normalized, pin);
       if (!ok) {
-        msg.textContent = "PIN incorrecto."; msg.className = "lm-msg";
+        msg.textContent = tr("PIN incorrecto."); msg.className = "lm-msg";
         document.getElementById("inputPin").value = "";
         return;
       }
       await finalizarLogin(loginTemp.original, loginTemp.normalized);
     } catch (e) {
-      msg.textContent = "Error: " + e.message; msg.className = "lm-msg";
+      msg.textContent = tr("Error: ") + e.message; msg.className = "lm-msg";
     }
   }
 
@@ -340,14 +343,14 @@ watchTime(db);
     const pin = document.getElementById("inputPinNew").value;
     const pin2 = document.getElementById("inputPinConfirm").value;
     const msg = document.getElementById("loginMsg3");
-    if (!/^\d{4,8}$/.test(pin)) { msg.textContent = "El PIN debe tener entre 4 y 8 dígitos numéricos."; msg.className = "lm-msg"; return; }
-    if (pin !== pin2) { msg.textContent = "Los PINs no coinciden."; msg.className = "lm-msg"; return; }
-    msg.textContent = "Creando..."; msg.className = "lm-msg loading";
+    if (!/^\d{4,8}$/.test(pin)) { msg.textContent = tr("El PIN debe tener entre 4 y 8 dígitos numéricos."); msg.className = "lm-msg"; return; }
+    if (pin !== pin2) { msg.textContent = tr("Los PINs no coinciden."); msg.className = "lm-msg"; return; }
+    msg.textContent = tr("Creando..."); msg.className = "lm-msg loading";
     try {
       await crearUsuario(loginTemp.normalized, loginTemp.original, pin);
       await finalizarLogin(loginTemp.original, loginTemp.normalized);
     } catch (e) {
-      msg.textContent = "Error: " + e.message; msg.className = "lm-msg";
+      msg.textContent = tr("Error: ") + e.message; msg.className = "lm-msg";
     }
   }
 
@@ -370,9 +373,9 @@ watchTime(db);
     } catch (e) {}
 
     if (yaVoto) {
-      mostrarToast(`Bienvenido, ${original}. Ya votaste — podés ver la votación pero no votar de nuevo.`, "success");
+      mostrarToast(`${tr("Bienvenido, ")}${original}${tr(". Ya votaste — podés ver la votación pero no votar de nuevo.")}`, "success");
     } else {
-      mostrarToast(`¡Bienvenido, ${original}!`, "success");
+      mostrarToast(`${tr("¡Bienvenido, ")}${original}!`, "success");
     }
     agregarLog('admin', 'login', `👤 Ingresó: ${original}`, { username: normalized, usernameOriginal: original, yaVoto });
   }
@@ -419,6 +422,7 @@ watchTime(db);
     cerrarModalCambiarUsuario();
     detenerListenersUsuario();
     session.removeItem(SESSION_AUTH_KEY);
+    session.removeItem(USER_ORIG_KEY);
     setThemeAccount(null);
     setShadowAccount(null);
     preferences.removeItem(USER_KEY); preferences.removeItem(USER_ORIG_KEY);
@@ -428,13 +432,13 @@ watchTime(db);
     prevBadgeStats = null;
     actualizarHeaderUsuario(); refrescarBotones(); renderCdPanel(); renderBadges();
     actualizarPrediccionRow();
-    mostrarToast("Sesión cerrada. Ingresa el nuevo usuario.", "success");
+    mostrarToast(tr("Sesión cerrada. Ingresa el nuevo usuario."), "success");
     mostrarLoginModal();
   };
 
   document.getElementById("btnCambiarNombre").addEventListener("click", () => {
-    const nombre = usernameOriginalActual || "usuario actual";
-    document.getElementById("modalCambiarText").textContent = `Actualmente estás como "${nombre}". Al cambiar, podrás ingresar con otro nombre. Tu voto y predicción (si ya hiciste) quedan registrados en el sistema. ¿Continuar?`;
+    const nombre = usernameOriginalActual || tr("usuario actual");
+    document.getElementById("modalCambiarText").textContent = `${tr("Actualmente estás como \"")}${nombre}${tr("\". Al cambiar, podrás ingresar con otro nombre. Tu voto y predicción (si ya hiciste) quedan registrados en el sistema. ¿Continuar?")}`;
     document.getElementById("modalCambiarUsuario").classList.add("active");
   });
 
@@ -457,19 +461,19 @@ watchTime(db);
       const user = await obtenerUsuario(usernameActual);
       cambiarPinTieneActual = !!(user && user.pin_hash);
     } catch (e) {
-      mostrarToast("No se pudo consultar el PIN.", "error"); return;
+      mostrarToast(tr("No se pudo consultar el PIN."), "error"); return;
     }
     const titleEl = document.getElementById("modalPinTitle");
     const textEl = document.getElementById("modalPinText");
     const wrapActual = document.getElementById("wrapPinActual");
     if (cambiarPinTieneActual) {
-      titleEl.textContent = "🔐 Cambiar PIN";
-      textEl.textContent = "Ingresá tu PIN actual y elegí uno nuevo.";
+      titleEl.textContent = tr("🔐 Cambiar PIN");
+      textEl.textContent = tr("Ingresá tu PIN actual y elegí uno nuevo.");
       wrapActual.style.display = "flex";
       document.getElementById("inputPinActual").value = "";
     } else {
-      titleEl.textContent = "🔐 Crear PIN";
-      textEl.textContent = "Aún no tenés PIN. Elegí uno para proteger tu cuenta.";
+      titleEl.textContent = tr("🔐 Crear PIN");
+      textEl.textContent = tr("Aún no tenés PIN. Elegí uno para proteger tu cuenta.");
       wrapActual.style.display = "none";
     }
     document.getElementById("inputPinNuevo").value = "";
@@ -488,24 +492,24 @@ watchTime(db);
 
     if (cambiarPinTieneActual) {
       const actual = document.getElementById("inputPinActual").value;
-      if (!/^\d{4,8}$/.test(actual)) { msg.textContent = "PIN actual inválido (4-8 dígitos numéricos)."; return; }
-      msg.textContent = "Verificando...";
+      if (!/^\d{4,8}$/.test(actual)) { msg.textContent = tr("PIN actual inválido (4-8 dígitos numéricos)."); return; }
+      msg.textContent = tr("Verificando...");
       const ok = await verificarPin(usernameActual, actual).catch(() => false);
-      if (!ok) { msg.textContent = "PIN actual incorrecto."; return; }
+      if (!ok) { msg.textContent = tr("PIN actual incorrecto."); return; }
     }
-    if (!/^\d{4,8}$/.test(nuevo)) { msg.textContent = "El nuevo PIN debe tener entre 4 y 8 dígitos numéricos."; return; }
-    if (nuevo !== nuevo2) { msg.textContent = "Los PINs nuevos no coinciden."; return; }
+    if (!/^\d{4,8}$/.test(nuevo)) { msg.textContent = tr("El nuevo PIN debe tener entre 4 y 8 dígitos numéricos."); return; }
+    if (nuevo !== nuevo2) { msg.textContent = tr("Los PINs nuevos no coinciden."); return; }
 
-    msg.textContent = "Guardando...";
+    msg.textContent = tr("Guardando...");
     try {
       await actualizarPin(usernameActual,nuevo,usernameOriginalActual,cambiarPinTieneActual ? document.getElementById("inputPinActual").value : null);
-      mostrarToast(cambiarPinTieneActual ? "🔐 PIN actualizado." : "🔐 PIN creado correctamente.", "success");
+      mostrarToast(cambiarPinTieneActual ? tr("🔐 PIN actualizado.") : tr("🔐 PIN creado correctamente."), "success");
       cerrarModalCambiarPin();
       agregarLog('admin', cambiarPinTieneActual ? 'pin_cambiado' : 'pin_creado',
         `🔐 ${usernameOriginalActual} ${cambiarPinTieneActual ? 'cambió' : 'creó'} su PIN`,
         { username: usernameActual });
     } catch (e) {
-      msg.textContent = "Error: " + e.message;
+      msg.textContent = tr("Error: ") + e.message;
     }
   };
 
@@ -516,6 +520,7 @@ watchTime(db);
   }
 
   function detenerListenersUsuario() {
+    if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount=null; }
     if (unsubscribeVotanteActual) { unsubscribeVotanteActual(); unsubscribeVotanteActual = null; }
     if (unsubscribeRescatadorActual) { unsubscribeRescatadorActual(); unsubscribeRescatadorActual = null; }
   }
@@ -524,6 +529,14 @@ watchTime(db);
     if (!usernameActual) return;
     detenerListenersUsuario();
     const userAlIniciar = usernameActual;
+    unsubscribeAccount=onValue(ref(db,'usuarios/'+userAlIniciar),snapshot=>{
+      if (userAlIniciar!==usernameActual || snapshot.exists()) return;
+      clearAccountTheme(userAlIniciar);
+      cerrarModal();
+      cerrarModalPrediccion();
+      cerrarModalCambiarPin();
+      confirmarCambiarUsuario();
+    });
     setThemeAccount(userAlIniciar);
     setShadowAccount(userAlIniciar);
     unsubscribeVotanteActual = onValue(ref(db, 'votantes/' + usernameActual), (snap) => {
@@ -573,7 +586,7 @@ watchTime(db);
       if (coincide) visibles++;
     });
     document.getElementById("emptySearch").hidden = visibles !== 0;
-    document.getElementById("contador").textContent = visibles + " personaje" + (visibles !== 1 ? "s" : "");
+    document.getElementById("contador").textContent = quantity(visibles,local('personaje','character',''),local('personajes','characters',''),'位角色');
   };
 
   let lightboxImages = [];
@@ -585,7 +598,7 @@ watchTime(db);
   function bindLightbox(img) {
     img.tabIndex = 0;
     img.setAttribute("role","button");
-    img.setAttribute("aria-label","Ampliar "+img.alt);
+    img.setAttribute("aria-label",tr("Ampliar ")+img.alt);
     img.onkeydown = e => { if (["Enter"," "].includes(e.key)) { e.preventDefault(); img.click(); } };
     img.addEventListener("click", function() {
       lightboxImages = recolectarImagenesLightbox();
@@ -613,7 +626,13 @@ watchTime(db);
     lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
     abrirLightbox(dir);
   };
-  document.querySelectorAll(".card img").forEach(bindLightbox);
+  document.querySelectorAll("#grid .card").forEach(card => {
+    const label = card.querySelector('.name');
+    const image = card.querySelector('img');
+    paintChampionName(label, label.textContent);
+    image.alt = championName(image.alt);
+    bindLightbox(image);
+  });
   window.cerrarLightbox = function() { document.getElementById("lightbox").classList.remove("active"); };
   document.addEventListener("keydown", function(e) {
     const lb = document.getElementById("lightbox");
@@ -660,7 +679,7 @@ watchTime(db);
       }
     });
     document.getElementById("emptySearch").hidden = visibles !== 0;
-    document.getElementById("contador").textContent = visibles + " personaje" + (visibles !== 1 ? "s" : "");
+    document.getElementById("contador").textContent = quantity(visibles,local('personaje','character',''),local('personajes','characters',''),'位角色');
   }
 
   function refrescarBotones() {
@@ -669,16 +688,16 @@ watchTime(db);
       const nombre = btn.dataset.vote;
       btn.classList.remove("voted", "disabled", "round-closed"); btn.disabled = false;
       if (finalizada) {
-        btn.textContent = "Ronda cerrada";
+        btn.textContent = tr("Ronda cerrada");
         btn.classList.add("round-closed");
         btn.disabled = true;
         return;
       }
-      if (!logueado) { btn.classList.add("disabled"); btn.textContent = "Votar"; }
-      else if (r !== "") { btn.classList.add("disabled"); btn.textContent = "Ya usaste tu voto en rescate"; btn.disabled = true; }
-      else if (v === nombre) { btn.classList.add("voted"); btn.textContent = "✓ Tu voto"; btn.disabled = true; }
-      else if (v !== "") { btn.classList.add("disabled"); btn.textContent = "Ya votaste por otro"; btn.disabled = true; }
-      else { btn.textContent = "Votar"; }
+      if (!logueado) { btn.classList.add("disabled"); btn.textContent = tr("Votar"); }
+      else if (r !== "") { btn.classList.add("disabled"); btn.textContent = tr("Ya usaste tu voto en rescate"); btn.disabled = true; }
+      else if (v === nombre) { btn.classList.add("voted"); btn.textContent = tr("✓ Tu voto"); btn.disabled = true; }
+      else if (v !== "") { btn.classList.add("disabled"); btn.textContent = tr("Ya votaste por otro"); btn.disabled = true; }
+      else { btn.textContent = tr("Votar"); }
     });
   }
 
@@ -688,7 +707,7 @@ watchTime(db);
     const umbral = Math.ceil(totalMiembros / 2); const logueado = estaAutenticado();
     const activos = Object.entries(cooldowns).filter(([_, cd]) => cd && cd.activo && cd.hasta > now())
       .sort((a, b) => (rescates[b[0]] || 0) - (rescates[a[0]] || 0));
-    if (activos.length === 0) { cdList.innerHTML = '<div class="cd-empty">Nadie está en la Sala de Espera.</div>'; return; }
+    if (activos.length === 0) { cdList.innerHTML = tr("<div class=\"cd-empty\">Nadie está en la Sala de Espera.</div>"); return; }
     cdList.innerHTML = "";
     activos.forEach(([nombre, cd]) => {
       const cardOriginal = [...document.querySelectorAll("#grid .card")].find(c => {
@@ -702,15 +721,15 @@ watchTime(db);
       const div = document.createElement("div");
       div.className = "cd-card"; div.dataset.cardName = nombre;
       div.innerHTML = safeHTML(`
-        <div class="cd-badge">EN COOLDOWN</div>
+        <div class="cd-badge">${tr("EN COOLDOWN")}</div>
         <div class="img-wrap"><img src="${imgSrc}" alt="${imgAlt}" loading="lazy"></div>
-        <div class="name">${nombre}</div>
-        <div class="cd-time" data-hasta="${cd.hasta}">⏳ calculando...</div>
+        <div class="name">${escapeHTML(championName(nombre))}</div>
+        <div class="cd-time" data-hasta="${cd.hasta}">⏳ ${tr("calculando...")}</div>
         <div class="progress">
           <div class="progress-fill" style="width:${pct}%"></div>
-          <div class="progress-text">${votosRescate} / ${umbral} rescates</div>
+          <div class="progress-text">${votosRescate} / ${umbral} ${tr("rescates")}</div>
         </div>
-        <button class="salvar-btn" data-salvar="${nombre}">🔥 SALVAR</button>
+        <button class="salvar-btn" data-salvar="${nombre}">🔥 ${tr("SALVAR")}</button>
       `);
       cdList.appendChild(div);
     });
@@ -718,11 +737,11 @@ watchTime(db);
     cdList.querySelectorAll(".salvar-btn").forEach(btn => {
       const nombre = btn.dataset.salvar;
       const imgSrc = btn.closest(".cd-card").querySelector("img").src;
-      if (finalizada) { btn.classList.add("disabled"); btn.textContent = "Ronda cerrada"; btn.disabled = true; }
-      else if (!logueado) { btn.classList.add("disabled"); btn.textContent = "Rescatar"; btn.addEventListener("click", mostrarLoginModal); }
-      else if (r === nombre) { btn.classList.add("voted"); btn.textContent = "✓ Tu rescate"; btn.disabled = true; }
-      else if (r !== "") { btn.classList.add("disabled"); btn.textContent = "Ya usaste tu rescate"; btn.disabled = true; }
-      else if (getVote() !== "") { btn.classList.add("disabled"); btn.textContent = "Ya usaste tu voto"; btn.disabled = true; }
+      if (finalizada) { btn.classList.add("disabled"); btn.textContent = tr("Ronda cerrada"); btn.disabled = true; }
+      else if (!logueado) { btn.classList.add("disabled"); btn.textContent = tr("Rescatar"); btn.addEventListener("click", mostrarLoginModal); }
+      else if (r === nombre) { btn.classList.add("voted"); btn.textContent = tr("✓ Tu rescate"); btn.disabled = true; }
+      else if (r !== "") { btn.classList.add("disabled"); btn.textContent = tr("Ya usaste tu rescate"); btn.disabled = true; }
+      else if (getVote() !== "") { btn.classList.add("disabled"); btn.textContent = tr("Ya usaste tu voto"); btn.disabled = true; }
       else { btn.addEventListener("click", () => abrirModalRescate(nombre, imgSrc)); }
     });
     actualizarContadoresCd();
@@ -733,12 +752,12 @@ watchTime(db);
       const hasta = parseInt(el.dataset.hasta);
       if (!hasta) return;
       const restante = hasta - Date.now();
-      if (restante <= 0) { el.textContent = '⏳ 0d 0h 0m 0s'; return; }
+      if (restante <= 0) { el.textContent = tr("⏳ 0d 0h 0m 0s"); return; }
       const d = Math.floor(restante / 86400000);
       const h = Math.floor((restante % 86400000) / 3600000);
       const m = Math.floor((restante % 3600000) / 60000);
       const s = Math.floor((restante % 60000) / 1000);
-      el.textContent = `⏳ ${d}d ${h}h ${m}m ${s}s`;
+      el.textContent = local(`⏳ ${d}d ${h}h ${m}m ${s}s`,`⏳ ${d}d ${h}h ${m}m ${s}s`,`⏳ ${d}天 ${h}时 ${m}分 ${s}秒`);
     });
   }
   setInterval(actualizarContadoresCd, 1000);
@@ -747,10 +766,12 @@ watchTime(db);
     tokenModal = resetToken;
     accionModal = "votar"; votoPendiente = nombre;
     document.getElementById("modalImg").src = imgSrc;
-    document.getElementById("modalName").textContent = nombre;
-    document.getElementById("modalText").textContent = `¿Confirmas tu voto por "${nombre}"? Solo se puede votar una vez. Si votas aquí, ya no podrás rescatar a nadie.`;
+    const label = championName(nombre);
+    document.getElementById("modalName").textContent = label;
+    document.getElementById("modalImg").alt = label;
+    document.getElementById("modalText").textContent = `${tr("¿Confirmas tu voto por \"")}${label}${tr("\"? Solo se puede votar una vez. Si votas aquí, ya no podrás rescatar a nadie.")}`;
     const btn = document.getElementById("modalConfirmBtn");
-    btn.textContent = "Sí, votar"; btn.className = "modal-btn modal-btn-confirm";
+    btn.textContent = tr("Sí, votar"); btn.className = "modal-btn modal-btn-confirm";
     document.querySelector(".modal-content").classList.remove("cd-modal");
     document.getElementById("modalConfirm").classList.add("active");
   }
@@ -758,10 +779,12 @@ watchTime(db);
     tokenModal = resetToken;
     accionModal = "salvar"; rescatePendiente = nombre;
     document.getElementById("modalImg").src = imgSrc;
-    document.getElementById("modalName").textContent = nombre;
-    document.getElementById("modalText").textContent = `¿Usar tu voto de rescate en "${nombre}"? El rescate usa tu único voto de la ronda.`;
+    const label = championName(nombre);
+    document.getElementById("modalName").textContent = label;
+    document.getElementById("modalImg").alt = label;
+    document.getElementById("modalText").textContent = `${tr("¿Usar tu voto de rescate en \"")}${label}${tr("\"? El rescate usa tu único voto de la ronda.")}`;
     const btn = document.getElementById("modalConfirmBtn");
-    btn.textContent = "🔥 Sí, rescatar"; btn.className = "modal-btn modal-btn-cd";
+    btn.textContent = tr("🔥 Sí, rescatar"); btn.className = "modal-btn modal-btn-cd";
     document.querySelector(".modal-content").classList.add("cd-modal");
     document.getElementById("modalConfirm").classList.add("active");
   }
@@ -788,7 +811,7 @@ watchTime(db);
     }
   }
 
-  const receipts = {voto:'Voto registrado',rescate:'Rescate registrado',prediccion:'Predicción guardada'};
+  const receipts = {voto:tr("Voto registrado"),rescate:tr("Rescate registrado"),prediccion:tr("Predicción guardada")};
   function confirmarEleccion(tipo,nombre) {
     if (tipo !== 'prediccion') marcarEleccion(tipo,nombre);
     const toast = document.createElement('div');
@@ -800,7 +823,7 @@ watchTime(db);
     const title = document.createElement('strong');
     title.textContent = receipts[tipo];
     const who = document.createElement('span');
-    who.textContent = nombre;
+    who.textContent = championName(nombre);
     copy.append(title, ' ', who);
     toast.append(mark,copy);
     document.getElementById('toastContainer').append(toast);
@@ -828,14 +851,14 @@ watchTime(db);
     btn.addEventListener("click", function() {
       if (!estaAutenticado()) {
         mostrarLoginModal();
-        mostrarToast("Debes ingresar con tu usuario y PIN para votar.", "error");
+        mostrarToast(tr("Debes ingresar con tu usuario y PIN para votar."), "error");
         return;
       }
-      if (votacionFinalizada()) { mostrarToast("La votación ya está cerrada.", "error"); return; }
-      if (getRescue() !== "") { mostrarToast("Ya usaste tu voto en rescate.", "error"); return; }
+      if (votacionFinalizada()) { mostrarToast(tr("La votación ya está cerrada."), "error"); return; }
+      if (getRescue() !== "") { mostrarToast(tr("Ya usaste tu voto en rescate."), "error"); return; }
       if (getVote() !== "") return;
       const nombre = btn.dataset.vote;
-      if (estaEnCd(nombre)) { mostrarToast("Ese personaje está en cooldown.", "error"); return; }
+      if (estaEnCd(nombre)) { mostrarToast(tr("Ese personaje está en cooldown."), "error"); return; }
       const img = btn.parentElement.querySelector("img").src;
       abrirModal(nombre, img);
     });
@@ -855,7 +878,7 @@ watchTime(db);
       if (msg) {
         msg.textContent = mantenimientoMsg && mantenimientoMsg.trim() !== ""
           ? mantenimientoMsg
-          : "Estamos haciendo unos ajustes. Volvemos en un rato.";
+          : tr("Estamos haciendo unos ajustes. Volvemos en un rato.");
       }
       overlay.classList.add('active');
       document.documentElement.classList.add('no-scroll');
@@ -871,7 +894,7 @@ watchTime(db);
       if (!aviso) {
         aviso = document.createElement('div');
         aviso.id = 'devBypassAviso';
-        aviso.textContent = '🔧 MODO PRUEBAS LOCAL — el mantenimiento sigue activo para los demás usuarios';
+        aviso.textContent = tr("🔧 MODO PRUEBAS LOCAL — el mantenimiento sigue activo para los demás usuarios");
         document.body.appendChild(aviso);
       }
     } else if (aviso) {
@@ -887,11 +910,11 @@ watchTime(db);
   let lastCd, lastClosed;
   function cargarConfig() {
     const deadline = setTimeout(() => {
-      if (!appInicializada) reportConfig('La ronda todavía no respondió. Podés explorar la galería o volver a intentarlo.');
-    },8500);
+      if (!appInicializada) reportConfig(tr("La ronda todavía no respondió. Podés explorar la galería o volver a intentarlo."));
+    },13500);
     onValue(ref(db,'config'), snapshot => {
       clearTimeout(deadline);
-      if (!snapshot.exists()) { setShadowRound(null); reportConfig('Todavía no hay una ronda configurada.'); return; }
+      if (!snapshot.exists()) { setShadowRound(null); reportConfig(tr("Todavía no hay una ronda configurada.")); return; }
       reportConfig();
       const cfg = snapshot.val();
       finVotacion = cfg.fin_votacion || 0;
@@ -902,7 +925,7 @@ watchTime(db);
       mantenimientoActivo = cfg.mantenimiento === true; mantenimientoMsg = cfg.mantenimiento_msg || '';
       if (resetToken && resetToken !== roundId(cfg)) {
         cerrarModal(); cerrarModalPrediccion(); chartCerradoPorUsuario = false; ultimoIntento = 0;
-        mostrarToast('Empezó una nueva ronda.');
+        mostrarToast(tr("Empezó una nueva ronda."));
       }
       resetToken = roundId(cfg);
       setShadowRound(cfg);
@@ -913,7 +936,7 @@ watchTime(db);
       actualizarCountdown(); refrescarBotones(); aplicarVisibilidadGrid(); renderCdPanel();
       actualizarAvisoEmpate(); aplicarRanking(); renderChart(); renderBadges(); actualizarMantenimiento();
       actualizarContadorVotantes(); actualizarPrediccionRow(); revisarCierre();
-    },() => { clearTimeout(deadline); setShadowRound(null); reportConfig('Firebase no permitió leer la ronda. Revisá el acceso a la base de datos.'); });
+    },() => { clearTimeout(deadline); setShadowRound(null); reportConfig(tr("Firebase no permitió leer la ronda. Revisá el acceso a la base de datos.")); });
 
     onValue(ref(db, 'cooldowns'), (snap) => {
       cooldowns = snap.val() || {};
@@ -981,9 +1004,9 @@ watchTime(db);
     participantes[path] = snap.val() || {}; actualizarContadorVotantes();
   });
   function actualizarContadorVotantes() {
-    if (!resetToken) { document.getElementById('votantes').textContent = roundUnavailable ? 'Participación sin sincronizar' : 'Consultando participación…'; return; }
+    if (!resetToken) { document.getElementById('votantes').textContent = roundUnavailable ? tr("Participación sin sincronizar") : tr("Consultando participación…"); return; }
     const count = new Set([...Object.keys(participantes.votantes),...Object.keys(participantes.rescatadores)]).size;
-    document.getElementById('votantes').textContent = count+' de '+totalMiembros+' participantes';
+    document.getElementById('votantes').textContent = count+tr(" de ")+totalMiembros+tr(" participantes");
   }
 
   function calcularHallOfFame() {
@@ -1007,9 +1030,11 @@ watchTime(db);
     const cont = document.getElementById('hallContainer');
     const grid = document.getElementById('hallGrid');
     const subtitle = document.getElementById('hallSubtitle');
-    if (!arr.length) { grid.replaceChildren(); subtitle.textContent = 'Todavía no hay victorias registradas.'; cont.classList.remove('visible'); return; }
+    if (!arr.length) { grid.replaceChildren(); subtitle.textContent = tr("Todavía no hay victorias registradas."); cont.classList.remove('visible'); return; }
     cont.classList.add('visible');
-    subtitle.textContent = `${arr.length} ${arr.length === 1 ? "campeón" : "campeones"} en la historia del clan`;
+    subtitle.textContent = local(
+      `${arr.length} ${arr.length === 1 ? "campeón" : "campeones"} en la historia del clan`,
+      `${arr.length} past champion${arr.length === 1 ? '' : 's'}`,`历届冠军共 ${arr.length} 位`);
     grid.innerHTML = safeHTML(arr.map(([nombre, s]) => {
       const card = [...document.querySelectorAll('#grid .card')].find(c => {
         const b = c.querySelector('.vote-btn'); return b && b.dataset.vote === nombre;
@@ -1017,11 +1042,11 @@ watchTime(db);
       const imgSrc = (card?.querySelector('img') || document.querySelector('.clan-key .brandmark')).src;
       return `
         <div class="hall-card" role="listitem">
-          <div class="hall-img-wrap"><img src="${imgSrc}" alt="${escapeHTML(nombre)}" loading="lazy"></div>
-          <div class="hall-name">${escapeHTML(nombre)}</div>
+          <div class="hall-img-wrap"><img src="${imgSrc}" alt="${escapeHTML(championName(nombre))}" loading="lazy"></div>
+          <div class="hall-name">${escapeHTML(championName(nombre))}</div>
           <div class="hall-stats">
-            <span class="hall-badge wins">🏆 ${s.victorias} victoria${s.victorias !== 1 ? 's' : ''}</span>
-            ${s.rescates > 0 ? `<span class="hall-badge rescues">🔥 ${s.rescates} rescate${s.rescates !== 1 ? 's' : ''}</span>` : ''}
+            <span class="hall-badge wins">🏆 ${quantity(s.victorias, local('victoria','win',''), local('victorias','wins',''),'次获胜')}</span>
+            ${s.rescates > 0 ? `<span class="hall-badge rescues">🔥 ${quantity(s.rescates, local('rescate','rescue',''), local('rescates','rescues',''),'次救援')}</span>` : ''}
           </div>
         </div>
       `;
@@ -1110,16 +1135,16 @@ watchTime(db);
       let rowClass = '', barClass = '', badgeHTML = '';
       if (esGanadorReal) {
         rowClass = 'is-winner'; barClass = 'winner';
-        badgeHTML = esRescate ? `<span class="chart-badge resc">🔥 GANADOR</span>` : `<span class="chart-badge">👑 GANADOR</span>`;
+        badgeHTML = esRescate ? `${tr("<span class=\"chart-badge resc\">🔥 GANADOR</span>")}` : `${tr("<span class=\"chart-badge\">👑 GANADOR</span>")}`;
       } else if (estaEnEmpate) {
         rowClass = 'is-tie'; barClass = 'tie';
-        badgeHTML = `<span class="chart-badge tie">⚖️ EMPATE</span>`;
+        badgeHTML = `${tr("<span class=\"chart-badge tie\">⚖️ EMPATE</span>")}`;
       }
       const votosLabel = (esRescate && esGanadorReal) ? `${rescates[ganadorActualKey] || 0} 🔥` : r.votos;
       return `
         <div class="chart-row ${rowClass}">
-          <div class="chart-name" title="${r.nombre}">
-            <div class="chart-name-text">${r.nombre}</div>
+          <div class="chart-name" title="${escapeHTML(championName(r.nombre))}">
+            <div class="chart-name-text">${escapeHTML(championName(r.nombre))}</div>
             ${badgeHTML}
           </div>
           <div class="chart-bar-wrap"><div class="chart-bar ${barClass}" data-pct="${pctBase}"></div></div>
@@ -1142,7 +1167,7 @@ watchTime(db);
 
   async function compartirOExportarCanvas(canvas, filename, title, text, boton, btnOriginal) {
     const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1));
-    if (!blob) throw new Error('No se pudo generar la imagen');
+    if (!blob) throw new Error(tr("No se pudo generar la imagen"));
     
     const file = new File([blob], filename, { type: 'image/png' });
     
@@ -1153,7 +1178,7 @@ watchTime(db);
           title: title,
           text: text
         });
-        mostrarToast("Compartido con éxito 📸", "success");
+        mostrarToast(tr("Compartido con éxito 📸"), "success");
         return;
       } catch (err) {
         if (err.name !== 'AbortError') {
@@ -1170,7 +1195,7 @@ watchTime(db);
     a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    mostrarToast("¡Imagen descargada! 📸", "success");
+    mostrarToast(tr("¡Imagen descargada! 📸"), "success");
   }
 
   async function compartirComoImagen(boton) {
@@ -1178,7 +1203,7 @@ watchTime(db);
     if (!winner || boton.disabled) return;
     const original = boton.textContent;
     boton.disabled = true;
-    boton.textContent = 'Preparando imagen…';
+    boton.textContent = tr("Preparando imagen…");
     try {
       const portrait = document.querySelector('.winner-card img');
       await Promise.all([portrait.decode(), document.fonts.ready]);
@@ -1196,20 +1221,20 @@ watchTime(db);
       const sw = w/scale, sh = h/scale;
       ctx.drawImage(portrait,(portrait.naturalWidth-sw)/2,0,sw,sh,48,116,w,h);
       ctx.textAlign = 'left'; ctx.fillStyle = '#dcfa59'; ctx.font = '500 26px Barlow, sans-serif';
-      ctx.fillText(ganadorRescate ? 'GANADOR POR RESCATE' : ganadorMetodo === 'rng' ? 'GANADOR POR DESEMPATE' : 'GANADOR DE LA RONDA',48,921);
+      ctx.fillText(ganadorRescate ? tr("GANADOR POR RESCATE") : ganadorMetodo === 'rng' ? tr("GANADOR POR DESEMPATE") : tr("GANADOR DE LA RONDA"),48,921);
       ctx.fillStyle = '#f3f3eb'; ctx.font = '800 91px "Barlow Condensed", sans-serif';
-      ctx.fillText(winner.toLocaleUpperCase('es'),48,1028,864);
+      ctx.fillText(championName(winner).toLocaleUpperCase('es'),48,1028,864);
       const n = ganadorRescate ? rescates[winner] || 0 : votosActuales[winner] || 0;
       ctx.fillStyle = '#aeb9ba'; ctx.font = '500 32px Barlow, sans-serif';
-      ctx.fillText(n+' '+(ganadorRescate ? 'rescate':'voto')+(n === 1 ? '':'s'),48,1101);
-      await compartirOExportarCanvas(canvas,'woofia-'+winner.replaceAll(' ','-')+'.png','Campeón de WOOFIA XXL',winner+' ganó la ronda.',boton,original);
-    } catch (error) { mostrarToast('No se pudo exportar la imagen. '+error.message,'error'); }
+      ctx.fillText(quantity(n,ganadorRescate?local('rescate','rescue',''):local('voto','vote',''),ganadorRescate?local('rescates','rescues',''):local('votos','votes',''),ganadorRescate?'次救援':'票'),48,1101);
+      await compartirOExportarCanvas(canvas,'woofia-'+championName(winner).replaceAll(' ','-')+'.png',tr("Campeón de WOOFIA XXL"),championName(winner)+tr(" ganó la ronda."),boton,original);
+    } catch (error) { mostrarToast(tr("No se pudo exportar la imagen. ")+error.message,'error'); }
     finally { boton.disabled = false; boton.textContent = original; }
   }
 
   async function compartirResumenComoImagen(boton) {
     const btnOriginal = boton.textContent;
-    boton.disabled = true; boton.textContent = '⏳ Generando...';
+    boton.disabled = true; boton.textContent = tr("⏳ Generando...");
     try {
       const ganadorActual = ganadorRescate || ganadorFinal;
       const esRescate = !!ganadorRescate;
@@ -1223,7 +1248,7 @@ watchTime(db);
         const idx = ranking.findIndex(r => r.nombre === ganadorActual);
         if (idx > 0) { const [w] = ranking.splice(idx, 1); ranking.unshift(w); }
       }
-      if (ranking.length === 0) throw new Error('No hay datos');
+      if (ranking.length === 0) throw new Error(tr("No hay datos"));
 
       const totalFila = r => esRescate && r.nombre === ganadorActual ? rescates[r.nombre] || 0 : r.votos;
       const maxVotos = Math.max(...ranking.map(totalFila),1);
@@ -1254,14 +1279,14 @@ watchTime(db);
       ctx.fillStyle = '#f5c542';
       ctx.font = 'bold 56px "Segoe UI", Arial, sans-serif';
       ctx.shadowColor = 'rgba(245,197,66,0.6)'; ctx.shadowBlur = 20;
-      ctx.fillText('📊 RESULTADOS FINALES', W / 2, 100);
+      ctx.fillText(tr("📊 RESULTADOS FINALES"), W / 2, 100);
       ctx.shadowBlur = 0;
 
       ctx.fillStyle = '#9aa0b5';
       ctx.font = '32px "Segoe UI", Arial, sans-serif';
       const subtitulo = ganadorActual
-        ? (esRescate ? `🔥 Ganador: ${ganadorActual}` : (ganadorMetodo === 'rng' ? `🎲 Ganador por dados: ${ganadorActual}` : `🏆 Ganador: ${ganadorActual}`))
-        : 'Votación cerrada';
+        ? (esRescate ? `${tr("🔥 Ganador: ")}${championName(ganadorActual)}` : (ganadorMetodo === 'rng' ? `${tr("🎲 Ganador por dados: ")}${championName(ganadorActual)}` : `${tr("🏆 Ganador: ")}${championName(ganadorActual)}`))
+        : tr("Votación cerrada");
       ctx.fillText(subtitulo, W / 2, 175);
 
       ctx.strokeStyle = 'rgba(245,197,66,0.25)';
@@ -1289,7 +1314,7 @@ watchTime(db);
         ctx.textAlign = 'right';
         ctx.fillStyle = esGanador ? '#f5c542' : '#eee';
         ctx.font = esGanador ? 'bold 28px "Segoe UI", Arial, sans-serif' : '26px "Segoe UI", Arial, sans-serif';
-        let nombre = r.nombre;
+        let nombre = championName(r.nombre);
         if (nombre.length > 20) nombre = nombre.slice(0, 19) + '…';
         ctx.fillText(nombre, barX - 24, y + barH / 2 + 10);
 
@@ -1328,14 +1353,14 @@ watchTime(db);
       ctx.fillText('WOOFIA XXL · AXCEND LATAM', W / 2, H - 75);
       ctx.font = '22px "Segoe UI", Arial, sans-serif';
       const totalVotos = ranking.reduce((a, b) => a + b.votos, 0);
-      ctx.fillText(`${totalVotos} voto${totalVotos !== 1 ? 's' : ''} totales`, W / 2, H - 35);
+      ctx.fillText(local(`Total de votos · ${totalVotos}`,`Total votes · ${totalVotos}`,`共 ${totalVotos} 票`), W / 2, H - 35);
 
       const filename = `axcend-resumen-${Date.now()}.png`;
-      await compartirOExportarCanvas(canvas, filename, 'Resultados de WOOFIA XXL', 'Resumen de la votación', boton, btnOriginal);
+      await compartirOExportarCanvas(canvas, filename, tr("Resultados de WOOFIA XXL"), tr("Resumen de la votación"), boton, btnOriginal);
 
     } catch (err) {
       console.error('Share resumen fail:', err);
-      mostrarToast("No se pudo generar el resumen: " + (err.message || 'error desconocido'), "error");
+      mostrarToast(tr("No se pudo generar el resumen: ") + (err.message || tr("error desconocido")), "error");
     } finally {
       boton.disabled = false; boton.textContent = btnOriginal;
     }
@@ -1345,12 +1370,12 @@ watchTime(db);
   window.abrirModalPrediccion = function() {
     if (!estaAutenticado()) {
       mostrarLoginModal();
-      mostrarToast("Debes ingresar con tu usuario y PIN para poder predecir.", "error");
+      mostrarToast(tr("Debes ingresar con tu usuario y PIN para poder predecir."), "error");
       return;
     }
-    if (votacionFinalizada()) { mostrarToast("La votación ya está cerrada. No puedes predecir.", "error"); return; }
+    if (votacionFinalizada()) { mostrarToast(tr("La votación ya está cerrada. No puedes predecir."), "error"); return; }
     if (prediccionesActuales[usernameActual] && prediccionesActuales[usernameActual].resetToken === resetToken) {
-      mostrarToast("Ya predijiste en esta ronda.", "error"); return;
+      mostrarToast(tr("Ya predijiste en esta ronda."), "error"); return;
     }
     tokenPred = resetToken;
     personajeSeleccionadoPred = null;
@@ -1377,8 +1402,8 @@ watchTime(db);
       const sel = p === personajeSeleccionadoPred ? ' selected' : '';
       return `
         <button type="button" class="pred-item${enCd ? ' en-cd' : ''}${sel}" aria-pressed="${Boolean(sel)}" data-personaje="${p}">
-          <img src="${imgSrc}" alt="${p}" loading="lazy">
-          <span class="pred-name">${p}</span>
+          <img src="${imgSrc}" alt="${escapeHTML(championName(p))}" loading="lazy">
+          <span class="pred-name">${escapeHTML(championName(p))}</span>
         </button>
       `;
     }).join(''));
@@ -1396,9 +1421,9 @@ watchTime(db);
   window.confirmarPrediccion = async function() {
     if (!personajeSeleccionadoPred) return;
     const btn = document.getElementById('predConfirmBtn');
-    btn.disabled = true; btn.textContent = 'Guardando…';
+    btn.disabled = true; btn.textContent = tr("Guardando…");
     try { if (await enviarEleccion('prediccion',personajeSeleccionadoPred,tokenPred)) cerrarModalPrediccion(); }
-    finally { btn.disabled = !personajeSeleccionadoPred; btn.textContent = 'Confirmar predicción'; }
+    finally { btn.disabled = !personajeSeleccionadoPred; btn.textContent = tr("Confirmar predicción"); }
   };
 
   function actualizarPrediccionRow() {
@@ -1409,19 +1434,19 @@ watchTime(db);
     const cerrada = votacionFinalizada();
     const resuelta = registrada && cerrada && pred.resuelta;
 
-    let titulo = 'Predecir ganador';
-    let nota = conCuenta ? 'Una vez por ronda' : 'Ingresá para elegir';
+    let titulo = tr("Predecir ganador");
+    let nota = conCuenta ? tr("Una vez por ronda") : tr("Ingresá para elegir");
     let marca = '↗';
     if (registrada) {
-      titulo = pred.personaje;
-      nota = resuelta ? (pred.acertada ? '¡Acertaste!' : 'Sin acierto') : 'Registrada';
+      titulo = championName(pred.personaje);
+      nota = resuelta ? (pred.acertada ? tr("¡Acertaste!") : tr("Sin acierto")) : tr("Registrada");
       marca = resuelta && !pred.acertada ? '×' : '✓';
     } else if (cerrada) {
-      nota = 'Ronda cerrada';
+      nota = tr("Ronda cerrada");
       marca = '';
     }
 
-    document.getElementById('oracleLabel').textContent = registrada ? 'Tu predicción' : 'Oráculo';
+    document.getElementById('oracleLabel').textContent = registrada ? tr("Tu predicción") : tr("Oráculo");
     document.getElementById('oracleTitle').textContent = titulo;
     document.getElementById('oracleNote').textContent = nota;
     document.getElementById('oracleMark').textContent = marca;
@@ -1451,32 +1476,34 @@ watchTime(db);
     if (!estaAutenticado()) return [];
     const badges = [];
     const miStats = statsUsuarios[usernameActual] || {};
-    if (rolesActuales.lider === usernameActual) badges.push({ cls: 'lider', text: 'Líder', title: 'Líder del clan' });
-    if (esSubLider(rolesActuales, usernameActual)) badges.push({ cls: 'sublider', text: 'Sublíder', title: 'Sublíder del clan' });
+    if (rolesActuales.lider === usernameActual) badges.push({ cls: 'lider', text: tr("Líder"), title: tr("Líder del clan") });
+    if (esSubLider(rolesActuales, usernameActual)) badges.push({ cls: 'sublider', text: tr("Sublíder"), title: tr("Sublíder del clan") });
 
     const primerVotoCount = miStats.primer_voto_ronda || 0;
     if (primerVotoCount > 0) {
       const esEstaRonda = primerVotanteConfig && primerVotanteConfig.resetToken === resetToken && primerVotanteConfig.username === usernameActual;
-      const titulo = esEstaRonda
-        ? `¡Eres el primero de esta ronda! (${primerVotoCount} en total)`
-        : `Has sido el primero en votar ${primerVotoCount} ${primerVotoCount === 1 ? 'vez' : 'veces'}`;
-      badges.push({ cls: 'primer-voto', text: `Primer voto${primerVotoCount > 1 ? ' x' + primerVotoCount : ''}`, title: titulo });
+      const titulo = local(
+        (esEstaRonda?'¡Primer voto de esta ronda! ':'')+'Veces que votaste primero · '+primerVotoCount,
+        (esEstaRonda?'First this round! ':'')+'Times you voted first · '+primerVotoCount,
+        (esEstaRonda?'本轮首票！':'')+'累计首票 '+primerVotoCount+' 次');
+      badges.push({cls:'primer-voto',text:tr('Primer voto')+(primerVotoCount>1?' ×'+primerVotoCount:''),title:titulo});
     }
-
     const topRescatistas = calcularRescatistaTop();
-    if (topRescatistas.includes(usernameActual) && (miStats.rescates_emitidos || 0) > 0) {
-      badges.push({ cls: 'rescatista', text: `Rescatista (${miStats.rescates_emitidos})`, title: 'El que más rescates ha emitido' });
+    if (topRescatistas.includes(usernameActual) && miStats.rescates_emitidos>0) {
+      badges.push({cls:'rescatista',text:local('Rescatista','Rescuer','救援者')+' ×'+miStats.rescates_emitidos,title:tr('El que más rescates ha emitido')});
     }
-    if ((miStats.streak_actual || 0) >= 3) {
-      badges.push({ cls: 'racha', text: `Racha x${miStats.streak_actual}`, title: `¡${miStats.streak_actual} predicciones seguidas acertadas!` });
+    const streak=miStats.streak_actual || 0;
+    if (streak>=3) {
+      badges.push({cls:'racha',text:local('Racha','Streak','连中')+' ×'+streak,title:local('Predicciones consecutivas acertadas','Consecutive correct predictions','连续猜中次数')+' · '+streak});
     }
-    if ((miStats.predicciones_acertadas || 0) > 0) {
-      const n = miStats.predicciones_acertadas;
-      badges.push({ cls: 'oraculo', text: `Oráculo x${n}`, title: `${n} predicci${n === 1 ? 'ón acertada' : 'ones acertadas'}` });
-      badges.push({ cls: 'aciertos', text: `Aciertos: ${n}`, title: `${n} acierto${n !== 1 ? 's' : ''} en total` });
+    const hits=miStats.predicciones_acertadas || 0;
+    if (hits>0) {
+      const title=local('Predicciones acertadas','Correct predictions','猜中次数')+' · '+hits;
+      badges.push({cls:'oraculo',text:tr('Oráculo')+' ×'+hits,title});
+      badges.push({cls:'aciertos',text:local('Aciertos','Hits','命中')+' ×'+hits,title});
     }
-    if (hasBoyFriend()) badges.push({cls:'boyfriend',text:'BoyFriend',title:'Logro secreto del misterio',icon:document.querySelector('#shadowBoyfriend img').src});
-    const solves=shadowMarks(), certificates=Math.floor(solves/certificateSize);
+    if (hasBoyFriend()) badges.push({cls:'boyfriend',text:'BoyFriend',title:tr('Logro secreto del misterio'),icon:document.querySelector('#shadowBoyfriend img').src});
+    const certificates=Math.floor(shadowMarks()/certificateSize);
     if (certificates) badges.push({cls:'cumlicker',text:certificateName+' ×'+certificates,title:certificateName});
     return badges;
   }
@@ -1498,13 +1525,13 @@ watchTime(db);
     };
     if (prevBadgeStats === null) { prevBadgeStats = current; return; }
     if (current.oraculo > prevBadgeStats.oraculo) {
-      mostrarToast(`¡Nueva medalla de Oráculo! Total: ${current.oraculo} acierto${current.oraculo !== 1 ? 's' : ''}`, 'oracle', 'oraculo');
+      mostrarToast(local('¡Nueva medalla de Oráculo!','Oracle medal earned!','获得先知勋章！')+' ×'+current.oraculo,'oracle','oraculo');
     }
     if (current.primerVoto > prevBadgeStats.primerVoto) {
-      mostrarToast(`¡Eres el primer votante de la ronda! (${current.primerVoto} ${current.primerVoto === 1 ? 'vez' : 'veces'})`, 'badge', 'primer-voto');
+      mostrarToast(local('¡Primer voto de la ronda!','First vote of the round!','本轮首票！')+' ×'+current.primerVoto,'badge','primer-voto');
     }
     if (current.racha >= 3 && current.racha > prevBadgeStats.racha) {
-      mostrarToast(`¡Racha de ${current.racha} aciertos seguidos!`, 'oracle', 'racha');
+      mostrarToast(local('¡Racha de aciertos!','Prediction streak!','连续猜中！')+' ×'+current.racha,'oracle','racha');
     }
     prevBadgeStats = current;
   }
@@ -1551,21 +1578,21 @@ watchTime(db);
       const seg = Math.ceil(restante / 1000);
       const mm = String(Math.floor(seg / 60)).padStart(2, '0');
       const ss = String(seg % 60).padStart(2, '0');
-      const nombres = emp.empatados.map(x => `<strong>${x.nombre}</strong>`).join(' · ');
+      const nombres = emp.empatados.map(x => `<strong>${escapeHTML(championName(x.nombre))}</strong>`).join(' · ');
       el.innerHTML = safeHTML(`
-        ⚖️ <strong>¡EMPATE DETECTADO!</strong><br>
-        <span style="font-size:13px">${nombres} están igualados con <strong>${emp.maxVotos}</strong> votos cada uno.</span><br>
-        <span style="font-size:13px;display:block;margin-top:8px">🎲 El ganador se decidirá por <strong>lanzamiento de dados</strong>.<br>¡No te lo pierdas!</span>
+        ⚖️ <strong>${tr("¡EMPATE DETECTADO!")}</strong><br>
+        <span style="font-size:13px">${nombres} ${tr("están igualados con")} <strong>${emp.maxVotos}</strong> ${tr("votos cada uno.")}</span><br>
+        <span style="font-size:13px;display:block;margin-top:8px">🎲 ${tr("El ganador se decidirá por")} <strong>${tr("lanzamiento de dados")}</strong>.<br>${tr("¡No te lo pierdas!")}</span>
         <div class="emp-countdown" id="empCountdown">${mm}:${ss}</div>
-        <div class="emp-note">Desempate automático en vivo para todo el clan</div>
+        <div class="emp-note">${tr("Desempate automático en vivo para todo el clan")}</div>
       `);
       el.classList.add('visible');
     } else {
-      const nombres = emp.empatados.map(x => `<strong>${x.nombre}</strong>`).join(' · ');
+      const nombres = emp.empatados.map(x => `<strong>${escapeHTML(championName(x.nombre))}</strong>`).join(' · ');
       el.innerHTML = safeHTML(`
-        ⚖️ <strong>¡EMPATE DETECTADO!</strong><br>
-        <span style="font-size:13px">${nombres} con <strong>${emp.maxVotos}</strong> votos cada uno.</span><br>
-        <span style="font-size:13px;display:block;margin-top:8px">🎲 Programando desempate por dados...</span>
+        ⚖️ <strong>${tr("¡EMPATE DETECTADO!")}</strong><br>
+        <span style="font-size:13px">${nombres} ${tr("con")} <strong>${emp.maxVotos}</strong> ${tr("votos cada uno.")}</span><br>
+        <span style="font-size:13px;display:block;margin-top:8px">🎲 ${tr("Programando desempate por dados...")}</span>
       `);
       el.classList.add('visible');
     }
@@ -1596,15 +1623,15 @@ watchTime(db);
     const totalRondas = resultado.rondas.length;
     for (let i = 0; i < totalRondas && !reducedMotion.matches; i++) {
       const ronda = resultado.rondas[i];
-      roundInfo.textContent = `Ronda ${ronda.ronda} / ${totalRondas}`;
-      status.textContent = `Tirando dados...`;
+      roundInfo.textContent = local('Ronda','Round','轮次')+' '+ronda.ronda+' / '+totalRondas;
+      status.textContent = `${tr("Tirando dados...")}`;
       status.className = "dice-status";
       grid.innerHTML = '';
       const diceElements = {};
       ronda.candidatos.forEach(c => {
         const die = document.createElement('div');
         die.className = 'dice-die rolling';
-        die.innerHTML = safeHTML(`<div class="die-name">${c}</div><div class="die-face">?</div>`);
+        die.innerHTML = safeHTML(`<div class="die-name">${escapeHTML(championName(c))}</div><div class="die-face">?</div>`);
         grid.appendChild(die);
         diceElements[c] = die;
       });
@@ -1627,20 +1654,20 @@ watchTime(db);
       const losers = ronda.candidatos.filter(c => ronda.tiradas[c] !== maxRoll);
       losers.forEach(c => diceElements[c].classList.add('eliminated'));
       winnersThisRound.forEach(c => diceElements[c].classList.add('winner'));
-      if (winnersThisRound.length === 1) status.textContent = `🏆 ¡${winnersThisRound[0]} gana la ronda!`;
-      else status.textContent = `Empate en tirada: ${winnersThisRound.join(', ')}. Nueva ronda...`;
+      if (winnersThisRound.length === 1) status.textContent =  '🏆 '+championName(winnersThisRound[0])+local(' gana la ronda!',' wins the round!',' 赢了！');
+      else status.textContent = local('Empate','Tie','平局')+' · '+winnersThisRound.map(championName).join(local(', ', ', ', '、'))+local('. Nueva ronda…','. Rolling again…','。重新掷骰…');
       await new Promise(r => setTimeout(r, winnersThisRound.length === 1 ? 1700 : 1200));
     }
-    roundInfo.textContent = `🎲 RESULTADO FINAL 🎲`;
+    roundInfo.textContent = `${tr("🎲 RESULTADO FINAL 🎲")}`;
     status.className = "dice-status winner-text";
-    status.innerHTML = safeHTML(`🏆 ¡Ganador: ${resultado.ganador}! 🏆`);
+    status.textContent='🏆 '+local('Ganador','Winner','冠军')+' · '+championName(resultado.ganador)+' 🏆';
     if (reducedMotion.matches) {
       grid.replaceChildren();
       const finalRound = resultado.rondas.at(-1);
       for (const name of finalRound?.candidatos || []) {
         const die = document.createElement('div');
         die.className = 'dice-die' + (name === resultado.ganador ? ' winner' : '');
-        die.textContent = name + ' · ' + finalRound.tiradas[name];
+        die.textContent = championName(name) + ' · ' + finalRound.tiradas[name];
         grid.append(die);
       }
     }
@@ -1670,10 +1697,10 @@ watchTime(db);
     medal.append(star);
     const title = document.createElement('div');
     title.className = 'award-title';
-    title.textContent = oficial ? 'Campeón de la ronda' : 'Recuento en curso';
+    title.textContent = oficial ? tr("Campeón de la ronda") : tr("Recuento en curso");
     const name = document.createElement('h2');
     name.className = 'name';
-    name.textContent = original.querySelector('.name').textContent;
+    paintChampionName(name, original.querySelector('.name').textContent);
     const method = document.createElement('div');
     method.className = 'winner-method';
     method.textContent = metodo;
@@ -1682,7 +1709,7 @@ watchTime(db);
       const share = document.createElement('button');
       share.type = 'button';
       share.className = 'share-btn';
-      share.textContent = 'Compartir galardón';
+      share.textContent = tr("Compartir galardón");
       share.addEventListener('click',() => compartirComoImagen(share));
       details.append(share);
     }
@@ -1704,7 +1731,7 @@ watchTime(db);
     const original = nombre && [...document.querySelectorAll('#grid .vote-btn')].find(b => b.dataset.vote === nombre)?.closest('.card');
     container.classList.toggle('visible',Boolean(original));
     if (!original) return;
-    const metodo = ganadorRescate ? 'Rescate completado' : variante === 'rng-winner' ? 'Ganó el desempate' : 'Elección del clan';
+    const metodo = ganadorRescate ? tr("Rescate completado") : variante === 'rng-winner' ? tr("Ganó el desempate") : tr("Elección del clan");
     const card = construirWinnerCard(original,variante,metodo,oficial);
     container.append(card);
     if (oficial) presentAward(card,key);
@@ -1722,7 +1749,7 @@ watchTime(db);
     if (mantenimientoActivo && digits.endsWith('014789')) {
       devBypassMantenimiento = !devBypassMantenimiento;
       actualizarMantenimiento();
-      mostrarToast(devBypassMantenimiento ? 'Modo de pruebas activo en esta pestaña.' : 'Modo de pruebas desactivado.', 'success');
+      mostrarToast(devBypassMantenimiento ? tr("Modo de pruebas activo en esta pestaña.") : tr("Modo de pruebas desactivado."), 'success');
       return true;
     }
     return false;
@@ -1770,6 +1797,16 @@ watchTime(db);
     obtenerUsuario(usernameActual).then(u => {
       if (!u || !u.pin_hash) {
         session.removeItem(SESSION_AUTH_KEY);
+        session.removeItem(USER_ORIG_KEY);
+        if (!u) {
+          clearAccountTheme(sessionUser);
+          session.removeItem(VOTE_KEY+":"+sessionUser);
+          session.removeItem(RESCUE_KEY+":"+sessionUser);
+          if (getUsername() === sessionUser) {
+            preferences.removeItem(USER_KEY);
+            preferences.removeItem(USER_ORIG_KEY);
+          }
+        }
         usernameActual = "";
         usernameOriginalActual = "";
         actualizarBotonLogin();
@@ -1783,7 +1820,7 @@ watchTime(db);
         renderBadges();
         actualizarPrediccionRow();
       }
-    }).catch(() => { actualizarBotonLogin(); mostrarToast("No se pudo comprobar la sesión. Volvé a conectar.", "error"); });
+    }).catch(() => { actualizarBotonLogin(); mostrarToast(tr("No se pudo comprobar la sesión. Volvé a conectar."), "error"); });
   } else {
     usernameActual = "";
     usernameOriginalActual = "";
@@ -1796,3 +1833,4 @@ watchTime(db);
   refrescarBotones();
   actualizarContadorVotantes();
   setInterval(actualizarCountdown, 1000);
+  document.dispatchEvent(new Event('woofia-ready'));

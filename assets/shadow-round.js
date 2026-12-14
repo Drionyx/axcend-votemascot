@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 import {extraLines,fullyRevealed} from './shadow-extra.js';
 import {bonusLicks,dailyReserve} from './shadow-wallet.js';
 import {openingPasses,pigmentOf} from './shadow-stages.js';
@@ -67,28 +68,28 @@ export function shadowClosed(cfg, time) {
 export function personalCase(state, token) {
   return state?.ronda === token ? state : {ronda:token,pistas:0,fallos:0,acertado:false,descartados:{},extras:0};
 }
-export function act(state, token, answer, day, action, selection, edition=2, limit=1, catalog=names) {
+export function act(state, token, answer, day, action, selection, edition=2, limit=1, catalog=names, amount=1) {
   const play = personalCase(state,token);
-  if (play.acertado && action!=='lick') throw Error('Ya resolviste este misterio.');
-  const reserve=dailyReserve(state,day,limit);
+  if (play.acertado && action!=='lick') throw Error(tr("Ya resolviste este misterio."));
+  const reserve=dailyReserve(state,day,limit,amount);
   const threshold=finalistAt(play,edition);
   const next = {...state,...play,finalistasDesde:threshold,reserva:reserve,certificacion:certificateBook(state)};
   if (action === 'lick') {
     const bonus=bonusLicks(state);
-    if (reserve.dia>day || (!reserve.saldo && !bonus)) throw Error('Ya usaste tu reserva. Volvé mañana.');
+    if (reserve.dia>day || (!reserve.saldo && !bonus)) throw Error(tr("Ya usaste tu reserva. Volvé mañana."));
     const spent = {...next,ultimoLenguetazo:day,reserva:{dia:day,saldo:Math.max(0,reserve.saldo-1),gasto:day}};
     if (!reserve.saldo) spent.lamidas_admin=bonus-1;
     if (!fullyRevealed(play)) return {...spent,pistas:play.pistas+1};
     const extras=(play.extras || 0)+1;
-    if (extras>extraLines.length) throw Error('Ya completaste las pasadas extra de esta ronda.');
+    if (extras>extraLines.length) throw Error(tr("Ya completaste las pasadas extra de esta ronda."));
     spent.extras=extras;
     if (extras===extraLines.length) spent.boyfriend=true;
     return spent;
   }
-  if (action !== 'guess' || !suspects(token,answer,edition,play.pistas,threshold,catalog).includes(selection)) throw Error('Elegí un personaje de la lista.');
-  if (state?.ultimoFallo >= day) throw Error('Mañana podés volver a responder.');
+  if (action !== 'guess' || !suspects(token,answer,edition,play.pistas,threshold,catalog).includes(selection)) throw Error(tr("Elegí un personaje de la lista."));
+  if (state?.ultimoFallo >= day) throw Error(tr("Mañana podés volver a responder."));
   const identity=normalized(selection);
-  if (play.descartados?.[identity]) throw Error('Ya descartaste a ese personaje en esta ronda.');
+  if (play.descartados?.[identity]) throw Error(tr("Ya descartaste a ese personaje en esta ronda."));
   if (selection === answer) {
     if (!play.fallos && play.pistas <= 1) next.huellas = {...state?.huellas,[normalized(answer)]:true};
     return {...next,acertado:true,certificacion:creditRound(next,token)};

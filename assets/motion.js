@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 import {session} from './client.js';
 
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,7 +58,7 @@ export function presentAward(card, key) {
 
 export function updateMedals(row, badges) {
   if (!badges.length) {
-    const empty = 'Tus medallas aparecerán aquí.';
+    const empty = tr("Tus medallas aparecerán aquí.");
     if (row.textContent !== empty) row.textContent = empty;
     return;
   }

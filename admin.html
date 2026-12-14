@@ -25,6 +25,7 @@
 <body class="admin-page">
 <div class="mast"><a class="wordmark" href="./index.html"><img class="brandmark" src="./assets/axcend.png" alt=""> WOOFIA <b>XXL</b></a><div class="mast-actions"><a href="./index.html">Volver a la arena</a><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema" title="Cambiar tema">◐</button></div></div>
 
+<noscript><p class="network-note">Abrí el panel en un navegador con JavaScript activado.</p></noscript>
 <div id="login">
   <h1>Administración</h1>
   <p>Ingresá con la clave del clan.</p>
@@ -116,10 +117,15 @@
 <p id="practiceResult" role="status"></p></div></div>
 </section>
 <section class="section admin-card reserve-card"><h3>Reserva del clan</h3>
-<p>Cada jugador gana un lengüetazo por día que entra con su cuenta. Los días de ausencia no suman.</p>
-<form id="reserveForm"><label for="reserveLimit">Máximo de la reserva diaria por cuenta</label>
-<input id="reserveLimit" type="number" min="1" step="1" value="1" required aria-describedby="reserveHelp"><p class="field-hint" id="reserveHelp">Con 1, los lengüetazos no se acumulan. Subir el máximo permite guardarlos en visitas futuras. Al bajarlo, los saldos se ajustan al nuevo tope.</p>
-<button class="btn" id="reserveSave">Guardar máximo</button><p role="status" id="reserveStatus"></p></form>
+<p>La primera visita de cada día suma la cantidad indicada hasta llenar la reserva. Los días sin entrar no suman.</p>
+<form id="reserveForm">
+<label for="reserveLimit">Máximo acumulable por cuenta</label>
+<input id="reserveLimit" type="number" min="1" step="1" value="1" required aria-describedby="reserveHelp">
+<p class="field-hint" id="reserveHelp">Al bajar el tope se recorta el saldo diario que lo supere. Las lamidas adicionales de Admin se conservan.</p>
+<label for="reserveDaily">Lengüetazos por día</label>
+<input id="reserveDaily" type="number" min="1" step="1" value="1" required aria-describedby="reserveDailyHelp">
+<p class="field-hint" id="reserveDailyHelp">Para entregar 2 al día, elegí un máximo de 2 o más. El cambio se aplica en la próxima acreditación de cada cuenta.</p>
+<button class="btn" id="reserveSave">Guardar reserva</button><p role="status" id="reserveStatus"></p></form>
 <form id="grantLicksForm">
 <h3>Agregar lamidas a un usuario</h3>
 <p>Las lamidas adicionales se guardan en la cuenta y se usan después de la reserva diaria.</p>
@@ -188,6 +194,20 @@
           <div class="usuarios-pin-empty">Cargando...</div>
         </div>
 <div class="usuarios-pin-counter" id="usuariosPinCounter">—</div>
+<p id="removeAccountStatus" role="status"></p>
+<dialog id="removeAccountDialog" aria-labelledby="removeAccountTitle">
+  <form id="removeAccountForm">
+    <h3 id="removeAccountTitle">Eliminar cuenta</h3>
+    <p id="removeAccountName"></p>
+    <p>Se borrarán la cuenta, el PIN, los roles, las predicciones, los logros, el progreso y la actividad asociada, incluso en las copias internas.</p>
+    <p>En una ronda abierta se descontará su voto o rescate. Los resultados cerrados se conservan. Esta acción es permanente.</p>
+    <label for="removeAccountInput">Para confirmar, escribí <strong id="removeAccountKey"></strong></label>
+    <input type="text" id="removeAccountInput" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <p id="removeAccountError" role="alert"></p>
+    <div class="action-line"><button type="button" class="btn" id="removeAccountCancel" autofocus>Cancelar</button>
+    <button type="submit" class="btn btn-danger" id="removeAccountConfirm" disabled>Eliminar cuenta</button></div>
+  </form>
+</dialog>
 </section>
 </div>
 </section>
@@ -225,7 +245,60 @@
 </div>
 </section>
 </main>
-<script type="module" src="./assets/admin.js"></script>
-<script type="module" src="./assets/navigation.js"></script>
+<script data-entry="admin.js">// Este aviso funciona aunque no se llegue a ejecutar el programa de la arena.
+(function () {
+  var entry = document.currentScript.getAttribute('data-entry');
+  var finished = false, box;
+  function showProblem() {
+    if (finished || box) return;
+    var lang = document.documentElement.lang;
+    function copy(es, en, zh) { return lang === 'en' ? en : lang === 'zh-Hans' ? zh : es; }
+    var help = document.getElementById('fileHelp'), clock = document.getElementById('countdown');
+    if (help) help.hidden = true;
+    if (clock) clock.textContent = copy('Inicio pendiente', 'Waiting to start', '等待启动');
+    box = document.createElement('div');
+    box.className = 'network-note';
+    box.id = 'startupNotice';
+    box.setAttribute('role','alert');
+    box.textContent = copy(
+      'La página no pudo iniciar. Si descargaste un ZIP, extraelo completo y abrí el HTML en un navegador actualizado.',
+      'The page could not start. If you downloaded a ZIP, extract all the files and open the HTML in an up-to-date browser.',
+      '页面启动失败。如果下载的是 ZIP 文件，请完整解压后使用最新版浏览器打开 HTML。'
+    );
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = copy('Reintentar','Try again','重试');
+    retry.onclick = function () { location.reload(); };
+    box.appendChild(retry);
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+  var timeout = setTimeout(showProblem, 12000);
+  document.addEventListener('woofia-ready',function () {
+    finished = true;
+    clearTimeout(timeout);
+    if (box) box.remove();
+  }, {once:true});
+  // La copia autocontenida ya lleva todo el programa en este mismo HTML.
+  if (!entry) return;
+  document.addEventListener('DOMContentLoaded',function () {
+    function load(src, asModule) {
+      var script = document.createElement('script');
+      script.async = false;
+      if (asModule) script.type = 'module';
+      script.src = src;
+      script.onerror = showProblem;
+      document.body.appendChild(script);
+    }
+    if (location.protocol === 'file:') {
+      load('./assets/local/portraits.js', false);
+      load('./assets/local/' + entry, false);
+    } else {
+      load('./assets/' + entry, true);
+    }
+  }, {once:true});
+})();
+
+</script>
+<script defer src="./assets/navigation.js"></script>
 </body>
 </html>

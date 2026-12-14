@@ -1,4 +1,8 @@
 (() => {
+  const copy = (es,en,zh) => {
+    const lang = document.documentElement.lang;
+    return lang === 'en' ? en : lang === 'zh-Hans' ? zh : es;
+  };
   const button = document.querySelector('.install');
   if (!/^https?:$/.test(location.protocol) || !window.isSecureContext) { if (button) button.hidden = true; return; }
   const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -22,7 +26,9 @@
     } else if (ios) {
       const dialog = document.createElement('dialog');
       dialog.className = 'install-dialog';
-      dialog.innerHTML = '<h2>Instalar WOOFIA XXL</h2><p>En Safari, abrí Compartir, elegí Agregar a inicio y confirmá en Agregar.</p><form method="dialog"><button>Cerrar</button></form>';
+      const title=copy('Instalar WOOFIA XXL','Install WOOFIA XXL','安装 WOOFIA XXL');
+      const guide=copy('En Safari, abrí Compartir, elegí Agregar a inicio y confirmá en Agregar.','In Safari, tap Share, choose Add to Home Screen and tap Add.','在 Safari 中轻点“分享”，选择“添加到主屏幕”，再轻点“添加”。');
+      dialog.innerHTML = '<h2>'+title+'</h2><p>'+guide+'</p><form method="dialog"><button>'+copy('Cerrar','Close','关闭')+'</button></form>';
       dialog.addEventListener('close', () => dialog.remove(), {once:true});
       document.body.append(dialog);
       dialog.showModal();
@@ -37,9 +43,9 @@
       offered = document.createElement('div');
       offered.className = 'update-note';
       offered.setAttribute('role','status');
-      offered.textContent = 'Hay una nueva versión de WOOFIA XXL.';
+      offered.textContent = copy('Hay una nueva versión de WOOFIA XXL.','A new version of WOOFIA XXL is available.','WOOFIA XXL 有新版本。');
       const action = document.createElement('button');
-      action.textContent = 'Actualizar';
+      action.textContent = copy('Actualizar','Update','更新');
       action.onclick = () => { accepted = true; reg.waiting?.postMessage('ACTIVATE'); };
       offered.append(action);
       document.body.prepend(offered);

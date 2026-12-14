@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 import {clues} from './shadow-clues.js';
 import {samples} from './shadow-samples.js';
 
@@ -23,7 +24,7 @@ export const passStyles = [
 export const openingPasses=passStyles.length;
 export const sweepBands=5;
 export const glassIsClean=count=>count>=openingPasses+sweepBands;
-export const passLabel=count=>count+(count===1?' pasada':' pasadas');
+export const passLabel=count=>count+(count===1?tr(" pasada"):tr(" pasadas"));
 
 // Las pasadas son horizontales. Priorizamos bandas que aún estén tapadas.
 function uncovered(choices,opened) {

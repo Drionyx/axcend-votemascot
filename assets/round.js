@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 import {ref, get, update, push, remove, onValue, onDisconnect, runTransaction, increment} from './vendor/firebase-database.js';
 
 export const roster = ['Akaoni Atsushi', 'Aldun', 'Baade', 'Baiel', 'Beernox', 'Byun Woogyu', 'Capt Locke', 'Choi Yuhee', 'Choi Yuhyun', 'Code B', 'Code K', 'Croc Nile', 'Dallawan', 'Damian', 'Fogue', 'Gandope', 'Guala', 'Hakui', 'Jeffery', 'Ju Chenhan', 'Kagekuni', 'Kantos', 'Khafka', 'Kumoyama', 'Kyrian', 'Leo von Narcis', 'Meng', 'Mikeroo', 'Model AZ', 'Muwatakha', 'Orem', 'Owlbert', 'Paddy', 'Paul the Bear', 'Racles', 'Shibahiko', 'Spunk', 'Sylas', 'Tayangsuyi', 'Thug Ed', 'Tyrantino', 'Ya Namhyun', 'Yan Jiming', 'Yorick', 'Yugo'];
@@ -5,7 +6,7 @@ export const normalized = value => value.toLowerCase().trim().normalize('NFD').r
 export const roundId = cfg => cfg.reset_token || 'inicial';
 const val = async (db, path) => (await get(ref(db,path))).val();
 const inCd = (cd, time) => cd?.activo && cd.hasta > time;
-const closed = (cfg,time) => cfg.ganador_final || cfg.ganador_rescate || (cfg.fin_votacion > 0 && cfg.fin_votacion <= time);
+export const closed = (cfg,time) => cfg.ganador_final || cfg.ganador_rescate || (cfg.fin_votacion > 0 && cfg.fin_votacion <= time);
 const sum = values => Object.values(values).reduce((n,x) => n + Number(x || 0),0);
 let offset = 0, connected = false;
 export const now = () => Date.now() + offset;
@@ -21,7 +22,7 @@ export function roundWrite(db, prepare) {
   return result;
 }
 async function takeTurn(db, prepare) {
-  if (!navigator.onLine || !connected) throw Error('Sin conexión con la ronda. Volvé a intentar.');
+  if (!navigator.onLine || !connected) throw Error(tr("Sin conexión con la ronda. Volvé a intentar."));
   const queue = ref(db,'turnos_ronda');
   const entry = push(queue);
   const key = entry.key;
@@ -36,12 +37,12 @@ async function takeTurn(db, prepare) {
       const order = Object.values(current || {});
       return {...current,[key]:Math.max(0,...order) + 1};
     }, {applyLocally:false});
-    if (!turn.committed) throw Error('Se interrumpió la conexión al solicitar turno.');
+    if (!turn.committed) throw Error(tr("Se interrumpió la conexión al solicitar turno."));
     await new Promise((resolve,reject) => {
-      const timer = setTimeout(() => reject(Error('La ronda está ocupada. Volvé a intentar.')),15000);
+      const timer = setTimeout(() => reject(Error(tr("La ronda está ocupada. Volvé a intentar."))),15000);
       cleanups.push(() => clearTimeout(timer));
       cleanups.push(onValue(ref(db,'.info/connected'), s => {
-        if (!s.val()) { lost = true; reject(Error('Se interrumpió la conexión.')); }
+        if (!s.val()) { lost = true; reject(Error(tr("Se interrumpió la conexión."))); }
       },reject));
       cleanups.push(onValue(queue, s => {
         const positions = s.val() || {};
@@ -50,7 +51,7 @@ async function takeTurn(db, prepare) {
     });
     const changes = await prepare();
     if (!changes) return false;
-    if (lost || !navigator.onLine) throw Error('Se interrumpió la conexión. Revisá el estado de la ronda.');
+    if (lost || !navigator.onLine) throw Error(tr("Se interrumpió la conexión. Revisá el estado de la ronda."));
     await update(ref(db), {...changes,['turnos_ronda/'+key]:null});
     committed = true;
     return true;
@@ -105,21 +106,21 @@ async function finish(db,cfg,nombre,metodo,votos,rescates,existing=false) {
 }
 
 export async function participate(db, kind, name, user, display, voterId, token) {
-  if (!roster.includes(name) || !user || !['voto','rescate','prediccion'].includes(kind)) throw Error('Elección inválida.');
+  if (!roster.includes(name) || !user || !['voto','rescate','prediccion'].includes(kind)) throw Error(tr("Elección inválida."));
   await roundWrite(db,async () => {
     const [cfg,account,normal,rescue,cd] = await Promise.all(['config','usuarios/'+user,'votantes/'+user,'rescatadores/'+user,'cooldowns/'+name].map(p=>val(db,p)));
-    if (!cfg || roundId(cfg) !== token || closed(cfg,now()) || cfg.mantenimiento) throw Error('La ronda cambió o ya está cerrada.');
-    if (!account?.pin_hash) throw Error('Ingresá con tu nombre y PIN.');
+    if (!cfg || roundId(cfg) !== token || closed(cfg,now()) || cfg.mantenimiento) throw Error(tr("La ronda cambió o ya está cerrada."));
+    if (!account?.pin_hash) throw Error(tr("Ingresá con tu nombre y PIN."));
     const record = {personaje:name,nombreOriginal:display,fecha:now(),voterId};
     const log = audit(db,kind === 'prediccion' ? 'admin':kind,kind,display+' · '+kind+' · '+name,{username:user,personaje:name});
     if (kind === 'prediccion') {
       const prev = await val(db,'predicciones/'+user);
-      if (prev?.resetToken === token) throw Error('Ya registraste una predicción en esta ronda.');
+      if (prev?.resetToken === token) throw Error(tr("Ya registraste una predicción en esta ronda."));
       return {...log,['predicciones/'+user]:{...record,resetToken:token},['stats_usuarios/'+user+'/predicciones_totales']:increment(1)};
     }
-    if (normal || rescue) throw Error('Ya usaste tu voto en esta ronda.');
+    if (normal || rescue) throw Error(tr("Ya usaste tu voto en esta ronda."));
     const saving = kind === 'rescate';
-    if (Boolean(inCd(cd,now())) !== saving) throw Error('El estado del campeón cambió. Revisá la sala de rescate.');
+    if (Boolean(inCd(cd,now())) !== saving) throw Error(tr("El estado del campeón cambió. Revisá la sala de rescate."));
     const changes = {...log,[(saving?'rescatadores/':'votantes/')+user]:record,[(saving?'rescates/':'votos/')+name]:increment(1)};
     if (!saving && cfg.primer_votante?.resetToken !== token) {
       changes['config/primer_votante'] = {username:user,usernameOriginal:display,fecha:now(),resetToken:token};

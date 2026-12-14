@@ -103,3 +103,21 @@
 #misterio button:disabled{opacity:.55;cursor:default}
 .practice-controls .practice-caption{display:block;margin:15px 0 4px;font-size:13px;color:var(--sub)}
 .practice-controls .practice-caption+.shadow-voice{margin-top:0}
+
+.account-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.account-actions button {min-height:34px;}
+.account-actions .upi-btn-reset {border-color:var(--border);color:var(--text);}
+.account-actions .upi-btn-reset:disabled {opacity:.45;}
+.account-remove {background:transparent;border:1px solid currentColor;color:#ff9098;border-radius:6px;font:600 13px Barlow,sans-serif;padding:6px 10px;cursor:pointer;}
+body.light .account-remove,body.light #removeAccountError {color:#9c1836;}
+#removeAccountDialog {margin:auto;width:min(440px,calc(100% - 26px));padding:20px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;max-height:90dvh;overflow:auto;}
+#removeAccountDialog::backdrop {background:#070b10bf;backdrop-filter:blur(4px);}
+#removeAccountDialog p {font-size:15px;line-height:1.4;margin:12px 0;overflow-wrap:anywhere;}
+#removeAccountDialog #removeAccountName {font:800 24px var(--display);color:var(--accent);}
+#removeAccountDialog strong {overflow-wrap:anywhere;}
+#removeAccountInput {display:block;width:100%;margin:8px 0 14px;}
+#removeAccountError {color:#ff959e;}
+#removeAccountError:empty,#removeAccountStatus:empty {display:none;}
+#removeAccountDialog .action-line {justify-content:flex-end;}
+#reserveDaily {margin-top:6px;}
+@media(max-width:440px){.usuario-pin-item .account-actions{grid-column:1/-1;justify-content:flex-end;}}

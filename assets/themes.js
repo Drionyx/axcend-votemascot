@@ -1,8 +1,20 @@
+import {tr} from './language.js';
 import {fillMargins} from './arena-gutters.js';
 import {initScenes} from './element-scenes.js';
 import {preferences} from './client.js';
 import {db} from './common.js';
-import {onValue, ref, runTransaction} from './vendor/firebase-database.js';
+import {onValue, ref, get, runTransaction} from './vendor/firebase-database.js';
+
+// Validar la cuenta dentro de la transacción evita recrearla al guardar desde otra pestaña.
+async function saveTheme(user, value, onlyIfMissing=false) {
+  const target=ref(db,'usuarios/'+user);
+  await get(target);
+  const result=await runTransaction(target, current=>{
+    if (!current?.pin_hash || (onlyIfMissing && current.tema)) return;
+    return {...current,tema:value};
+  },{applyLocally:false});
+  if (!result.committed && !onlyIfMissing) throw Error();
+}
 
 const legacyPalettes = new Map([
   ['marea','water'], ['tierra','wood'], ['carmesi','fire'], ['amatista','dark'], ['ambar','light']
@@ -23,7 +35,7 @@ const sceneIcon = dialog.querySelector('.scene-name img');
 let moving = preferences.getItem('woofia_scene_paused') !== '1';
 function updateScene() {
   const id = document.body.dataset.palette;
-  const label = moving ? 'Pausar ambiente' : 'Reproducir ambiente';
+  const label = moving ? tr("Pausar ambiente") : tr("Reproducir ambiente");
   motionButton.setAttribute('aria-label',label);
   motionButton.title = label;
   motionButton.textContent = moving ? 'Ⅱ' : '▶';
@@ -75,16 +87,20 @@ function confirmed(theme) {
 function offline() { return !connected || navigator.onLine === false; }
 function syncHint() {
   if (!dialog.open || pending) return;
-  message.textContent = !account ? 'Se guarda en este navegador.' :
-    offline() ? 'Sin conexión para guardar en tu perfil.' :
-    readError ? 'No se pudo leer el tema de tu perfil.' :
-    !readable ? 'Consultando tu perfil…' : 'Se guarda en tu perfil del clan.';
+  message.textContent = !account ? tr("Se guarda en este navegador.") :
+    offline() ? tr("Sin conexión para guardar en tu perfil.") :
+    readError ? tr("No se pudo leer el tema de tu perfil.") :
+    !readable ? tr("Consultando tu perfil…") : tr("Se guarda en tu perfil del clan.");
   save.disabled = Boolean(account && (offline() || !readable));
 }
 
 window.addEventListener('offline', syncHint);
 window.addEventListener('online', syncHint);
 onValue(ref(db,'.info/connected'), snap => { connected = snap.val() === true; syncHint(); });
+
+export function clearAccountTheme(user) {
+  preferences.removeItem(cacheKey(user));
+}
 
 export function setThemeAccount(user) {
   if (user === account) return;
@@ -113,8 +129,7 @@ export function setThemeAccount(user) {
       preferences.removeItem(cacheKey(user));
       if (guest && !adopted) {
         adopted = true;
-        runTransaction(target, current => current == null ? normalize(guest) : undefined,
-          {applyLocally:false}).catch(() => { /* El usuario puede volver a guardar desde el selector. */ });
+        saveTheme(user,normalize(guest),true).catch(() => { /* El usuario puede volver a guardar desde el selector. */ });
       }
     }
     syncHint();
@@ -151,11 +166,11 @@ form.addEventListener('submit', async event => {
   if (user) {
     pending = true;
     save.disabled = true;
-    message.textContent = 'Guardando en tu perfil…';
+    message.textContent = tr("Guardando en tu perfil…");
     try {
-      await runTransaction(ref(db, 'usuarios/' + user + '/tema'), () => value, {applyLocally:false});
+      await saveTheme(user,value);
     } catch {
-      if (user === account) message.textContent = 'No se pudo guardar. Volvé a intentarlo.';
+      if (user === account) message.textContent = tr("No se pudo guardar. Volvé a intentarlo.");
       return;
     } finally {
       if (user === account) { pending = false; save.disabled = offline() || !readable; }

@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 import {extraLines} from './shadow-extra.js';
 import {reducedMotion} from './motion.js';
 
@@ -6,7 +7,7 @@ const cheer=document.createElement('div');
 cheer.className='shadow-cheer'; cheer.hidden=true; cheer.setAttribute('aria-hidden','true');
 const ribbon=document.createElement('strong');
 ribbon.className='shadow-ribbon';
-ribbon.textContent='Logro Obtenido';
+ribbon.textContent=tr("Logro Obtenido");
 cheer.append(ribbon);
 const colors=['#ffcc66','#79efde','#fff4d3','#d0ee64'];
 for(let i=0;i<16;i++) {
@@ -22,8 +23,8 @@ glass.append(cheer);
 const speech=document.createElement('blockquote');
 speech.className='shadow-speech';speech.hidden=true;
 const victoryLines = new Map([
-  ['Hakui','En verdad que te gusta lamer mis patitas~'],
-  ['Invisible Man','Y dime.. a que sabe el CUM invisible?~']
+  ['Hakui',tr("En verdad que te gusta lamer mis patitas~")],
+  ['Invisible Man',tr("Y dime.. a que sabe el CUM invisible?~")]
 ]);
 glass.closest('figure').append(speech);
 const reward=document.getElementById('shadowBoyfriend');
@@ -32,7 +33,7 @@ speech.setAttribute('aria-live','polite');
 export function showCharacterSpeech(solved,name,extras) {
   reward.hidden=extras!==extraLines.length;
   speech.hidden=!solved && !extras;
-  speech.textContent=extraLines[extras-1] || (solved ? (victoryLines.get(name) || 'Así que te gusta lamer CUM~') : '');
+  speech.textContent=extraLines[extras-1] || (solved ? (victoryLines.get(name) || tr("Así que te gusta lamer CUM~")) : '');
 }
 
 let timeout=0;

@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 import {reducedMotion} from './motion.js';
 import {softenPortrait} from './shadow-blur.js';
 import {endCheer,showCharacterSpeech} from './shadow-cheer.js';
@@ -91,7 +92,7 @@ function hole(x,y,index,amount) {
 }
 const coverage=document.getElementById('shadowCoverage');
 function reportClean(percent) {
-  const label=percent+' % limpio';
+  const label=percent+tr(" % limpio");
   if(coverage.textContent!==label) coverage.textContent=label;
 }
 function cleanPercent() {

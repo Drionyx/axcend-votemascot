@@ -1,4 +1,5 @@
-import {bonusLicks,reserveLimit} from './shadow-wallet.js';
+import {accountRemoval} from './account-removal.js';
+import {bonusLicks,reserveLimit,dailyAmount} from './shadow-wallet.js';
 import {startPractice} from './shadow-practice.js';
 import {editionOf,nextMystery} from './shadow-round.js';
 import {preferences, pinDigest} from "./client.js";
@@ -249,6 +250,7 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     let backupKey;
     await roundWrite(db, async () => {
       const datos = (await get(ref(db))).val() || {};
+      if (typeof cambios === 'function') cambios=cambios(datos);
       const ts = now();
       backupKey = ts+'_'+tipo;
       const backup = Object.fromEntries(BACKUP_KEYS.filter(k => datos[k] != null).map(k => [k,datos[k]]));
@@ -287,10 +289,13 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     if (!confirm("¿Estás TOTALMENTE seguro? Esta acción no se puede deshacer automáticamente (pero puedes crear otro backup antes).")) return;
 
     try {
-      await crearBackup('antes_restore', Object.fromEntries(
-        BACKUP_KEYS.filter(k => k !== 'usuarios' || backup[k] !== undefined || meta.version >= 2).map(k => [k,backup[k] ?? null])
-      ));
-
+      await crearBackup('antes_restore',datos=>{
+        const fresh=datos.backups?.[backupKey];
+        if (!fresh) throw Error('La copia ya no está disponible.');
+        return Object.fromEntries(BACKUP_KEYS
+          .filter(k=>k!=='usuarios' || fresh[k] !== undefined || fresh._meta?.version >= 2)
+          .map(k=>[k,fresh[k] ?? null]));
+      });
       await agregarLog('admin', 'backup_restaurado',
         `♻️ Backup restaurado (${meta.tipo || 'manual'} · ${formatearFechaBonita(meta.fecha || 0)})`,
         { backupKey, meta });
@@ -440,8 +445,10 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     e.preventDefault();
     if (!isAdmin || !hasRoundConfig) return;
     const input=document.getElementById('reserveLimit'), limit=input.valueAsNumber;
+    const daily=document.getElementById('reserveDaily').valueAsNumber;
     const status=document.getElementById('reserveStatus'), save=document.getElementById('reserveSave');
-    if (!Number.isSafeInteger(limit) || limit<1) { status.textContent='Ingresá un número entero mayor que cero.'; return; }
+    if (!Number.isSafeInteger(limit) || limit<1 || !Number.isSafeInteger(daily) || daily<1) { status.textContent='Ingresá un número entero mayor que cero.'; return; }
+    if (daily>limit) { status.textContent='El máximo acumulable debe ser igual o mayor que la entrega diaria.'; return; }
     save.disabled=true; status.textContent='Guardando…';
     try {
       await roundWrite(db,async()=>{
@@ -449,8 +456,8 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
         const cfg=(await get(ref(db,'config'))).val();
         if (!cfg) throw Error('No se pudo leer la configuración.');
         const previous=reserveLimit(cfg);
-        if (limit===previous) return;
-        const changes={'config/sombra_max_lenguetazos':limit};
+        if (limit===previous && daily===dailyAmount(cfg)) return;
+        const changes={'config/sombra_max_lenguetazos':limit,'config/sombra_lenguetazos_diarios':daily};
         if (limit<previous) {
           const accounts=await get(ref(db,'usuarios'));
           accounts.forEach(account=>{
@@ -458,10 +465,10 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
           });
         }
         const key=push(ref(db,'logs')).key;
-        changes['logs/'+key]={tipo:'admin',subtipo:'reserva_misterio',mensaje:'Máximo de lengüetazos guardados: '+limit,fecha:now(),detalles:{anterior:previous,nuevo:limit}};
+        changes['logs/'+key]={tipo:'admin',subtipo:'reserva_misterio',mensaje:'Reserva de '+limit+' con entrega diaria de '+daily,fecha:now(),detalles:{anterior:previous,nuevo:limit,diarioAnterior:dailyAmount(cfg),diario:daily}};
         return changes;
       });
-      status.textContent='Máximo guardado · '+limit+' por cuenta.';
+      status.textContent='Reserva guardada · '+daily+' por día, hasta '+limit+' por cuenta.';
     } catch(error) {status.textContent=error.message;}
     finally {save.disabled=false;}
   });
@@ -531,7 +538,7 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
       document.getElementById("aMiembros").textContent = totalMiembros;
 
       renderRoundStatus();
-      for (const [id,value] of [['reserveLimit',reserveLimit(c)],['inputMiembros',totalMiembros],['inputMensaje',c.mensaje || ''],['inputCdDias',c.cd_dias || 60]]) {
+      for (const [id,value] of [['reserveLimit',reserveLimit(c)],['reserveDaily',dailyAmount(c)],['inputMiembros',totalMiembros],['inputMensaje',c.mensaje || ''],['inputCdDias',c.cd_dias || 60]]) {
         const input = document.getElementById(id);
         if (input !== document.activeElement && input.value === input.defaultValue) input.value = value;
         input.defaultValue = value;
@@ -651,9 +658,9 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     const counter = document.getElementById('usuariosPinCounter');
     if (!cont) return;
 
-    const entries = Object.entries(usuariosCache).filter(([k, v]) => v && v.pin_hash);
+    const entries = Object.entries(usuariosCache).filter(([,v]) => v && (v.pin_hash || v.nombreOriginal || v.creado));
     if (entries.length === 0) {
-      cont.innerHTML = '<div class="usuarios-pin-empty">Ningún usuario ha creado PIN todavía.</div>';
+      cont.innerHTML = '<div class="usuarios-pin-empty">Todavía no hay cuentas registradas.</div>';
       if (counter) counter.innerHTML = '';
       return;
     }
@@ -667,7 +674,10 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
             <div class="upi-name">🔐 ${escapeHTML(nombre)} <span class="upi-meta">(${escapeHTML(username)})</span></div>
             <div class="upi-fecha">Creado: ${fecha}</div>
           </div>
-          <button class="upi-btn-reset" data-reset-pin="${escapeHTML(username)}" title="Resetear PIN (conserva votos, medallas y stats)">🔄</button>
+          <div class="account-actions">
+          <button class="upi-btn-reset" data-reset-pin="${escapeHTML(username)}" title="Resetear PIN (conserva votos, medallas y stats)" aria-label="Restablecer PIN de ${escapeHTML(nombre)}" ${u.pin_hash ? '' : 'disabled'}>🔄</button>
+          <button type="button" class="account-remove" data-remove-account="${escapeHTML(username)}" aria-label="Eliminar cuenta de ${escapeHTML(nombre)}">Eliminar</button>
+          </div>
         </div>
       `;
     }).join(''));
@@ -676,8 +686,65 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
       btn.addEventListener('click', () => resetearPin(btn.dataset.resetPin));
     });
 
-    if (counter) counter.innerHTML = safeHTML(`<b>${entries.length}</b> usuario${entries.length !== 1 ? 's' : ''} con PIN registrado`);
+    if (counter) counter.innerHTML = safeHTML(`<b>${entries.length}</b> usuario${entries.length !== 1 ? 's' : ''} en el clan`);
   }
+
+  const removeDialog = document.getElementById('removeAccountDialog');
+  const removeInput = document.getElementById('removeAccountInput');
+  const removeConfirm = document.getElementById('removeAccountConfirm');
+  const removeError = document.getElementById('removeAccountError');
+  const removeStatus = document.getElementById('removeAccountStatus');
+  let selectedAccount = null;
+
+  document.getElementById('usuariosPinList').addEventListener('click',event=>{
+    const button=event.target.closest('[data-remove-account]');
+    if (!isAdmin || !button) return;
+    const key=button.dataset.removeAccount;
+    const account=usuariosCache[key];
+    if (!account) return;
+    selectedAccount={key,account};
+    document.getElementById('removeAccountName').textContent=account.nombreOriginal || key;
+    document.getElementById('removeAccountKey').textContent=key;
+    removeStatus.textContent='';
+    removeInput.value='';
+    removeError.textContent='';
+    removeConfirm.disabled=true;
+    removeDialog.showModal();
+  });
+  removeInput.addEventListener('input',()=>{
+    removeConfirm.disabled=removeInput.value.trim()!==selectedAccount?.key;
+  });
+  const cancelDelete=document.getElementById('removeAccountCancel');
+  cancelDelete.addEventListener('click',()=>removeDialog.close());
+  removeDialog.addEventListener('cancel',event=>{ if (removeInput.disabled) event.preventDefault(); });
+  removeDialog.addEventListener('close',()=>{ selectedAccount=null; });
+  document.getElementById('removeAccountForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if (!isAdmin || !selectedAccount || removeConfirm.disabled || removeInput.value.trim()!==selectedAccount.key) return;
+    const {key,account}=selectedAccount;
+    removeConfirm.disabled=cancelDelete.disabled=removeInput.disabled=true;
+    removeConfirm.textContent='Eliminando…';
+    try {
+      await roundWrite(db,async()=>{
+        const data=(await get(ref(db))).val();
+        if (!isAdmin || !data?.config) throw Error('Revisá la sesión del panel.');
+        const changes=accountRemoval(data,key,account,resumenBackup);
+        const logKey=push(ref(db,'logs')).key;
+        changes['logs/'+logKey]={tipo:'admin',subtipo:'cuenta_eliminada',mensaje:'Se eliminó una cuenta y sus datos asociados.',fecha:now()};
+        return changes;
+      });
+      votosRevelados.delete(key);
+      rescatesRevelados.delete(key);
+      removeStatus.textContent='Cuenta eliminada y recuentos actualizados.';
+      removeDialog.close();
+    } catch (error) {
+      removeError.textContent=error.message;
+      removeConfirm.disabled=false;
+    } finally {
+      removeConfirm.textContent='Eliminar cuenta';
+      cancelDelete.disabled=removeInput.disabled=false;
+    }
+  });
 
   async function resetearPin(username) {
     if (!isAdmin) return;
@@ -1325,3 +1392,4 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
 
   setInterval(() => { if (isAdmin) { renderRoundStatus(); actualizarEmpateEstado(); } }, 1000);
   setInterval(() => { if (isAdmin) renderCdSection(); }, 60000);
+  document.dispatchEvent(new Event('woofia-ready'));

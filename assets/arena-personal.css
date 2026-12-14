@@ -209,3 +209,58 @@ body[data-palette]:not([data-palette="axn"]) #grid .card:is(:hover,:focus-within
 #sceneMotion:hover { background:#111526; }
 @media (prefers-reduced-motion:reduce) { #sceneMotion { display:none; } }
 @media (max-height:540px) { .theme-panorama { height:76px; } }
+
+/* Idioma y composición de la cabecera. */
+.language-picker select {
+  min-height:36px; padding:5px 9px; border:1px solid var(--border); border-radius:6px;
+  color:var(--text); background:var(--card); cursor:pointer; font:600 14px Barlow,sans-serif;
+}
+.language-picker select:hover {border-color:var(--accent);}
+html:lang(en) .hero h1 {font-size:clamp(42px,5.25vw,74px);line-height:.95;}
+html[lang="zh-Hans"] .arena-page {
+  --display:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+html[lang="zh-Hans"] .hero h1 {font-size:clamp(35px,5.2vw,72px);line-height:1.13;letter-spacing:.01em;font-style:normal;}
+html[lang="zh-Hans"] .hero h1 em {font-style:normal;}
+html[lang="zh-Hans"] :is(.teaser-copy strong,.oracle-copy strong,#shadowTitle,.pred-heading h2,.cd-panel h2,.shadow-voice) {line-height:1.26;}
+html[lang="zh-Hans"] .wordmark {font-family:"Barlow Condensed",sans-serif;}
+html[lang="zh-Hans"] .card .name {font-size:clamp(16px,1.55vw,20px);line-height:1.28;letter-spacing:0;text-wrap:balance;}
+html[lang="zh-Hans"] :is(.winner-card .name,#modalName,#shadowAnswer,.chart-name-text,.pred-item .pred-name,.hall-name,.cd-card .name) {
+  line-height:1.26;white-space:normal;text-wrap:balance;overflow-wrap:anywhere;
+}
+html[lang="zh-Hans"] #shadowAnswer {font-size:clamp(21px,5.2vw,29px);}
+html[lang="zh-Hans"] #shadowGuess {font-family:inherit;min-width:0;}
+html[lang="zh-Hans"] .chart-name-text {text-align:right;}
+html[lang="zh-Hans"] .split-name {word-break:keep-all;}
+html[lang="zh-Hans"] .winner-card .name.split-name {font-size:clamp(21px,6.7vw,36px);max-width:100%;}
+html[lang="zh-Hans"] .pred-item.en-cd .pred-name::after {content:" (冷却中)";}
+html[lang="zh-Hans"] .cd-panel h2 {font-size:26px;}
+html[lang="zh-Hans"] :is(.shadow-heading p,.teaser-copy small,.oracle-copy small,.round-clock small) {letter-spacing:.03em;}
+.arena-page :is(.modal-text,.lm-desc,.shadow-voice,.up-name,.award-details,.theme-panorama) {overflow-wrap:anywhere;}
+.arena-page .shadow-ribbon {white-space:normal;text-align:center;line-height:1.2;}
+@media (max-width:900px) {
+  .arena-page .hero-landscape {mask-image:linear-gradient(90deg,#0004,#0005 77%,#0009);}
+  .arena-page .hero-copy {text-shadow:0 2px 5px #09121cd9;}
+  .arena-page .hero-copy p {text-wrap:balance;}
+}
+@media (max-width:740px) {
+  .mast {flex-wrap:wrap;gap:7px;padding-block:9px;}
+  .mast-actions {flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-left:auto;}
+  .language-picker select {min-height:34px;font-size:13px;padding:4px 6px;}
+}
+@media (max-width:680px) {
+  html:lang(en) .hero h1 {font-size:clamp(23px,6.8vw,46px);letter-spacing:-.03em;}
+  html[lang="zh-Hans"] .hero h1 {font-size:clamp(23px,7.3vw,45px);}
+  .arena-page .hero-copy {max-width:53%;}
+}
+@media (max-width:510px) {
+  .mast-actions {width:100%;justify-content:flex-end;}
+  .language-picker {margin-right:auto;}
+  .mast-actions .install {position:absolute;right:14px;top:7px;}
+  .arena-page .oracle-copy strong,.arena-page .teaser-copy strong {line-height:1.15;}
+  .arena-page .pred-heading {gap:8px;padding-inline:12px;}
+  .arena-page .pred-heading .oracle-icon {width:40px;height:40px;}
+  .arena-page .pred-btns button {min-width:0;padding:10px 6px;overflow-wrap:anywhere;}
+  .arena-page .pred-list {grid-template-columns:repeat(2,minmax(0,1fr));}
+}

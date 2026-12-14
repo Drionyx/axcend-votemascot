@@ -3,12 +3,17 @@ export function reserveLimit(config) {
   return Number.isSafeInteger(limit) && limit>0 ? limit : 1;
 }
 
+export function dailyAmount(config) {
+  const amount=config?.sombra_lenguetazos_diarios;
+  return Number.isSafeInteger(amount) && amount>0 ? amount : 1;
+}
+
 export function bonusLicks(state) {
   const amount=state?.lamidas_admin;
   return Number.isSafeInteger(amount) && amount>0 ? amount : 0;
 }
 
-export function dailyReserve(state, day, limit) {
+export function dailyReserve(state, day, limit, amount=1) {
   const saved=state?.reserva;
   let last=saved?.dia || '';
   let balance=Math.min(limit, Math.max(0,Number.isSafeInteger(saved?.saldo)?saved.saldo:0));
@@ -22,7 +27,7 @@ export function dailyReserve(state, day, limit) {
   // Una visita acredita un solo día, aunque hayan pasado varias fechas.
   if (day>last) {
     last=day;
-    if (balance<limit) balance++;
+    balance=Math.min(limit,balance+amount);
   }
   return {dia:last,saldo:balance,gasto:spent};
 }
