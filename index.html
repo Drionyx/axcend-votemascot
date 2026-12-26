@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="version" content="2.15.3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>WOOFIA XXL · Arena del clan</title>
 
@@ -47,6 +48,7 @@
 <link rel="stylesheet" href="./assets/arena-motion.css">
 <link rel="stylesheet" href="./assets/shadow.css">
 <link rel="stylesheet" href="./assets/medallas.css">
+<link rel="stylesheet" href="./assets/activity-entry.css">
 <script defer src="./assets/vendor/purify.js"></script>
 <script defer src="./assets/vendor/sha256.js"></script>
 <script defer src="./assets/pwa.js"></script>
@@ -135,17 +137,15 @@
 <div class="layout no-user" id="mainLayout">
   <aside class="col-user">
     <div class="user-panel" id="userPanel" style="display:none">
-      <div class="up-header">
-        <div class="up-avatar" id="upAvatar">?</div>
-        <div class="up-info">
-          <div class="up-label">Votando como</div>
-          <div class="up-name" id="upName">—</div>
-        </div>
-      </div>
-      <div class="up-section">
-        <div class="up-section-title">🏅 Mis medallas</div>
-        <div class="badges-row" id="badgesRow"></div>
-      </div>
+      <button type="button" class="up-header" id="profileOpen" aria-haspopup="dialog">
+        <span class="up-avatar" id="upAvatar">?</span>
+        <span class="up-info">
+          <span class="up-label">Votando como</span>
+          <span class="up-name" id="upName">—</span>
+          <span id="upTitle"></span>
+        </span>
+      </button>
+      <div id="activityEntry"></div>
       <button class="up-change-btn" id="btnCambiarUsuario2">⇄ Cambiar usuario</button>
       <button class="up-change-btn" id="btnCambiarPin">🔐 Cambiar PIN</button>
     </div>
@@ -414,11 +414,17 @@
   <div class="lb-counter" id="lb-counter"></div>
 </div>
 
-<div class="modal" id="modalConfirm" role="dialog" aria-modal="true" aria-label="Confirmar voto">
+<div class="modal" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="voteHeading modalName" aria-describedby="modalText">
 <div class="modal-content">
+<div class="vote-heading" id="voteHeading"></div>
 <div class="modal-img-wrap"><img id="modalImg" alt=""></div>
 <h2 id="modalName"></h2>
 <p class="modal-text" id="modalText">¿Confirmas tu voto? Solo se puede votar una vez.</p>
+<label class="vote-oracle" id="voteOracleBox">
+  <img src="./assets/medallas/oraculo.webp" width="40" height="40" alt="">
+  <span><strong id="voteOracleTitle"></strong><small id="voteOracleHint" aria-live="polite"></small></span>
+  <input type="checkbox" id="voteOracle" aria-labelledby="voteOracleTitle" aria-describedby="voteOracleHint" autocomplete="off">
+</label>
 <div class="modal-buttons">
 <button class="modal-btn modal-btn-cancel" onclick="cerrarModal()">Cancelar</button>
 <button class="modal-btn modal-btn-confirm" id="modalConfirmBtn" onclick="confirmarVoto()">Sí, votar</button>
@@ -481,7 +487,7 @@
       <div class="oracle-copy"><small>Oráculo</small><h2 id="predTitle">Predecir ganador</h2></div>
       <button type="button" class="pred-close" onclick="cerrarModalPrediccion()" aria-label="Cerrar predicción">×</button>
     </div>
-    <p class="pred-desc" id="predDesc">Elegí quién va a ganar. Tenés una predicción por ronda y cada acierto suma un punto de Oráculo.</p>
+    <p class="pred-desc" id="predDesc">Hacé una predicción por ronda. Cada acierto te da Oráculo (+10 PA). Cada tres aciertos seguidos ganás también Triple visión (+15 PA).</p>
     <input type="text" id="predSearch" class="pred-search" placeholder="Buscar personaje..." oninput="filtrarPredList()" aria-label="Buscar personaje...">
     <div class="pred-list" id="predList"></div>
     <div class="pred-btns">
@@ -641,5 +647,8 @@
 
 </script>
 <script defer src="./assets/navigation.js"></script>
+<template id="activityTemplate"><link rel="stylesheet" href="./assets/activity.css"><link rel="stylesheet" href="./assets/clan.css"></template>
+<script type="application/json" id="activityArt">[["pa","assets/actividad/actividad-96.webp"],["daily","assets/actividad/Presente.webp"],["cup","assets/actividad/copa.webp"],["boyfriend","assets/boyfriend.webp"],["bendito-rng","assets/medallas/bendito-rng.webp"],["clarividencia","assets/medallas/clarividencia.webp"],["cumlicker","assets/medallas/cumlicker.webp"],["dinastia","assets/medallas/dinastia.webp"],["doble-intuicion","assets/medallas/doble-intuicion.webp"],["elegido","assets/medallas/elegido.webp"],["good-boy","assets/medallas/good-boy.webp"],["lealtad-absoluta","assets/medallas/lealtad-absoluta.webp"],["lider","assets/medallas/lider.webp"],["miembro-ejemplar","assets/medallas/miembro-ejemplar.webp"],["no-correspondido","assets/medallas/no-correspondido.webp"],["oraculo","assets/medallas/oraculo.webp"],["primer-voto","assets/medallas/primer-voto.webp"],["primera-vista","assets/medallas/primera-vista.webp"],["rescatista","assets/medallas/rescatista.webp"],["sublider","assets/medallas/sublider.webp"],["support","assets/medallas/support.webp"],["triple-vision","assets/medallas/triple-vision.webp"],["veterano-axn","assets/medallas/veterano-axn.webp"],["voto-ganador","assets/medallas/voto-ganador.webp"]]</script>
+<div id="activityHost"></div>
 </body>
 </html>
