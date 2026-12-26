@@ -72,9 +72,8 @@ const secretAwards=[
   L('Votaste cinco veces por el mismo campeón sin que ganara en ninguna de esas cinco ocasiones.','You voted for the same champion five times without a win on any of those occasions.','你五次投票支持同一名角色，而该角色在这五次都未获胜。')]
 ];
 export function catalog(personal,stats,extra,seasons=[]){
-  const rows=[],labels={};
+  const rows=[];
   const add=(id,label,grade,qty,each,desc,hide=false)=>{
-    if(!hide)labels[id]=label;
     if(qty>0)rows.push({id,label,grade,qty,each,desc,hidden:hide,pa:qty*each});
   };
   add('primer-voto',first,2,count(stats.primer_voto_ronda),rates.f,L('Registraste el primer voto normal de una ronda. Una sola persona puede ganarla por ronda.','You cast the first regular vote. Only one player can earn this medal each round.','你投出了本轮第一张普通选票。每轮只有一人可获得。'));
@@ -97,7 +96,7 @@ export function catalog(personal,stats,extra,seasons=[]){
   if(extra.top)add('support',L('Más rescates','Top supporter','救援之星'),6,1,0,L('Estás entre quienes más rescates apoyaron.','You are among the most active rescue supporters.','你是参与救援次数最多的成员之一。'));
   const actions=Object.entries(acts).map(([k,label])=>({label,each:rates[k],qty:count(personal[k]),pa:rates[k]*count(personal[k])}));
   const sum=arr=>arr.reduce((a,r)=>a+r.pa,0),base=sum(actions),bonus=sum(rows);
-  return {rows,labels,actions,base,bonus,total:base+bonus,record,hits,triples,progress,streak:count(stats.streak_actual),best:bestStreak(stats)};
+  return {rows,actions,base,bonus,total:base+bonus,record,hits,triples,progress,streak:count(stats.streak_actual),best:bestStreak(stats)};
 }
 export function entry(){
   return btn('cup',img('pa')+'<span><small>'+name+'</small><b id="paValue">…</b></span><i>↗</i>','pa-primary')+

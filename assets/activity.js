@@ -99,6 +99,7 @@ function paint(){
  if(!a)return;
  const data=model(a);
  const identity=renderIdentity(a,data.d);
+ editor.refresh(data.d);
  const loading=!a.profileReady||!a.statsReady||a.ready.size!==3;
  document.getElementById('profileOpen').disabled=loading;
  root.getElementById('editHero').disabled=loading;

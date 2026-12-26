@@ -3024,20 +3024,21 @@
    ['lealtad-absoluta',1,local('Alma del clan','Heart of the Clan','公会之魂')],
    ['veterano-axn',1,local('Vieja guardia','Old Guard','元老卫士')],
    ['dinastia',1,local('Soberano de AXN','AXN Sovereign','AXN 主宰')],
-   ['good-boy',1,'Goodest Boy',true],
-   ['boyfriend',1,local('Material de novio','Boyfriend Material','理想男友'),true],
-   ['no-correspondido',1,local('Corazón de cristal','Glass Heart','玻璃心'),true],
-   ['primera-vista',1,local('Flechazo','Love Struck','一眼倾心'),true],
-   ['elegido',1,local('Hijo del destino','Child of Fate','命运之子'),true],
-   ['cumlicker',1,local('Lengua de oro','Golden Tongue','黄金之舌'),true]
+   ['good-boy',1,'Goodest Boy'],
+   ['boyfriend',1,local('Material de novio','Boyfriend Material','理想男友')],
+   ['no-correspondido',1,local('Corazón de cristal','Glass Heart','玻璃心')],
+   ['primera-vista',1,local('Flechazo','Love Struck','一眼倾心')],
+   ['elegido',1,local('Hijo del destino','Child of Fate','命运之子')],
+   ['cumlicker',1,local('Lengua de oro','Golden Tongue','黄金之舌')]
   ];
   const none=local('Sin título','No title','不佩戴称号');
   const rookie=local('Recluta AXN','AXN Recruit','AXN 新人');
   const profileTitle=id=>id==='axn'?rookie:titles.find(t=>t[0]===id)?.[2]||'';
+  const earnedMedal=(d,id,target)=>d.rows.find(r=>r.id===id&&r.qty>=target);
   function eligible(d,id){
    if(!id||id==='axn')return true;
    const target=titles.find(t=>t[0]===id);
-   return !!target&&d.rows.some(r=>r.id===id&&r.qty>=target[1]);
+   return !!target&&!!earnedMedal(d,id,target[1]);
   }
   const safePhoto=s=>typeof s==='string'&&s.length<=32768&&/^data:image\/(jpeg|webp);base64,[a-z0-9+/]+={0,2}$/i.test(s)?s:'';
   const initial=name=>escapeHTML(Array.from(name||'?')[0].toUpperCase());
@@ -3057,13 +3058,13 @@
    return `<span class="badgeInitial">${face(p.foto,account.display)}</span><span>${title||editLabel}</span>${editPen}`;
   }
   function options(d){
-   const result=[{id:'',title:none,ready:true},{id:'axn',title:rookie,ready:true,art:'pa',rule:local('Miembro del clan','Clan member','公会成员')}];
-   for(const [id,target,title,hidden] of titles){
-    const medal=d.rows.find(r=>r.id===id),qty=medal?.qty||0;
-    if(hidden&&qty<target)continue;
-    result.push({id,title,art:id,hidden,ready:qty>=target,rule:(medal?.label||d.labels[id])+(target>1?' · '+Math.min(target,qty)+'/'+target:'')});
+   const result=[{id:'',title:none},{id:'axn',title:rookie,art:'pa',rule:local('Miembro del clan','Clan member','公会成员')}];
+   for(const [id,target,title] of titles){
+    const medal=earnedMedal(d,id,target);
+    if(!medal)continue;
+    result.push({id,title,art:id,hidden:medal.hidden,rule:medal.label+(target>1?' · ×'+target:'')});
    }
-   return result.sort((a,b)=>Number(b.ready)-Number(a.ready));
+   return result;
   }
   const selectPhoto=local('Elegir imagen','Choose photo','选择图片');
   const removePhoto=local('Quitar imagen','Remove photo','移除图片');
@@ -3074,7 +3075,7 @@
   const privacy=local('La foto y el título se ven en la clasificación del clan. Se guarda solo el recorte.','Your photo and title appear in clan rankings. Only the crop is saved.','头像和称号将显示在公会排行榜上。仅保存裁剪后的图片。');
   const secretWarning=local('Al equiparlo, otros miembros podrán ver este título secreto.','Equipping this title makes it visible to other members.','佩戴后，其他成员将能看到这个隐藏称号。');
   const saveText=local('Guardar perfil','Save profile','保存资料');
-  const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/></svg>';
+  const available=local('Disponibles','Available','可用');
   function profileEditor(root,save){
    const dlg=document.createElement('dialog');
    dlg.id='customize';dlg.setAttribute('aria-labelledby','customTitle');
@@ -3090,9 +3091,10 @@
    const close=()=>{if(dlg.open)dlg.close();reset();};
    function open(a,d){
     if(dlg.open)return;
-    const list=options(d),prev=a.profile||{};
+    const prev=a.profile||{};
+    let list=[];
     const s=session={id:a.id,source:null,loading:0,saving:false,photo:safePhoto(prev.foto),selected:eligible(d,prev.titulo)?prev.titulo||'':'',x:0,y:0};
-    const item=t=>`<button type="button" class="choice" data-title="${t.id}" ${t.ready?'':'disabled'}><span class="pickIcon">${t.art?img(t.art):'—'}</span><span><b>${t.title}</b>${t.rule?'<small>'+escapeHTML(t.rule)+'</small>':''}</span>${t.ready?'<i aria-hidden="true"></i>':lock}</button>`;
+    const item=t=>`<button type="button" class="choice" data-title="${t.id}"><span class="pickIcon">${t.art?img(t.art):'—'}</span><span><b>${t.title}</b>${t.rule?'<small>'+escapeHTML(t.rule)+'</small>':''}</span><i aria-hidden="true"></i></button>`;
     dlg.innerHTML=`<div class="editTop"><h2 id="customTitle">${editLabel}</h2><button type="button" class="xEdit" aria-label="${local('Cerrar','Close','关闭')}">×</button></div>
    <div class="customGrid"><section class="portraitSide"><div class="portraitShow">
     <div class="portraitFrame"><div class="preview"></div><canvas width="224" height="224" tabindex="0" aria-label="${adjust}" hidden></canvas></div>
@@ -3100,17 +3102,31 @@
    </div><div class="cropTools" hidden><label>${local('Zoom','Zoom','缩放')} <input type="range" min="1" max="3" step="0.02" value="1"></label><small>${adjust}</small></div>
    <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
    <div class="photoActions"><button type="button" class="pickPhoto">${camera} ${selectPhoto}</button><button type="button" class="clearPhoto">${removePhoto}</button></div>
-   <small class="format">JPG · PNG · WebP · 12 MB</small><small class="sharing">${privacy}</small><small class="secretWarning" hidden>${secretWarning}</small>
-   </section><section class="titleSide"><div class="spread"><h3>${titleLabel}</h3><small>${local('Disponibles','Available','可用')} · ${list.filter(t=>t.ready&&t.id).length}</small></div>
-     <div class="choices">${list.map(item).join('')}</div></section></div>
+   <small class="format">JPG · PNG · WebP · 12 MB</small><small class="sharing">${privacy}</small><small class="secretWarning" hidden></small>
+   </section><section class="titleSide"><div class="spread"><h3>${titleLabel}</h3><small class="titleCount"></small></div>
+     <div class="choices"></div></section></div>
    <div class="editFoot"><span role="status"></span><button type="button" class="saveUser">${saveText}</button></div>`;
     const file=q('[type=file]'),zoom=q('[type=range]'),canvas=q('canvas'),ctx=canvas.getContext('2d'),saveButton=q('.saveUser');
     const status=txt=>q('[role=status]').textContent=txt;
     const select=id=>{
-     s.selected=id;
-     for(const el of dlg.querySelectorAll('[data-title]'))el.setAttribute('aria-pressed',String(el.dataset.title===id));
-     q('#wearing').textContent=profileTitle(id)||none;
-     q('.secretWarning').hidden=!list.find(t=>t.id===id)?.hidden;
+     const chosen=list.find(t=>t.id===id)||list[0];
+     s.selected=chosen.id;
+     for(const el of dlg.querySelectorAll('[data-title]'))el.setAttribute('aria-pressed',String(el.dataset.title===chosen.id));
+     q('#wearing').textContent=chosen.title;
+     const warning=q('.secretWarning');
+     warning.hidden=!chosen.hidden;
+     warning.textContent=chosen.hidden?secretWarning:'';
+    };
+    // Si cambia el progreso durante la edición, conservá la foto y la selección válida.
+    s.refresh=data=>{
+     const next=options(data);
+     if(next.length===list.length&&next.every((t,i)=>t.id===list[i].id))return;
+     const focused=root.activeElement?.dataset.title;
+     list=next;
+     q('.titleCount').textContent=available+' · '+list.filter(t=>t.id).length;
+     q('.choices').innerHTML=list.map(item).join('');
+     select(s.selected);
+     if(focused!==undefined)(q('[data-title="'+focused+'"]')||q('.choice[aria-pressed=true]')).focus({preventScroll:true});
     };
     const draw=()=>{
      const src=s.source,n=canvas.width;
@@ -3187,9 +3203,9 @@
       s.saving=false;q('.customGrid').inert=false;busy(false);
      }
     };
-    select(s.selected);draw();dlg.showModal();dlg.scrollTop=0;document.body.classList.add('profile-open');
+    s.refresh(d);draw();dlg.showModal();dlg.scrollTop=0;document.body.classList.add('profile-open');
    }
-   return {open,close};
+   return {open,close,refresh:d=>session?.refresh(d)};
   }
 
   const normalized = value => value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_').replace(/[^a-z0-9_-]/g,'');
@@ -4274,9 +4290,8 @@
     local('Votaste cinco veces por el mismo campeón sin que ganara en ninguna de esas cinco ocasiones.','You voted for the same champion five times without a win on any of those occasions.','你五次投票支持同一名角色，而该角色在这五次都未获胜。')]
   ];
   function catalog$1(personal,stats,extra,seasons=[]){
-    const rows=[],labels={};
+    const rows=[];
     const add=(id,label,grade,qty,each,desc,hide=false)=>{
-      if(!hide)labels[id]=label;
       if(qty>0)rows.push({id,label,grade,qty,each,desc,hidden:hide,pa:qty*each});
     };
     add('primer-voto',first,2,count(stats.primer_voto_ronda),rates.f,local('Registraste el primer voto normal de una ronda. Una sola persona puede ganarla por ronda.','You cast the first regular vote. Only one player can earn this medal each round.','你投出了本轮第一张普通选票。每轮只有一人可获得。'));
@@ -4299,7 +4314,7 @@
     if(extra.top)add('support',local('Más rescates','Top supporter','救援之星'),6,1,0,local('Estás entre quienes más rescates apoyaron.','You are among the most active rescue supporters.','你是参与救援次数最多的成员之一。'));
     const actions=Object.entries(acts).map(([k,label])=>({label,each:rates[k],qty:count(personal[k]),pa:rates[k]*count(personal[k])}));
     const sum=arr=>arr.reduce((a,r)=>a+r.pa,0),base=sum(actions),bonus=sum(rows);
-    return {rows,labels,actions,base,bonus,total:base+bonus,record,hits,triples,progress,streak:count(stats.streak_actual),best:bestStreak(stats)};
+    return {rows,actions,base,bonus,total:base+bonus,record,hits,triples,progress,streak:count(stats.streak_actual),best:bestStreak(stats)};
   }
   function entry(){
     return btn('cup',img('pa')+'<span><small>'+name+'</small><b id="paValue">…</b></span><i>↗</i>','pa-primary')+
@@ -4530,6 +4545,7 @@
    if(!a)return;
    const data=model(a);
    const identity=renderIdentity(a,data.d);
+   editor.refresh(data.d);
    const loading=!a.profileReady||!a.statsReady||a.ready.size!==3;
    document.getElementById('profileOpen').disabled=loading;
    root.getElementById('editHero').disabled=loading;

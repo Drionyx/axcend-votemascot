@@ -56,11 +56,9 @@
 .titleSide h3{font-size:24px}.titleSide .spread{margin:0 0 10px}
 .choices{display:grid;gap:6px;align-content:start;overflow:auto;max-height:min(445px,58dvh);scrollbar-width:thin;padding:3px 7px 3px 3px;scrollbar-color:var(--border) transparent}
 .choice{display:grid;grid-template-columns:40px minmax(0,1fr) 21px;align-items:center;gap:11px;text-align:left;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);line-height:1.2}
-.choice:disabled{opacity:1;background:color-mix(in srgb,var(--card) 52%,var(--bg));color:var(--muted)}
-.choice:disabled img{filter:grayscale(.8);opacity:.7}
 .choice small{display:block;margin-top:4px;font-size:13px}
 .choice i{border:1px solid var(--border);border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
-.choice:hover:enabled,.choice[aria-pressed=true]{border-color:var(--accent)}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--accent)}
 .choice[aria-pressed=true]{background:color-mix(in srgb,var(--card) 90%,var(--accent))}
 .choice[aria-pressed=true] i{background:var(--accent);color:var(--ink)}
 .choice[aria-pressed=true] i:before{content:'✓';font-weight:800;font-style:normal}
