@@ -1,3 +1,4 @@
+import {removeActivity,removeChoice} from './activity-data.js';
 // La misma depuración se aplica a los datos activos y a cada copia restaurable.
 import {now, roundId, closed as isClosed} from './round.js';
 
@@ -23,16 +24,13 @@ function removeFromRound(data, user, prefix, changes) {
       if (name && data[counts]?.[name] > 0) set(counts+'/'+name,data[counts][name]-1);
     }
   }
-  if (cfg.primer_votante?.username === user) {
-    const next = Object.entries(data.votantes || {})
-      .filter(([id,vote])=>id!==user && vote?.fecha && data.usuarios?.[id])
-      .sort(([,a],[,b])=>a.fecha-b.fecha)[0];
-    if (closed || !next || cfg.primer_votante.resetToken !== roundId(cfg)) {
-      set('config/primer_votante',null);
-    } else {
-      const [id,vote] = next;
-      set('config/primer_votante',{username:id,usernameOriginal:vote.nombreOriginal || id,fecha:vote.fecha,resetToken:roundId(cfg)});
-      set('stats_usuarios/'+id+'/primer_voto_ronda',(data.stats_usuarios?.[id]?.primer_voto_ronda || 0)+1);
+  if(data.actividad)removeActivity(data,user,set);
+  if(cfg.primer_votante?.username===user){
+    if(closed)set('config/primer_votante',null);
+    else {
+      const promoted={};
+      removeChoice(data,user,promoted,false,true);
+      for(const [path,value] of Object.entries(promoted))set(path,value);
     }
   }
 }

@@ -49,7 +49,7 @@
     "🎲 DESEMPATE POR DADOS 🎲": ["🎲 DICE TIEBREAK 🎲","🎲 掷骰决胜 🎲"],
     "Confirmar predicción": ["Confirm prediction","确认预测"],
     "Buscar personaje...": ["Search characters…","搜索角色…"],
-    "Elegí quién va a ganar. Tenés una predicción por ronda y cada acierto suma un punto de Oráculo.": ["Who will win? Make one prediction per round. Each correct pick earns an Oracle point.","谁会获胜？每轮可预测一次，猜对即可获得 1 点先知积分。"],
+    "Hacé una predicción por ronda. Cada acierto te da Oráculo (+10 PA). Cada tres aciertos seguidos ganás también Triple visión (+15 PA).": ["Make one prediction per round. Each correct pick earns Oracle (+10 PA). Every three in a row also earn Triple Vision (+15 PA).","每轮可预测一次。每次猜中可获得「先知」勋章（+10 PA），每连续猜中三次还可获得「三重预见」勋章（+15 PA）。"],
     "Cerrar predicción": ["Close prediction","关闭预测窗口"],
     "Predecir ganador": ["Predict the winner","预测冠军"],
     "Oráculo": ["Oracle","先知"],
@@ -229,9 +229,7 @@
     "Primer voto": ["First vote","首票"],
     "Rescatista (": ["Rescuer (","救援者（"],
     "El que más rescates ha emitido": ["Most rescues made","累计救援次数最多"],
-    "Racha x": ["Streak ×","连中 ×"],
     "Oráculo x": ["Oracle ×","先知 ×"],
-    "Aciertos:": ["Correct picks ×","命中 ×"],
     "Logro secreto del misterio": ["Secret mystery achievement","神秘吉祥物隐藏成就"],
     "Ronda": ["Round","第"],
     "Tirando dados...": ["Rolling the dice…","掷骰中…"],
@@ -436,250 +434,6 @@
         'Vote for the next AXCEND LATAM clan mascot. One vote per player. Results at the end of the round.',
         '为 AXCEND LATAM 公会选出下一位吉祥物。每人一票，投票结束后公布结果。');
     }
-  }
-
-  // Nombres de https://sectionhunk.moe/char enlazados por ID con sus catálogos en, cn y tw.
-  // La tercera columna, si difiere, es un alias de búsqueda en chino tradicional.
-  // Los votos, el historial y las respuestas del misterio conservan la clave original.
-  const names$1 = [
-    ["Akaoni Atsushi", "赤鬼淳史"],
-    ["Aldun", "阿尔顿", "阿爾頓"],
-    ["Baade", "巴德"],
-    ["Baiel", "博耶"],
-    ["Beernox", "彼亚诺斯", "彼亞諾斯"],
-    ["Boss Ren", "任富言"],
-    ["Byun Woogyu", "卞宇奎"],
-    ["Capt. Locke", "卡‧拉特"],
-    ["Choi Yuhee", "崔鼬熙"],
-    ["Choi Yuhyun", "崔鼬玄"],
-    ["Code B", "代号B", "代號B"],
-    ["Code K", "代号K", "代號K"],
-    ["Code XY", "代号XY", "代號XY"],
-    ["Covetous Wolf", "贪狼", "貪狼"],
-    ["Crimson Moon Code B", "赤月的代号B", "赤月的代號B"],
-    ["Croc Nile", "冰九"],
-    ["Croklein", "库克莱恩", "庫克萊恩"],
-    ["Dallawan", "达拉万", "達拉萬"],
-    ["Damian", "达米安", "達米安"],
-    ["Delacroy", "多拉克罗亚", "多拉克羅亞"],
-    ["Divine Blessing Suichong", "降祐之夕岁崇", "降祐之夕歲崇"],
-    ["Duncan Charles", "邓肯‧查拉斯", "鄧肯‧查拉斯"],
-    ["Famido", "法米多"],
-    ["Fogue", "弗格"],
-    ["Gandope", "甘德普"],
-    ["Golden Ryder", "金鸣连驾", "金鳴連駕"],
-    ["Guala", "谷勒塔"],
-    ["Hakui", "白威"],
-    ["Haniya", "哈尼耶"],
-    ["Hellhound Anuberus", "冥界卫犬阿努比洛斯", "冥界衛犬阿努比洛斯"],
-    ["Invisible Man", "透明人"],
-    ["Izuminosuke", "泉之助"],
-    ["Jeffery", "杰佛瑞", "傑佛瑞"],
-    ["Jet Black", "喷射布莱克", "噴射布萊克"],
-    ["Ju Chenhan", "居晨翰"],
-    ["Kagekuni", "景国", "景國"],
-    ["Kantos", "卡托斯"],
-    ["Khafka", "卡夫卡"],
-    ["Kumoyama", "云山", "雲山"],
-    ["Kyrian", "奇里叶", "奇里葉"],
-    ["Leo von Narcis", "里欧", "里歐"],
-    ["Lin Yuzhan", "林煜崭", "林煜嶄"],
-    ["Meng", "孟叔"],
-    ["Mengkui", "蒙奎"],
-    ["Mikeroo", "麦克", "麥克"],
-    ["Model AZ", "AZ型智慧小管家"],
-    ["Mountain Lord Lee Taeho", "五峰山君李泰虎"],
-    ["Moyru", "莫伊鲁", "莫伊魯"],
-    ["Muwatakha", "穆瓦塔卡"],
-    ["Orem", "奥雷姆", "奧雷姆"],
-    ["Otherworld Blade Mumei", "异世之刃无名", "異世之刃無名"],
-    ["Owlbert", "威尔伯特", "威爾伯特"],
-    ["Oyamada Mataya", "小山田又弥", "小山田又彌"],
-    ["Paddy", "潘迪"],
-    ["Paper Bag Man", "纸袋人", "紙袋人"],
-    ["Paul the Bear", "波勒佩尔", "波勒佩爾"],
-    ["Racles", "埃雷斯"],
-    ["Ricano", "瑞卡诺", "瑞卡諾"],
-    ["Rutenix", "鲁特尼希", "魯特尼希"],
-    ["Saeng", "绚", "絢"],
-    ["Shibahiko", "柴彦", "柴彥"],
-    ["Shin Rirang", "申里狼"],
-    ["Souran", "苍岚", "蒼嵐"],
-    ["Spunk", "斯巴克"],
-    ["Sylas", "赛拉斯", "賽拉斯"],
-    ["Tamamaru", "玉丸"],
-    ["Tayangsuyi", "答扬速亦", "答揚速亦"],
-    ["Thug Ed", "炎八"],
-    ["Tyrantino", "塔兰迪欧", "塔蘭迪歐"],
-    ["Wang", "旺"],
-    ["Warmaster Hakui", "银煌斗神白威", "銀煌鬥神白威"],
-    ["Watanabe Hitoha", "渡边一羽", "渡邊一羽"],
-    ["Water loving Paul", "欢水的波勒佩尔", "歡水的波勒佩爾"],
-    ["Wave Charger Dallawan", "浪尖奔牛达拉万", "浪尖奔牛達拉萬"],
-    ["Xuying", "旭影"],
-    ["Ya Namhyun", "夜南贤", "夜南賢"],
-    ["Yan Jiming", "阎纪明", "閻紀明"],
-    ["Ying Hugeeu", "阿佑"],
-    ["Yorick", "亚罗里克", "亞羅里克"],
-    ["Yugo", "熊梧"],
-    ["Zetto", "桀特"],
-  ];
-
-  // «Capt Locke» y «Capt. Locke» son dos claves históricas del mismo personaje.
-  function fold(name) {
-    return String(name).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f\s._:‧·-]/g,'');
-  }
-  const labels = new Map();
-  const aliases = new Map();
-  for (const [name, cn, tw] of names$1) {
-    const key = fold(name);
-    labels.set(key, cn);
-    aliases.set(key, [key, fold(cn), ...(tw ? [fold(tw)] : [])]);
-  }
-
-  function championName(name) {
-    return local(name, name, labels.get(fold(name)) || name);
-  }
-
-  function matchesChampion(name, query) {
-    const text = fold(query);
-    return Boolean(text && aliases.get(fold(name))?.some(alias => alias.includes(text)));
-  }
-
-  // Separar el título y el nombre en pantallas estrechas sin alterar el texto copiable.
-  const breaks = new Map([
-    ['AZ型智慧小管家', 3], ['银煌斗神白威', 4], ['冥界卫犬阿努比洛斯', 4],
-    ['赤月的代号B', 3], ['降祐之夕岁崇', 4], ['五峰山君李泰虎', 4],
-    ['异世之刃无名', 4], ['欢水的波勒佩尔', 3], ['浪尖奔牛达拉万', 4]
-  ]);
-  function paintChampionName(element, name) {
-    const label = championName(name);
-    if (element.textContent === label) return;
-    const at = breaks.get(label);
-    element.classList.toggle('split-name', Boolean(at));
-    if (at) element.replaceChildren(label.slice(0, at), document.createElement('wbr'), label.slice(at));
-    else element.textContent = label;
-  }
-
-  // Algunos visores móviles restringen el almacenamiento a la pestaña actual.
-  function storage(name) {
-    const memory = new Map();
-    let native;
-    try {
-      native = window[name];
-      native.setItem('axcend_storage_probe','1');
-      native.removeItem('axcend_storage_probe');
-    } catch { native = null; }
-    return {
-      getItem(key) {
-        try { if (native) return native.getItem(key); } catch { native = null; }
-        return memory.get(key) ?? null;
-      },
-      setItem(key,value) {
-        memory.set(key,String(value));
-        try { native?.setItem(key,String(value)); } catch { native = null; }
-      },
-      removeItem(key) {
-        memory.delete(key);
-        try { native?.removeItem(key); } catch { native = null; }
-      }
-    };
-  }
-  const preferences = storage('localStorage');
-  const session = storage('sessionStorage');
-  async function pinDigest(text) {
-    if (!globalThis.crypto?.subtle) return window.sha256(text);
-    const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-  }
-
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const active = new Set();
-
-  function animate(element, frames, duration) {
-    if (!element?.animate || reducedMotion.matches || document.hidden) return;
-    const animation = element.animate(frames, {duration, easing:'cubic-bezier(.2,.75,.24,1)'});
-    active.add(animation);
-    const done = () => active.delete(animation);
-    animation.addEventListener('finish', done, {once:true});
-    animation.addEventListener('cancel', done, {once:true});
-    return animation;
-  }
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) for (const animation of active) animation.cancel();
-  });
-
-  // La ceremonia empieza al ver el podio; las actualizaciones de datos conservan su tarjeta.
-  let releasePodium;
-  function stopWatchingAward() { releasePodium?.(); releasePodium = null; }
-  function presentAward(card, key) {
-    stopWatchingAward();
-    if (session.getItem('woofia_award_seen') === key) return;
-    let inView = !('IntersectionObserver' in window);
-    const overlays = document.querySelectorAll('dialog,[role="dialog"],#diceOverlay,#maintenanceOverlay,#lightbox');
-    const reveal = () => {
-      if (!inView || !card.isConnected || document.hidden || [...overlays].some(el => el.getClientRects().length)) return;
-      stopWatchingAward();
-      session.setItem('woofia_award_seen', key);
-      if (reducedMotion.matches) return;
-      const settle = event => {
-        if (event.animationName !== 'award-sheen') return;
-        card.classList.remove('awarding');
-        card.removeEventListener('animationend', settle);
-        card.removeEventListener('animationcancel', settle);
-      };
-      card.addEventListener('animationend', settle);
-      card.addEventListener('animationcancel', settle);
-      card.classList.add('awarding');
-    };
-    const covers = new MutationObserver(reveal);
-    overlays.forEach(el => covers.observe(el,{attributes:true,attributeFilter:['class','style','open']}));
-    const viewport = inView ? null : new IntersectionObserver(entries => {
-      inView = entries[entries.length-1].intersectionRatio >= .15;
-      reveal();
-    }, {threshold:.15});
-    document.addEventListener('visibilitychange',reveal);
-    releasePodium = () => {
-      viewport?.disconnect();
-      covers.disconnect();
-      document.removeEventListener('visibilitychange',reveal);
-    };
-    viewport?.observe(card);
-    reveal();
-  }
-
-  function updateMedals(row, badges) {
-    if (!badges.length) {
-      const empty = tr("Tus medallas aparecerán aquí.");
-      if (row.textContent !== empty) row.textContent = empty;
-      return;
-    }
-    if (!row.firstElementChild) row.replaceChildren();
-    const byType = new Map(Array.from(row.children, node => [node.dataset.medal, node]));
-    badges.forEach((badge, index) => {
-      const existing = byType.get(badge.cls);
-      const chip = existing || document.createElement('span');
-      byType.delete(badge.cls);
-      if (!existing) {
-        chip.className = 'badge-chip ' + badge.cls;
-        chip.dataset.medal = badge.cls;
-      }
-      if (row.children[index] !== chip) row.insertBefore(chip, row.children[index] || null);
-      if (chip.textContent !== badge.text) {
-        chip.textContent = badge.text;
-        if (badge.icon) {
-          const icon=document.createElement('img');
-          icon.src=badge.icon;icon.alt='';chip.prepend(icon);
-        }
-        animate(chip, [
-          {opacity:.55, transform:'translateY(3px) scale(.96)'},
-          {opacity:1, transform:'translateY(-1px) scale(1.035)', offset:.6},
-          {opacity:1, transform:'none'}
-        ], 420);
-      }
-      chip.title = badge.title;
-    });
-    for (const node of byType.values()) node.remove();
   }
 
   /**
@@ -3028,7 +2782,7 @@
    */
   registerCoreComponents('');
 
-  var name = "firebase";
+  var name$q = "firebase";
   var version$3 = "10.7.1";
 
   /**
@@ -3047,7 +2801,7 @@
    * See the License for the specific language governing permissions and
    * limitations under the License.
    */
-  registerVersion(name, version$3, 'cdn');
+  registerVersion(name$q, version$3, 'cdn');
 
   const i=!1,o="${JSCORE_VERSION}",assert=function(e,t){if(!e)throw assertionError(t)},assertionError=function(e){return new Error("Firebase Database ("+o+") INTERNAL ASSERT FAILED: "+e)},stringToByteArray$1=function(e){const t=[];let n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<128?t[n++]=i:i<2048?(t[n++]=i>>6|192,t[n++]=63&i|128):55296==(64512&i)&&r+1<e.length&&56320==(64512&e.charCodeAt(r+1))?(i=65536+((1023&i)<<10)+(1023&e.charCodeAt(++r)),t[n++]=i>>18|240,t[n++]=i>>12&63|128,t[n++]=i>>6&63|128,t[n++]=63&i|128):(t[n++]=i>>12|224,t[n++]=i>>6&63|128,t[n++]=63&i|128);}return t},s={byteToCharMap_:null,charToByteMap_:null,byteToCharMapWebSafe_:null,charToByteMapWebSafe_:null,ENCODED_VALS_BASE:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",get ENCODED_VALS(){return this.ENCODED_VALS_BASE+"+/="},get ENCODED_VALS_WEBSAFE(){return this.ENCODED_VALS_BASE+"-_."},HAS_NATIVE_SUPPORT:"function"==typeof atob,encodeByteArray(e,t){if(!Array.isArray(e))throw Error("encodeByteArray takes an array as a parameter");this.init_();const n=t?this.byteToCharMapWebSafe_:this.byteToCharMap_,r=[];for(let t=0;t<e.length;t+=3){const i=e[t],o=t+1<e.length,s=o?e[t+1]:0,a=t+2<e.length,l=a?e[t+2]:0,h=i>>2,c=(3&i)<<4|s>>4;let d=(15&s)<<2|l>>6,u=63&l;a||(u=64,o||(d=64)),r.push(n[h],n[c],n[d],n[u]);}return r.join("")},encodeString(e,t){return this.HAS_NATIVE_SUPPORT&&!t?btoa(e):this.encodeByteArray(stringToByteArray$1(e),t)},decodeString(e,t){return this.HAS_NATIVE_SUPPORT&&!t?atob(e):function(e){const t=[];let n=0,r=0;for(;n<e.length;){const i=e[n++];if(i<128)t[r++]=String.fromCharCode(i);else if(i>191&&i<224){const o=e[n++];t[r++]=String.fromCharCode((31&i)<<6|63&o);}else if(i>239&&i<365){const o=((7&i)<<18|(63&e[n++])<<12|(63&e[n++])<<6|63&e[n++])-65536;t[r++]=String.fromCharCode(55296+(o>>10)),t[r++]=String.fromCharCode(56320+(1023&o));}else {const o=e[n++],s=e[n++];t[r++]=String.fromCharCode((15&i)<<12|(63&o)<<6|63&s);}}return t.join("")}(this.decodeStringToByteArray(e,t))},decodeStringToByteArray(e,t){this.init_();const n=t?this.charToByteMapWebSafe_:this.charToByteMap_,r=[];for(let t=0;t<e.length;){const i=n[e.charAt(t++)],o=t<e.length?n[e.charAt(t)]:0;++t;const s=t<e.length?n[e.charAt(t)]:64;++t;const a=t<e.length?n[e.charAt(t)]:64;if(++t,null==i||null==o||null==s||null==a)throw new DecodeBase64StringError;const l=i<<2|o>>4;if(r.push(l),64!==s){const e=o<<4&240|s>>2;if(r.push(e),64!==a){const e=s<<6&192|a;r.push(e);}}}return r},init_(){if(!this.byteToCharMap_){this.byteToCharMap_={},this.charToByteMap_={},this.byteToCharMapWebSafe_={},this.charToByteMapWebSafe_={};for(let e=0;e<this.ENCODED_VALS.length;e++)this.byteToCharMap_[e]=this.ENCODED_VALS.charAt(e),this.charToByteMap_[this.byteToCharMap_[e]]=e,this.byteToCharMapWebSafe_[e]=this.ENCODED_VALS_WEBSAFE.charAt(e),this.charToByteMapWebSafe_[this.byteToCharMapWebSafe_[e]]=e,e>=this.ENCODED_VALS_BASE.length&&(this.charToByteMap_[this.ENCODED_VALS_WEBSAFE.charAt(e)]=e,this.charToByteMapWebSafe_[this.ENCODED_VALS.charAt(e)]=e);}}};class DecodeBase64StringError extends Error{constructor(){super(...arguments),this.name="DecodeBase64StringError";}}const base64Encode=function(e){const t=stringToByteArray$1(e);return s.encodeByteArray(t,!0)},base64urlEncodeWithoutPadding=function(e){return base64Encode(e).replace(/\./g,"")},base64Decode=function(e){try{return s.decodeString(e,!0)}catch(e){console.error("base64Decode failed: ",e);}return null};function deepCopy(e){return deepExtend(void 0,e)}function deepExtend(e,t){if(!(t instanceof Object))return t;switch(t.constructor){case Date:return new Date(t.getTime());case Object:void 0===e&&(e={});break;case Array:e=[];break;default:return t}for(const n in t)t.hasOwnProperty(n)&&"__proto__"!==n&&(e[n]=deepExtend(e[n],t[n]));return e}const getDefaultsFromGlobal=()=>function getGlobal(){if("undefined"!=typeof self)return self;if("undefined"!=typeof window)return window;if("undefined"!=typeof global)return global;throw new Error("Unable to locate global object.")}().__FIREBASE_DEFAULTS__,getDefaults=()=>{try{return getDefaultsFromGlobal()||(()=>{if("undefined"==typeof process||void 0===process.env)return;const e=process.env.__FIREBASE_DEFAULTS__;return e?JSON.parse(e):void 0})()||(()=>{if("undefined"==typeof document)return;let e;try{e=document.cookie.match(/__FIREBASE_DEFAULTS__=([^;]+)/);}catch(e){return}const t=e&&base64Decode(e[1]);return t&&JSON.parse(t)})()}catch(e){return void console.info(`Unable to get __FIREBASE_DEFAULTS__ due to: ${e}`)}},getDefaultEmulatorHostnameAndPort=e=>{const t=(e=>{var t,n;return null===(n=null===(t=getDefaults())||void 0===t?void 0:t.emulatorHosts)||void 0===n?void 0:n[e]})(e);if(!t)return;const n=t.lastIndexOf(":");if(n<=0||n+1===t.length)throw new Error(`Invalid host ${t} with no separate hostname and port!`);const r=parseInt(t.substring(n+1),10);return "["===t[0]?[t.substring(1,n-1),r]:[t.substring(0,n),r]};class Deferred{constructor(){this.reject=()=>{},this.resolve=()=>{},this.promise=new Promise(((e,t)=>{this.resolve=e,this.reject=t;}));}wrapCallback(e){return (t,n)=>{t?this.reject(t):this.resolve(n),"function"==typeof e&&(this.promise.catch((()=>{})),1===e.length?e(t):e(t,n));}}}function isMobileCordova(){return "undefined"!=typeof window&&!!(window.cordova||window.phonegap||window.PhoneGap)&&/ios|iphone|ipod|ipad|android|blackberry|iemobile/i.test(function getUA(){return "undefined"!=typeof navigator&&"string"==typeof navigator.userAgent?navigator.userAgent:""}())}function isNodeSdk(){return !0===i}function jsonEval(e){return JSON.parse(e)}function stringify(e){return JSON.stringify(e)}const decode=function(e){let t={},n={},r={},i="";try{const o=e.split(".");t=jsonEval(base64Decode(o[0])||""),n=jsonEval(base64Decode(o[1])||""),i=o[2],r=n.d||{},delete n.d;}catch(e){}return {header:t,claims:n,data:r,signature:i}};function contains(e,t){return Object.prototype.hasOwnProperty.call(e,t)}function safeGet(e,t){return Object.prototype.hasOwnProperty.call(e,t)?e[t]:void 0}function isEmpty(e){for(const t in e)if(Object.prototype.hasOwnProperty.call(e,t))return !1;return !0}function map(e,t,n){const r={};for(const i in e)Object.prototype.hasOwnProperty.call(e,i)&&(r[i]=t.call(n,e[i],i,e));return r}class Sha1{constructor(){this.chain_=[],this.buf_=[],this.W_=[],this.pad_=[],this.inbuf_=0,this.total_=0,this.blockSize=64,this.pad_[0]=128;for(let e=1;e<this.blockSize;++e)this.pad_[e]=0;this.reset();}reset(){this.chain_[0]=1732584193,this.chain_[1]=4023233417,this.chain_[2]=2562383102,this.chain_[3]=271733878,this.chain_[4]=3285377520,this.inbuf_=0,this.total_=0;}compress_(e,t){t||(t=0);const n=this.W_;if("string"==typeof e)for(let r=0;r<16;r++)n[r]=e.charCodeAt(t)<<24|e.charCodeAt(t+1)<<16|e.charCodeAt(t+2)<<8|e.charCodeAt(t+3),t+=4;else for(let r=0;r<16;r++)n[r]=e[t]<<24|e[t+1]<<16|e[t+2]<<8|e[t+3],t+=4;for(let e=16;e<80;e++){const t=n[e-3]^n[e-8]^n[e-14]^n[e-16];n[e]=4294967295&(t<<1|t>>>31);}let r,i,o=this.chain_[0],s=this.chain_[1],a=this.chain_[2],l=this.chain_[3],h=this.chain_[4];for(let e=0;e<80;e++){e<40?e<20?(r=l^s&(a^l),i=1518500249):(r=s^a^l,i=1859775393):e<60?(r=s&a|l&(s|a),i=2400959708):(r=s^a^l,i=3395469782);const t=(o<<5|o>>>27)+r+h+i+n[e]&4294967295;h=l,l=a,a=4294967295&(s<<30|s>>>2),s=o,o=t;}this.chain_[0]=this.chain_[0]+o&4294967295,this.chain_[1]=this.chain_[1]+s&4294967295,this.chain_[2]=this.chain_[2]+a&4294967295,this.chain_[3]=this.chain_[3]+l&4294967295,this.chain_[4]=this.chain_[4]+h&4294967295;}update(e,t){if(null==e)return;void 0===t&&(t=e.length);const n=t-this.blockSize;let r=0;const i=this.buf_;let o=this.inbuf_;for(;r<t;){if(0===o)for(;r<=n;)this.compress_(e,r),r+=this.blockSize;if("string"==typeof e){for(;r<t;)if(i[o]=e.charCodeAt(r),++o,++r,o===this.blockSize){this.compress_(i),o=0;break}}else for(;r<t;)if(i[o]=e[r],++o,++r,o===this.blockSize){this.compress_(i),o=0;break}}this.inbuf_=o,this.total_+=t;}digest(){const e=[];let t=8*this.total_;this.inbuf_<56?this.update(this.pad_,56-this.inbuf_):this.update(this.pad_,this.blockSize-(this.inbuf_-56));for(let e=this.blockSize-1;e>=56;e--)this.buf_[e]=255&t,t/=256;this.compress_(this.buf_);let n=0;for(let t=0;t<5;t++)for(let r=24;r>=0;r-=8)e[n]=this.chain_[t]>>r&255,++n;return e}}function errorPrefix(e,t){return `${e} failed: ${t} argument `}const stringLength=function(e){let t=0;for(let n=0;n<e.length;n++){const r=e.charCodeAt(n);r<128?t++:r<2048?t+=2:r>=55296&&r<=56319?(t+=4,n++):t+=3;}return t};function getModularInstance(e){return e&&e._delegate?e._delegate:e}class Component{constructor(e,t,n){this.name=e,this.instanceFactory=t,this.type=n,this.multipleInstances=!1,this.serviceProps={},this.instantiationMode="LAZY",this.onInstanceCreated=null;}setInstantiationMode(e){return this.instantiationMode=e,this}setMultipleInstances(e){return this.multipleInstances=e,this}setServiceProps(e){return this.serviceProps=e,this}setInstanceCreatedCallback(e){return this.onInstanceCreated=e,this}}var a;!function(e){e[e.DEBUG=0]="DEBUG",e[e.VERBOSE=1]="VERBOSE",e[e.INFO=2]="INFO",e[e.WARN=3]="WARN",e[e.ERROR=4]="ERROR",e[e.SILENT=5]="SILENT";}(a||(a={}));const l={debug:a.DEBUG,verbose:a.VERBOSE,info:a.INFO,warn:a.WARN,error:a.ERROR,silent:a.SILENT},h=a.INFO,c={[a.DEBUG]:"log",[a.VERBOSE]:"log",[a.INFO]:"info",[a.WARN]:"warn",[a.ERROR]:"error"},defaultLogHandler=(e,t,...n)=>{if(t<e.logLevel)return;const r=(new Date).toISOString(),i=c[t];if(!i)throw new Error(`Attempted to log a message with an invalid logType (value: ${t})`);console[i](`[${r}]  ${e.name}:`,...n);};const d="@firebase/database";let u="";function setSDKVersion(e){u=e;}class DOMStorageWrapper{constructor(e){this.domStorage_=e,this.prefix_="firebase:";}set(e,t){null==t?this.domStorage_.removeItem(this.prefixedName_(e)):this.domStorage_.setItem(this.prefixedName_(e),stringify(t));}get(e){const t=this.domStorage_.getItem(this.prefixedName_(e));return null==t?null:jsonEval(t)}remove(e){this.domStorage_.removeItem(this.prefixedName_(e));}prefixedName_(e){return this.prefix_+e}toString(){return this.domStorage_.toString()}}class MemoryStorage{constructor(){this.cache_={},this.isInMemoryStorage=!0;}set(e,t){null==t?delete this.cache_[e]:this.cache_[e]=t;}get(e){return contains(this.cache_,e)?this.cache_[e]:null}remove(e){delete this.cache_[e];}}const createStoragefor=function(e){try{if("undefined"!=typeof window&&void 0!==window[e]){const t=window[e];return t.setItem("firebase:sentinel","cache"),t.removeItem("firebase:sentinel"),new DOMStorageWrapper(t)}}catch(e){}return new MemoryStorage},p=createStoragefor("localStorage"),_=createStoragefor("sessionStorage"),m=new class Logger{constructor(e){this.name=e,this._logLevel=h,this._logHandler=defaultLogHandler,this._userLogHandler=null;}get logLevel(){return this._logLevel}set logLevel(e){if(!(e in a))throw new TypeError(`Invalid value "${e}" assigned to \`logLevel\``);this._logLevel=e;}setLogLevel(e){this._logLevel="string"==typeof e?l[e]:e;}get logHandler(){return this._logHandler}set logHandler(e){if("function"!=typeof e)throw new TypeError("Value assigned to `logHandler` must be a function");this._logHandler=e;}get userLogHandler(){return this._userLogHandler}set userLogHandler(e){this._userLogHandler=e;}debug(...e){this._userLogHandler&&this._userLogHandler(this,a.DEBUG,...e),this._logHandler(this,a.DEBUG,...e);}log(...e){this._userLogHandler&&this._userLogHandler(this,a.VERBOSE,...e),this._logHandler(this,a.VERBOSE,...e);}info(...e){this._userLogHandler&&this._userLogHandler(this,a.INFO,...e),this._logHandler(this,a.INFO,...e);}warn(...e){this._userLogHandler&&this._userLogHandler(this,a.WARN,...e),this._logHandler(this,a.WARN,...e);}error(...e){this._userLogHandler&&this._userLogHandler(this,a.ERROR,...e),this._logHandler(this,a.ERROR,...e);}}("@firebase/database"),f=function(){let e=1;return function(){return e++}}(),sha1=function(e){const t=function(e){const t=[];let n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);if(i>=55296&&i<=56319){const t=i-55296;r++,assert(r<e.length,"Surrogate pair missing trail surrogate."),i=65536+(t<<10)+(e.charCodeAt(r)-56320);}i<128?t[n++]=i:i<2048?(t[n++]=i>>6|192,t[n++]=63&i|128):i<65536?(t[n++]=i>>12|224,t[n++]=i>>6&63|128,t[n++]=63&i|128):(t[n++]=i>>18|240,t[n++]=i>>12&63|128,t[n++]=i>>6&63|128,t[n++]=63&i|128);}return t}(e),n=new Sha1;n.update(t);const r=n.digest();return s.encodeByteArray(r)},buildLogMessage_=function(...e){let t="";for(let n=0;n<e.length;n++){const r=e[n];Array.isArray(r)||r&&"object"==typeof r&&"number"==typeof r.length?t+=buildLogMessage_.apply(null,r):t+="object"==typeof r?stringify(r):r,t+=" ";}return t};let y=null,g$1=!0;const enableLogging$1=function(e,t){assert(!t||!0===e||!1===e,"Can't turn on custom loggers persistently."),!0===e?(m.logLevel=a.VERBOSE,y=m.log.bind(m),t&&_.set("logging_enabled",!0)):"function"==typeof e?y=e:(y=null,_.remove("logging_enabled"));},log=function(...e){if(!0===g$1&&(g$1=!1,null===y&&!0===_.get("logging_enabled")&&enableLogging$1(!0)),y){const t=buildLogMessage_.apply(null,e);y(t);}},logWrapper=function(e){return function(...t){log(e,...t);}},error=function(...e){const t="FIREBASE INTERNAL ERROR: "+buildLogMessage_(...e);m.error(t);},fatal=function(...e){const t=`FIREBASE FATAL ERROR: ${buildLogMessage_(...e)}`;throw m.error(t),new Error(t)},warn=function(...e){const t="FIREBASE WARNING: "+buildLogMessage_(...e);m.warn(t);},isInvalidJSONNumber=function(e){return "number"==typeof e&&(e!=e||e===Number.POSITIVE_INFINITY||e===Number.NEGATIVE_INFINITY)},v="[MIN_NAME]",C="[MAX_NAME]",nameCompare=function(e,t){if(e===t)return 0;if(e===v||t===C)return -1;if(t===v||e===C)return 1;{const n=tryParseInt(e),r=tryParseInt(t);return null!==n?null!==r?n-r==0?e.length-t.length:n-r:-1:null!==r?1:e<t?-1:1}},stringCompare=function(e,t){return e===t?0:e<t?-1:1},requireKey=function(e,t){if(t&&e in t)return t[e];throw new Error("Missing required key ("+e+") in object: "+stringify(t))},ObjectToUniqueKey=function(e){if("object"!=typeof e||null===e)return stringify(e);const t=[];for(const n in e)t.push(n);t.sort();let n="{";for(let r=0;r<t.length;r++)0!==r&&(n+=","),n+=stringify(t[r]),n+=":",n+=ObjectToUniqueKey(e[t[r]]);return n+="}",n},splitStringBySize=function(e,t){const n=e.length;if(n<=t)return [e];const r=[];for(let i=0;i<n;i+=t)i+t>n?r.push(e.substring(i,n)):r.push(e.substring(i,i+t));return r};function each(e,t){for(const n in e)e.hasOwnProperty(n)&&t(n,e[n]);}const doubleToIEEE754String=function(e){assert(!isInvalidJSONNumber(e),"Invalid JSON number");const t=1023;let n,r,i,o,s;0===e?(r=0,i=0,n=1/e==-1/0?1:0):(n=e<0,(e=Math.abs(e))>=Math.pow(2,-1022)?(o=Math.min(Math.floor(Math.log(e)/Math.LN2),t),r=o+t,i=Math.round(e*Math.pow(2,52-o)-Math.pow(2,52))):(r=0,i=Math.round(e/Math.pow(2,-1074))));const a=[];for(s=52;s;s-=1)a.push(i%2?1:0),i=Math.floor(i/2);for(s=11;s;s-=1)a.push(r%2?1:0),r=Math.floor(r/2);a.push(n?1:0),a.reverse();const l=a.join("");let h="";for(s=0;s<64;s+=8){let e=parseInt(l.substr(s,8),2).toString(16);1===e.length&&(e="0"+e),h+=e;}return h.toLowerCase()};const w=new RegExp("^-?(0*)\\d{1,10}$"),tryParseInt=function(e){if(w.test(e)){const t=Number(e);if(t>=-2147483648&&t<=2147483647)return t}return null},exceptionGuard=function(e){try{e();}catch(e){setTimeout((()=>{const t=e.stack||"";throw warn("Exception was thrown by user callback.",t),e}),Math.floor(0));}},setTimeoutNonBlocking=function(e,t){const n=setTimeout(e,t);return "number"==typeof n&&"undefined"!=typeof Deno&&Deno.unrefTimer?Deno.unrefTimer(n):"object"==typeof n&&n.unref&&n.unref(),n};class AppCheckTokenProvider{constructor(e,t){this.appName_=e,this.appCheckProvider=t,this.appCheck=null==t?void 0:t.getImmediate({optional:!0}),this.appCheck||null==t||t.get().then((e=>this.appCheck=e));}getToken(e){return this.appCheck?this.appCheck.getToken(e):new Promise(((t,n)=>{setTimeout((()=>{this.appCheck?this.getToken(e).then(t,n):t(null);}),0);}))}addTokenChangeListener(e){var t;null===(t=this.appCheckProvider)||void 0===t||t.get().then((t=>t.addTokenListener(e)));}notifyForInvalidToken(){warn(`Provided AppCheck credentials for the app named "${this.appName_}" are invalid. This usually indicates your app was not initialized correctly.`);}}class FirebaseAuthTokenProvider{constructor(e,t,n){this.appName_=e,this.firebaseOptions_=t,this.authProvider_=n,this.auth_=null,this.auth_=n.getImmediate({optional:!0}),this.auth_||n.onInit((e=>this.auth_=e));}getToken(e){return this.auth_?this.auth_.getToken(e).catch((e=>e&&"auth/token-not-initialized"===e.code?(log("Got auth/token-not-initialized error.  Treating as null token."),null):Promise.reject(e))):new Promise(((t,n)=>{setTimeout((()=>{this.auth_?this.getToken(e).then(t,n):t(null);}),0);}))}addTokenChangeListener(e){this.auth_?this.auth_.addAuthTokenListener(e):this.authProvider_.get().then((t=>t.addAuthTokenListener(e)));}removeTokenChangeListener(e){this.authProvider_.get().then((t=>t.removeAuthTokenListener(e)));}notifyForInvalidToken(){let e='Provided authentication credentials for the app named "'+this.appName_+'" are invalid. This usually indicates your app was not initialized correctly. ';"credential"in this.firebaseOptions_?e+='Make sure the "credential" property provided to initializeApp() is authorized to access the specified "databaseURL" and is from the correct project.':"serviceAccount"in this.firebaseOptions_?e+='Make sure the "serviceAccount" property provided to initializeApp() is authorized to access the specified "databaseURL" and is from the correct project.':e+='Make sure the "apiKey" and "databaseURL" properties provided to initializeApp() match the values provided for your app at https://console.firebase.google.com/.',warn(e);}}class EmulatorTokenProvider{constructor(e){this.accessToken=e;}getToken(e){return Promise.resolve({accessToken:this.accessToken})}addTokenChangeListener(e){e(this.accessToken);}removeTokenChangeListener(e){}notifyForInvalidToken(){}}EmulatorTokenProvider.OWNER="owner";const T=/(console\.firebase|firebase-console-\w+\.corp|firebase\.corp)\.google\.com/;class RepoInfo{constructor(e,t,n,r,i=!1,o="",s=!1,a=!1){this.secure=t,this.namespace=n,this.webSocketOnly=r,this.nodeAdmin=i,this.persistenceKey=o,this.includeNamespaceInQueryParams=s,this.isUsingEmulator=a,this._host=e.toLowerCase(),this._domain=this._host.substr(this._host.indexOf(".")+1),this.internalHost=p.get("host:"+e)||this._host;}isCacheableHost(){return "s-"===this.internalHost.substr(0,2)}isCustomHost(){return "firebaseio.com"!==this._domain&&"firebaseio-demo.com"!==this._domain}get host(){return this._host}set host(e){e!==this.internalHost&&(this.internalHost=e,this.isCacheableHost()&&p.set("host:"+this._host,this.internalHost));}toString(){let e=this.toURLString();return this.persistenceKey&&(e+="<"+this.persistenceKey+">"),e}toURLString(){const e=this.secure?"https://":"http://",t=this.includeNamespaceInQueryParams?`?ns=${this.namespace}`:"";return `${e}${this.host}/${t}`}}function repoInfoConnectionURL(e,t,n){let r;if(assert("string"==typeof t,"typeof type must == string"),assert("object"==typeof n,"typeof params must == object"),"websocket"===t)r=(e.secure?"wss://":"ws://")+e.internalHost+"/.ws?";else {if("long_polling"!==t)throw new Error("Unknown connection type: "+t);r=(e.secure?"https://":"http://")+e.internalHost+"/.lp?";}(function repoInfoNeedsQueryParam(e){return e.host!==e.internalHost||e.isCustomHost()||e.includeNamespaceInQueryParams})(e)&&(n.ns=e.namespace);const i=[];return each(n,((e,t)=>{i.push(e+"="+t);})),r+i.join("&")}class StatsCollection{constructor(){this.counters_={};}incrementCounter(e,t=1){contains(this.counters_,e)||(this.counters_[e]=0),this.counters_[e]+=t;}get(){return deepCopy(this.counters_)}}const E={},S={};function statsManagerGetCollection(e){const t=e.toString();return E[t]||(E[t]=new StatsCollection),E[t]}class PacketReceiver{constructor(e){this.onMessage_=e,this.pendingResponses=[],this.currentResponseNum=0,this.closeAfterResponse=-1,this.onClose=null;}closeAfter(e,t){this.closeAfterResponse=e,this.onClose=t,this.closeAfterResponse<this.currentResponseNum&&(this.onClose(),this.onClose=null);}handleResponse(e,t){for(this.pendingResponses[e]=t;this.pendingResponses[this.currentResponseNum];){const e=this.pendingResponses[this.currentResponseNum];delete this.pendingResponses[this.currentResponseNum];for(let t=0;t<e.length;++t)e[t]&&exceptionGuard((()=>{this.onMessage_(e[t]);}));if(this.currentResponseNum===this.closeAfterResponse){this.onClose&&(this.onClose(),this.onClose=null);break}this.currentResponseNum++;}}}class BrowserPollConnection{constructor(e,t,n,r,i,o,s){this.connId=e,this.repoInfo=t,this.applicationId=n,this.appCheckToken=r,this.authToken=i,this.transportSessionId=o,this.lastSessionId=s,this.bytesSent=0,this.bytesReceived=0,this.everConnected_=!1,this.log_=logWrapper(e),this.stats_=statsManagerGetCollection(t),this.urlFn=e=>(this.appCheckToken&&(e.ac=this.appCheckToken),repoInfoConnectionURL(t,"long_polling",e));}open(e,t){this.curSegmentNum=0,this.onDisconnect_=t,this.myPacketOrderer=new PacketReceiver(e),this.isClosed_=!1,this.connectTimeoutTimer_=setTimeout((()=>{this.log_("Timed out trying to connect."),this.onClosed_(),this.connectTimeoutTimer_=null;}),Math.floor(3e4)),function(e){if("complete"===document.readyState)e();else {let t=!1;const wrappedFn=function(){document.body?t||(t=!0,e()):setTimeout(wrappedFn,Math.floor(10));};document.addEventListener?(document.addEventListener("DOMContentLoaded",wrappedFn,!1),window.addEventListener("load",wrappedFn,!1)):document.attachEvent&&(document.attachEvent("onreadystatechange",(()=>{"complete"===document.readyState&&wrappedFn();})),window.attachEvent("onload",wrappedFn));}}((()=>{if(this.isClosed_)return;this.scriptTagHolder=new FirebaseIFrameScriptHolder(((...e)=>{const[t,n,r,i,o]=e;if(this.incrementIncomingBytes_(e),this.scriptTagHolder)if(this.connectTimeoutTimer_&&(clearTimeout(this.connectTimeoutTimer_),this.connectTimeoutTimer_=null),this.everConnected_=!0,"start"===t)this.id=n,this.password=r;else {if("close"!==t)throw new Error("Unrecognized command received: "+t);n?(this.scriptTagHolder.sendNewPolls=!1,this.myPacketOrderer.closeAfter(n,(()=>{this.onClosed_();}))):this.onClosed_();}}),((...e)=>{const[t,n]=e;this.incrementIncomingBytes_(e),this.myPacketOrderer.handleResponse(t,n);}),(()=>{this.onClosed_();}),this.urlFn);const e={start:"t"};e.ser=Math.floor(1e8*Math.random()),this.scriptTagHolder.uniqueCallbackIdentifier&&(e.cb=this.scriptTagHolder.uniqueCallbackIdentifier),e.v="5",this.transportSessionId&&(e.s=this.transportSessionId),this.lastSessionId&&(e.ls=this.lastSessionId),this.applicationId&&(e.p=this.applicationId),this.appCheckToken&&(e.ac=this.appCheckToken),"undefined"!=typeof location&&location.hostname&&T.test(location.hostname)&&(e.r="f");const t=this.urlFn(e);this.log_("Connecting via long-poll to "+t),this.scriptTagHolder.addTag(t,(()=>{}));}));}start(){this.scriptTagHolder.startLongPoll(this.id,this.password),this.addDisconnectPingFrame(this.id,this.password);}static forceAllow(){BrowserPollConnection.forceAllow_=!0;}static forceDisallow(){BrowserPollConnection.forceDisallow_=!0;}static isAvailable(){return !!BrowserPollConnection.forceAllow_||!(BrowserPollConnection.forceDisallow_||"undefined"==typeof document||null==document.createElement||"object"==typeof window&&window.chrome&&window.chrome.extension&&!/^chrome/.test(window.location.href)||"object"==typeof Windows&&"object"==typeof Windows.UI)}markConnectionHealthy(){}shutdown_(){this.isClosed_=!0,this.scriptTagHolder&&(this.scriptTagHolder.close(),this.scriptTagHolder=null),this.myDisconnFrame&&(document.body.removeChild(this.myDisconnFrame),this.myDisconnFrame=null),this.connectTimeoutTimer_&&(clearTimeout(this.connectTimeoutTimer_),this.connectTimeoutTimer_=null);}onClosed_(){this.isClosed_||(this.log_("Longpoll is closing itself"),this.shutdown_(),this.onDisconnect_&&(this.onDisconnect_(this.everConnected_),this.onDisconnect_=null));}close(){this.isClosed_||(this.log_("Longpoll is being closed."),this.shutdown_());}send(e){const t=stringify(e);this.bytesSent+=t.length,this.stats_.incrementCounter("bytes_sent",t.length);const n=base64Encode(t),r=splitStringBySize(n,1840);for(let e=0;e<r.length;e++)this.scriptTagHolder.enqueueSegment(this.curSegmentNum,r.length,r[e]),this.curSegmentNum++;}addDisconnectPingFrame(e,t){this.myDisconnFrame=document.createElement("iframe");const n={dframe:"t"};n.id=e,n.pw=t,this.myDisconnFrame.src=this.urlFn(n),this.myDisconnFrame.style.display="none",document.body.appendChild(this.myDisconnFrame);}incrementIncomingBytes_(e){const t=stringify(e).length;this.bytesReceived+=t,this.stats_.incrementCounter("bytes_received",t);}}class FirebaseIFrameScriptHolder{constructor(e,t,n,r){this.onDisconnect=n,this.urlFn=r,this.outstandingRequests=new Set,this.pendingSegs=[],this.currentSerial=Math.floor(1e8*Math.random()),this.sendNewPolls=!0;{this.uniqueCallbackIdentifier=f(),window["pLPCommand"+this.uniqueCallbackIdentifier]=e,window["pRTLPCB"+this.uniqueCallbackIdentifier]=t,this.myIFrame=FirebaseIFrameScriptHolder.createIFrame_();let n="";if(this.myIFrame.src&&"javascript:"===this.myIFrame.src.substr(0,"javascript:".length)){n='<script>document.domain="'+document.domain+'";<\/script>';}const r="<html><body>"+n+"</body></html>";try{this.myIFrame.doc.open(),this.myIFrame.doc.write(r),this.myIFrame.doc.close();}catch(e){log("frame writing exception"),e.stack&&log(e.stack),log(e);}}}static createIFrame_(){const e=document.createElement("iframe");if(e.style.display="none",!document.body)throw "Document body has not initialized. Wait to initialize Firebase until after the document is ready.";document.body.appendChild(e);try{e.contentWindow.document||log("No IE domain setting required");}catch(t){const n=document.domain;e.src="javascript:void((function(){document.open();document.domain='"+n+"';document.close();})())";}return e.contentDocument?e.doc=e.contentDocument:e.contentWindow?e.doc=e.contentWindow.document:e.document&&(e.doc=e.document),e}close(){this.alive=!1,this.myIFrame&&(this.myIFrame.doc.body.textContent="",setTimeout((()=>{null!==this.myIFrame&&(document.body.removeChild(this.myIFrame),this.myIFrame=null);}),Math.floor(0)));const e=this.onDisconnect;e&&(this.onDisconnect=null,e());}startLongPoll(e,t){for(this.myID=e,this.myPW=t,this.alive=!0;this.newRequest_(););}newRequest_(){if(this.alive&&this.sendNewPolls&&this.outstandingRequests.size<(this.pendingSegs.length>0?2:1)){this.currentSerial++;const e={};e.id=this.myID,e.pw=this.myPW,e.ser=this.currentSerial;let t=this.urlFn(e),n="",r=0;for(;this.pendingSegs.length>0;){if(!(this.pendingSegs[0].d.length+30+n.length<=1870))break;{const e=this.pendingSegs.shift();n=n+"&seg"+r+"="+e.seg+"&ts"+r+"="+e.ts+"&d"+r+"="+e.d,r++;}}return t+=n,this.addLongPollTag_(t,this.currentSerial),!0}return !1}enqueueSegment(e,t,n){this.pendingSegs.push({seg:e,ts:t,d:n}),this.alive&&this.newRequest_();}addLongPollTag_(e,t){this.outstandingRequests.add(t);const doNewRequest=()=>{this.outstandingRequests.delete(t),this.newRequest_();},n=setTimeout(doNewRequest,Math.floor(25e3));this.addTag(e,(()=>{clearTimeout(n),doNewRequest();}));}addTag(e,t){setTimeout((()=>{try{if(!this.sendNewPolls)return;const n=this.myIFrame.doc.createElement("script");n.type="text/javascript",n.async=!0,n.src=e,n.onload=n.onreadystatechange=function(){const e=n.readyState;e&&"loaded"!==e&&"complete"!==e||(n.onload=n.onreadystatechange=null,n.parentNode&&n.parentNode.removeChild(n),t());},n.onerror=()=>{log("Long-poll script failed to load: "+e),this.sendNewPolls=!1,this.close();},this.myIFrame.doc.body.appendChild(n);}catch(e){}}),Math.floor(1));}}let P=null;"undefined"!=typeof MozWebSocket?P=MozWebSocket:"undefined"!=typeof WebSocket&&(P=WebSocket);class WebSocketConnection{constructor(e,t,n,r,i,o,s){this.connId=e,this.applicationId=n,this.appCheckToken=r,this.authToken=i,this.keepaliveTimer=null,this.frames=null,this.totalFrames=0,this.bytesSent=0,this.bytesReceived=0,this.log_=logWrapper(this.connId),this.stats_=statsManagerGetCollection(t),this.connURL=WebSocketConnection.connectionURL_(t,o,s,r,n),this.nodeAdmin=t.nodeAdmin;}static connectionURL_(e,t,n,r,i){const o={v:"5"};return "undefined"!=typeof location&&location.hostname&&T.test(location.hostname)&&(o.r="f"),t&&(o.s=t),n&&(o.ls=n),r&&(o.ac=r),i&&(o.p=i),repoInfoConnectionURL(e,"websocket",o)}open(e,t){this.onDisconnect=t,this.onMessage=e,this.log_("Websocket connecting to "+this.connURL),this.everConnected_=!1,p.set("previous_websocket_failure",!0);try{let e;isNodeSdk(),this.mySock=new P(this.connURL,[],e);}catch(e){this.log_("Error instantiating WebSocket.");const t=e.message||e.data;return t&&this.log_(t),void this.onClosed_()}this.mySock.onopen=()=>{this.log_("Websocket connected."),this.everConnected_=!0;},this.mySock.onclose=()=>{this.log_("Websocket connection was disconnected."),this.mySock=null,this.onClosed_();},this.mySock.onmessage=e=>{this.handleIncomingFrame(e);},this.mySock.onerror=e=>{this.log_("WebSocket error.  Closing connection.");const t=e.message||e.data;t&&this.log_(t),this.onClosed_();};}start(){}static forceDisallow(){WebSocketConnection.forceDisallow_=!0;}static isAvailable(){let e=!1;if("undefined"!=typeof navigator&&navigator.userAgent){const t=/Android ([0-9]{0,}\.[0-9]{0,})/,n=navigator.userAgent.match(t);n&&n.length>1&&parseFloat(n[1])<4.4&&(e=!0);}return !e&&null!==P&&!WebSocketConnection.forceDisallow_}static previouslyFailed(){return p.isInMemoryStorage||!0===p.get("previous_websocket_failure")}markConnectionHealthy(){p.remove("previous_websocket_failure");}appendFrame_(e){if(this.frames.push(e),this.frames.length===this.totalFrames){const e=this.frames.join("");this.frames=null;const t=jsonEval(e);this.onMessage(t);}}handleNewFrameCount_(e){this.totalFrames=e,this.frames=[];}extractFrameCount_(e){if(assert(null===this.frames,"We already have a frame buffer"),e.length<=6){const t=Number(e);if(!isNaN(t))return this.handleNewFrameCount_(t),null}return this.handleNewFrameCount_(1),e}handleIncomingFrame(e){if(null===this.mySock)return;const t=e.data;if(this.bytesReceived+=t.length,this.stats_.incrementCounter("bytes_received",t.length),this.resetKeepAlive(),null!==this.frames)this.appendFrame_(t);else {const e=this.extractFrameCount_(t);null!==e&&this.appendFrame_(e);}}send(e){this.resetKeepAlive();const t=stringify(e);this.bytesSent+=t.length,this.stats_.incrementCounter("bytes_sent",t.length);const n=splitStringBySize(t,16384);n.length>1&&this.sendString_(String(n.length));for(let e=0;e<n.length;e++)this.sendString_(n[e]);}shutdown_(){this.isClosed_=!0,this.keepaliveTimer&&(clearInterval(this.keepaliveTimer),this.keepaliveTimer=null),this.mySock&&(this.mySock.close(),this.mySock=null);}onClosed_(){this.isClosed_||(this.log_("WebSocket is closing itself"),this.shutdown_(),this.onDisconnect&&(this.onDisconnect(this.everConnected_),this.onDisconnect=null));}close(){this.isClosed_||(this.log_("WebSocket is being closed"),this.shutdown_());}resetKeepAlive(){clearInterval(this.keepaliveTimer),this.keepaliveTimer=setInterval((()=>{this.mySock&&this.sendString_("0"),this.resetKeepAlive();}),Math.floor(45e3));}sendString_(e){try{this.mySock.send(e);}catch(e){this.log_("Exception thrown from WebSocket.send():",e.message||e.data,"Closing connection."),setTimeout(this.onClosed_.bind(this),0);}}}WebSocketConnection.responsesRequiredToBeHealthy=2,WebSocketConnection.healthyTimeout=3e4;class TransportManager{constructor(e){this.initTransports_(e);}static get ALL_TRANSPORTS(){return [BrowserPollConnection,WebSocketConnection]}static get IS_TRANSPORT_INITIALIZED(){return this.globalTransportInitialized_}initTransports_(e){const t=WebSocketConnection&&WebSocketConnection.isAvailable();let n=t&&!WebSocketConnection.previouslyFailed();if(e.webSocketOnly&&(t||warn("wss:// URL used, but browser isn't known to support websockets.  Trying anyway."),n=!0),n)this.transports_=[WebSocketConnection];else {const e=this.transports_=[];for(const t of TransportManager.ALL_TRANSPORTS)t&&t.isAvailable()&&e.push(t);TransportManager.globalTransportInitialized_=!0;}}initialTransport(){if(this.transports_.length>0)return this.transports_[0];throw new Error("No transports available")}upgradeTransport(){return this.transports_.length>1?this.transports_[1]:null}}TransportManager.globalTransportInitialized_=!1;class Connection{constructor(e,t,n,r,i,o,s,a,l,h){this.id=e,this.repoInfo_=t,this.applicationId_=n,this.appCheckToken_=r,this.authToken_=i,this.onMessage_=o,this.onReady_=s,this.onDisconnect_=a,this.onKill_=l,this.lastSessionId=h,this.connectionCount=0,this.pendingDataMessages=[],this.state_=0,this.log_=logWrapper("c:"+this.id+":"),this.transportManager_=new TransportManager(t),this.log_("Connection created"),this.start_();}start_(){const e=this.transportManager_.initialTransport();this.conn_=new e(this.nextTransportId_(),this.repoInfo_,this.applicationId_,this.appCheckToken_,this.authToken_,null,this.lastSessionId),this.primaryResponsesRequired_=e.responsesRequiredToBeHealthy||0;const t=this.connReceiver_(this.conn_),n=this.disconnReceiver_(this.conn_);this.tx_=this.conn_,this.rx_=this.conn_,this.secondaryConn_=null,this.isHealthy_=!1,setTimeout((()=>{this.conn_&&this.conn_.open(t,n);}),Math.floor(0));const r=e.healthyTimeout||0;r>0&&(this.healthyTimeout_=setTimeoutNonBlocking((()=>{this.healthyTimeout_=null,this.isHealthy_||(this.conn_&&this.conn_.bytesReceived>102400?(this.log_("Connection exceeded healthy timeout but has received "+this.conn_.bytesReceived+" bytes.  Marking connection healthy."),this.isHealthy_=!0,this.conn_.markConnectionHealthy()):this.conn_&&this.conn_.bytesSent>10240?this.log_("Connection exceeded healthy timeout but has sent "+this.conn_.bytesSent+" bytes.  Leaving connection alive."):(this.log_("Closing unhealthy connection after timeout."),this.close()));}),Math.floor(r)));}nextTransportId_(){return "c:"+this.id+":"+this.connectionCount++}disconnReceiver_(e){return t=>{e===this.conn_?this.onConnectionLost_(t):e===this.secondaryConn_?(this.log_("Secondary connection lost."),this.onSecondaryConnectionLost_()):this.log_("closing an old connection");}}connReceiver_(e){return t=>{2!==this.state_&&(e===this.rx_?this.onPrimaryMessageReceived_(t):e===this.secondaryConn_?this.onSecondaryMessageReceived_(t):this.log_("message on old connection"));}}sendRequest(e){const t={t:"d",d:e};this.sendData_(t);}tryCleanupConnection(){this.tx_===this.secondaryConn_&&this.rx_===this.secondaryConn_&&(this.log_("cleaning up and promoting a connection: "+this.secondaryConn_.connId),this.conn_=this.secondaryConn_,this.secondaryConn_=null);}onSecondaryControl_(e){if("t"in e){const t=e.t;"a"===t?this.upgradeIfSecondaryHealthy_():"r"===t?(this.log_("Got a reset on secondary, closing it"),this.secondaryConn_.close(),this.tx_!==this.secondaryConn_&&this.rx_!==this.secondaryConn_||this.close()):"o"===t&&(this.log_("got pong on secondary."),this.secondaryResponsesRequired_--,this.upgradeIfSecondaryHealthy_());}}onSecondaryMessageReceived_(e){const t=requireKey("t",e),n=requireKey("d",e);if("c"===t)this.onSecondaryControl_(n);else {if("d"!==t)throw new Error("Unknown protocol layer: "+t);this.pendingDataMessages.push(n);}}upgradeIfSecondaryHealthy_(){this.secondaryResponsesRequired_<=0?(this.log_("Secondary connection is healthy."),this.isHealthy_=!0,this.secondaryConn_.markConnectionHealthy(),this.proceedWithUpgrade_()):(this.log_("sending ping on secondary."),this.secondaryConn_.send({t:"c",d:{t:"p",d:{}}}));}proceedWithUpgrade_(){this.secondaryConn_.start(),this.log_("sending client ack on secondary"),this.secondaryConn_.send({t:"c",d:{t:"a",d:{}}}),this.log_("Ending transmission on primary"),this.conn_.send({t:"c",d:{t:"n",d:{}}}),this.tx_=this.secondaryConn_,this.tryCleanupConnection();}onPrimaryMessageReceived_(e){const t=requireKey("t",e),n=requireKey("d",e);"c"===t?this.onControl_(n):"d"===t&&this.onDataMessage_(n);}onDataMessage_(e){this.onPrimaryResponse_(),this.onMessage_(e);}onPrimaryResponse_(){this.isHealthy_||(this.primaryResponsesRequired_--,this.primaryResponsesRequired_<=0&&(this.log_("Primary connection is healthy."),this.isHealthy_=!0,this.conn_.markConnectionHealthy()));}onControl_(e){const t=requireKey("t",e);if("d"in e){const n=e.d;if("h"===t){const e=Object.assign({},n);this.repoInfo_.isUsingEmulator&&(e.h=this.repoInfo_.host),this.onHandshake_(e);}else if("n"===t){this.log_("recvd end transmission on primary"),this.rx_=this.secondaryConn_;for(let e=0;e<this.pendingDataMessages.length;++e)this.onDataMessage_(this.pendingDataMessages[e]);this.pendingDataMessages=[],this.tryCleanupConnection();}else "s"===t?this.onConnectionShutdown_(n):"r"===t?this.onReset_(n):"e"===t?error("Server Error: "+n):"o"===t?(this.log_("got pong on primary."),this.onPrimaryResponse_(),this.sendPingOnPrimaryIfNecessary_()):error("Unknown control packet command: "+t);}}onHandshake_(e){const t=e.ts,n=e.v,r=e.h;this.sessionId=e.s,this.repoInfo_.host=r,0===this.state_&&(this.conn_.start(),this.onConnectionEstablished_(this.conn_,t),"5"!==n&&warn("Protocol version mismatch detected"),this.tryStartUpgrade_());}tryStartUpgrade_(){const e=this.transportManager_.upgradeTransport();e&&this.startUpgrade_(e);}startUpgrade_(e){this.secondaryConn_=new e(this.nextTransportId_(),this.repoInfo_,this.applicationId_,this.appCheckToken_,this.authToken_,this.sessionId),this.secondaryResponsesRequired_=e.responsesRequiredToBeHealthy||0;const t=this.connReceiver_(this.secondaryConn_),n=this.disconnReceiver_(this.secondaryConn_);this.secondaryConn_.open(t,n),setTimeoutNonBlocking((()=>{this.secondaryConn_&&(this.log_("Timed out trying to upgrade."),this.secondaryConn_.close());}),Math.floor(6e4));}onReset_(e){this.log_("Reset packet received.  New host: "+e),this.repoInfo_.host=e,1===this.state_?this.close():(this.closeConnections_(),this.start_());}onConnectionEstablished_(e,t){this.log_("Realtime connection established."),this.conn_=e,this.state_=1,this.onReady_&&(this.onReady_(t,this.sessionId),this.onReady_=null),0===this.primaryResponsesRequired_?(this.log_("Primary connection is healthy."),this.isHealthy_=!0):setTimeoutNonBlocking((()=>{this.sendPingOnPrimaryIfNecessary_();}),Math.floor(5e3));}sendPingOnPrimaryIfNecessary_(){this.isHealthy_||1!==this.state_||(this.log_("sending ping on primary."),this.sendData_({t:"c",d:{t:"p",d:{}}}));}onSecondaryConnectionLost_(){const e=this.secondaryConn_;this.secondaryConn_=null,this.tx_!==e&&this.rx_!==e||this.close();}onConnectionLost_(e){this.conn_=null,e||0!==this.state_?1===this.state_&&this.log_("Realtime connection lost."):(this.log_("Realtime connection failed."),this.repoInfo_.isCacheableHost()&&(p.remove("host:"+this.repoInfo_.host),this.repoInfo_.internalHost=this.repoInfo_.host)),this.close();}onConnectionShutdown_(e){this.log_("Connection shutdown command received. Shutting down..."),this.onKill_&&(this.onKill_(e),this.onKill_=null),this.onDisconnect_=null,this.close();}sendData_(e){if(1!==this.state_)throw "Connection is not connected";this.tx_.send(e);}close(){2!==this.state_&&(this.log_("Closing realtime connection."),this.state_=2,this.closeConnections_(),this.onDisconnect_&&(this.onDisconnect_(),this.onDisconnect_=null));}closeConnections_(){this.log_("Shutting down all connections"),this.conn_&&(this.conn_.close(),this.conn_=null),this.secondaryConn_&&(this.secondaryConn_.close(),this.secondaryConn_=null),this.healthyTimeout_&&(clearTimeout(this.healthyTimeout_),this.healthyTimeout_=null);}}class ServerActions{put(e,t,n,r){}merge(e,t,n,r){}refreshAuthToken(e){}refreshAppCheckToken(e){}onDisconnectPut(e,t,n){}onDisconnectMerge(e,t,n){}onDisconnectCancel(e,t){}reportStats(e){}}class EventEmitter{constructor(e){this.allowedEvents_=e,this.listeners_={},assert(Array.isArray(e)&&e.length>0,"Requires a non-empty array");}trigger(e,...t){if(Array.isArray(this.listeners_[e])){const n=[...this.listeners_[e]];for(let e=0;e<n.length;e++)n[e].callback.apply(n[e].context,t);}}on(e,t,n){this.validateEventType_(e),this.listeners_[e]=this.listeners_[e]||[],this.listeners_[e].push({callback:t,context:n});const r=this.getInitialEvent(e);r&&t.apply(n,r);}off(e,t,n){this.validateEventType_(e);const r=this.listeners_[e]||[];for(let e=0;e<r.length;e++)if(r[e].callback===t&&(!n||n===r[e].context))return void r.splice(e,1)}validateEventType_(e){assert(this.allowedEvents_.find((t=>t===e)),"Unknown event: "+e);}}class OnlineMonitor extends EventEmitter{constructor(){super(["online"]),this.online_=!0,"undefined"==typeof window||void 0===window.addEventListener||isMobileCordova()||(window.addEventListener("online",(()=>{this.online_||(this.online_=!0,this.trigger("online",!0));}),!1),window.addEventListener("offline",(()=>{this.online_&&(this.online_=!1,this.trigger("online",!1));}),!1));}static getInstance(){return new OnlineMonitor}getInitialEvent(e){return assert("online"===e,"Unknown event type: "+e),[this.online_]}currentlyOnline(){return this.online_}}class Path{constructor(e,t){if(void 0===t){this.pieces_=e.split("/");let t=0;for(let e=0;e<this.pieces_.length;e++)this.pieces_[e].length>0&&(this.pieces_[t]=this.pieces_[e],t++);this.pieces_.length=t,this.pieceNum_=0;}else this.pieces_=e,this.pieceNum_=t;}toString(){let e="";for(let t=this.pieceNum_;t<this.pieces_.length;t++)""!==this.pieces_[t]&&(e+="/"+this.pieces_[t]);return e||"/"}}function newEmptyPath(){return new Path("")}function pathGetFront(e){return e.pieceNum_>=e.pieces_.length?null:e.pieces_[e.pieceNum_]}function pathGetLength(e){return e.pieces_.length-e.pieceNum_}function pathPopFront(e){let t=e.pieceNum_;return t<e.pieces_.length&&t++,new Path(e.pieces_,t)}function pathGetBack(e){return e.pieceNum_<e.pieces_.length?e.pieces_[e.pieces_.length-1]:null}function pathSlice(e,t=0){return e.pieces_.slice(e.pieceNum_+t)}function pathParent(e){if(e.pieceNum_>=e.pieces_.length)return null;const t=[];for(let n=e.pieceNum_;n<e.pieces_.length-1;n++)t.push(e.pieces_[n]);return new Path(t,0)}function pathChild(e,t){const n=[];for(let t=e.pieceNum_;t<e.pieces_.length;t++)n.push(e.pieces_[t]);if(t instanceof Path)for(let e=t.pieceNum_;e<t.pieces_.length;e++)n.push(t.pieces_[e]);else {const e=t.split("/");for(let t=0;t<e.length;t++)e[t].length>0&&n.push(e[t]);}return new Path(n,0)}function pathIsEmpty(e){return e.pieceNum_>=e.pieces_.length}function newRelativePath(e,t){const n=pathGetFront(e),r=pathGetFront(t);if(null===n)return t;if(n===r)return newRelativePath(pathPopFront(e),pathPopFront(t));throw new Error("INTERNAL ERROR: innerPath ("+t+") is not within outerPath ("+e+")")}function pathCompare(e,t){const n=pathSlice(e,0),r=pathSlice(t,0);for(let e=0;e<n.length&&e<r.length;e++){const t=nameCompare(n[e],r[e]);if(0!==t)return t}return n.length===r.length?0:n.length<r.length?-1:1}function pathEquals(e,t){if(pathGetLength(e)!==pathGetLength(t))return !1;for(let n=e.pieceNum_,r=t.pieceNum_;n<=e.pieces_.length;n++,r++)if(e.pieces_[n]!==t.pieces_[r])return !1;return !0}function pathContains(e,t){let n=e.pieceNum_,r=t.pieceNum_;if(pathGetLength(e)>pathGetLength(t))return !1;for(;n<e.pieces_.length;){if(e.pieces_[n]!==t.pieces_[r])return !1;++n,++r;}return !0}class ValidationPath{constructor(e,t){this.errorPrefix_=t,this.parts_=pathSlice(e,0),this.byteLength_=Math.max(1,this.parts_.length);for(let e=0;e<this.parts_.length;e++)this.byteLength_+=stringLength(this.parts_[e]);validationPathCheckValid(this);}}function validationPathCheckValid(e){if(e.byteLength_>768)throw new Error(e.errorPrefix_+"has a key path longer than 768 bytes ("+e.byteLength_+").");if(e.parts_.length>32)throw new Error(e.errorPrefix_+"path specified exceeds the maximum depth that can be written (32) or object contains a cycle "+validationPathToErrorString(e))}function validationPathToErrorString(e){return 0===e.parts_.length?"":"in property '"+e.parts_.join(".")+"'"}class VisibilityMonitor extends EventEmitter{constructor(){let e,t;super(["visible"]),"undefined"!=typeof document&&void 0!==document.addEventListener&&(void 0!==document.hidden?(t="visibilitychange",e="hidden"):void 0!==document.mozHidden?(t="mozvisibilitychange",e="mozHidden"):void 0!==document.msHidden?(t="msvisibilitychange",e="msHidden"):void 0!==document.webkitHidden&&(t="webkitvisibilitychange",e="webkitHidden")),this.visible_=!0,t&&document.addEventListener(t,(()=>{const t=!document[e];t!==this.visible_&&(this.visible_=t,this.trigger("visible",t));}),!1);}static getInstance(){return new VisibilityMonitor}getInitialEvent(e){return assert("visible"===e,"Unknown event type: "+e),[this.visible_]}}class PersistentConnection extends ServerActions{constructor(e,t,n,r,i,o,s,a){if(super(),this.repoInfo_=e,this.applicationId_=t,this.onDataUpdate_=n,this.onConnectStatus_=r,this.onServerInfoUpdate_=i,this.authTokenProvider_=o,this.appCheckTokenProvider_=s,this.authOverride_=a,this.id=PersistentConnection.nextPersistentConnectionId_++,this.log_=logWrapper("p:"+this.id+":"),this.interruptReasons_={},this.listens=new Map,this.outstandingPuts_=[],this.outstandingGets_=[],this.outstandingPutCount_=0,this.outstandingGetCount_=0,this.onDisconnectRequestQueue_=[],this.connected_=!1,this.reconnectDelay_=1e3,this.maxReconnectDelay_=3e5,this.securityDebugCallback_=null,this.lastSessionId=null,this.establishConnectionTimer_=null,this.visible_=!1,this.requestCBHash_={},this.requestNumber_=0,this.realtime_=null,this.authToken_=null,this.appCheckToken_=null,this.forceTokenRefresh_=!1,this.invalidAuthTokenCount_=0,this.invalidAppCheckTokenCount_=0,this.firstConnection_=!0,this.lastConnectionAttemptTime_=null,this.lastConnectionEstablishedTime_=null,a&&!isNodeSdk())throw new Error("Auth override specified in options, but not supported on non Node.js platforms");VisibilityMonitor.getInstance().on("visible",this.onVisible_,this),-1===e.host.indexOf("fblocal")&&OnlineMonitor.getInstance().on("online",this.onOnline_,this);}sendRequest(e,t,n){const r=++this.requestNumber_,i={r:r,a:e,b:t};this.log_(stringify(i)),assert(this.connected_,"sendRequest call when we're not connected not allowed."),this.realtime_.sendRequest(i),n&&(this.requestCBHash_[r]=n);}get(e){this.initConnection_();const t=new Deferred,n={action:"g",request:{p:e._path.toString(),q:e._queryObject},onComplete:e=>{const n=e.d;"ok"===e.s?t.resolve(n):t.reject(n);}};this.outstandingGets_.push(n),this.outstandingGetCount_++;const r=this.outstandingGets_.length-1;return this.connected_&&this.sendGet_(r),t.promise}listen(e,t,n,r){this.initConnection_();const i=e._queryIdentifier,o=e._path.toString();this.log_("Listen called for "+o+" "+i),this.listens.has(o)||this.listens.set(o,new Map),assert(e._queryParams.isDefault()||!e._queryParams.loadsAllData(),"listen() called for non-default but complete query"),assert(!this.listens.get(o).has(i),"listen() called twice for same path/queryId.");const s={onComplete:r,hashFn:t,query:e,tag:n};this.listens.get(o).set(i,s),this.connected_&&this.sendListen_(s);}sendGet_(e){const t=this.outstandingGets_[e];this.sendRequest("g",t.request,(n=>{delete this.outstandingGets_[e],this.outstandingGetCount_--,0===this.outstandingGetCount_&&(this.outstandingGets_=[]),t.onComplete&&t.onComplete(n);}));}sendListen_(e){const t=e.query,n=t._path.toString(),r=t._queryIdentifier;this.log_("Listen on "+n+" for "+r);const i={p:n};e.tag&&(i.q=t._queryObject,i.t=e.tag),i.h=e.hashFn(),this.sendRequest("q",i,(i=>{const o=i.d,s=i.s;PersistentConnection.warnOnListenWarnings_(o,t);(this.listens.get(n)&&this.listens.get(n).get(r))===e&&(this.log_("listen response",i),"ok"!==s&&this.removeListen_(n,r),e.onComplete&&e.onComplete(s,o));}));}static warnOnListenWarnings_(e,t){if(e&&"object"==typeof e&&contains(e,"w")){const n=safeGet(e,"w");if(Array.isArray(n)&&~n.indexOf("no_index")){const e='".indexOn": "'+t._queryParams.getIndex().toString()+'"',n=t._path.toString();warn(`Using an unspecified index. Your data will be downloaded and filtered on the client. Consider adding ${e} at ${n} to your security rules for better performance.`);}}}refreshAuthToken(e){this.authToken_=e,this.log_("Auth token refreshed"),this.authToken_?this.tryAuth():this.connected_&&this.sendRequest("unauth",{},(()=>{})),this.reduceReconnectDelayIfAdminCredential_(e);}reduceReconnectDelayIfAdminCredential_(e){(e&&40===e.length||function(e){const t=decode(e).claims;return "object"==typeof t&&!0===t.admin}(e))&&(this.log_("Admin auth credential detected.  Reducing max reconnect time."),this.maxReconnectDelay_=3e4);}refreshAppCheckToken(e){this.appCheckToken_=e,this.log_("App check token refreshed"),this.appCheckToken_?this.tryAppCheck():this.connected_&&this.sendRequest("unappeck",{},(()=>{}));}tryAuth(){if(this.connected_&&this.authToken_){const e=this.authToken_,t=function(e){const t=decode(e).claims;return !!t&&"object"==typeof t&&t.hasOwnProperty("iat")}(e)?"auth":"gauth",n={cred:e};null===this.authOverride_?n.noauth=!0:"object"==typeof this.authOverride_&&(n.authvar=this.authOverride_),this.sendRequest(t,n,(t=>{const n=t.s,r=t.d||"error";this.authToken_===e&&("ok"===n?this.invalidAuthTokenCount_=0:this.onAuthRevoked_(n,r));}));}}tryAppCheck(){this.connected_&&this.appCheckToken_&&this.sendRequest("appcheck",{token:this.appCheckToken_},(e=>{const t=e.s,n=e.d||"error";"ok"===t?this.invalidAppCheckTokenCount_=0:this.onAppCheckRevoked_(t,n);}));}unlisten(e,t){const n=e._path.toString(),r=e._queryIdentifier;this.log_("Unlisten called for "+n+" "+r),assert(e._queryParams.isDefault()||!e._queryParams.loadsAllData(),"unlisten() called for non-default but complete query");this.removeListen_(n,r)&&this.connected_&&this.sendUnlisten_(n,r,e._queryObject,t);}sendUnlisten_(e,t,n,r){this.log_("Unlisten on "+e+" for "+t);const i={p:e};r&&(i.q=n,i.t=r),this.sendRequest("n",i);}onDisconnectPut(e,t,n){this.initConnection_(),this.connected_?this.sendOnDisconnect_("o",e,t,n):this.onDisconnectRequestQueue_.push({pathString:e,action:"o",data:t,onComplete:n});}onDisconnectMerge(e,t,n){this.initConnection_(),this.connected_?this.sendOnDisconnect_("om",e,t,n):this.onDisconnectRequestQueue_.push({pathString:e,action:"om",data:t,onComplete:n});}onDisconnectCancel(e,t){this.initConnection_(),this.connected_?this.sendOnDisconnect_("oc",e,null,t):this.onDisconnectRequestQueue_.push({pathString:e,action:"oc",data:null,onComplete:t});}sendOnDisconnect_(e,t,n,r){const i={p:t,d:n};this.log_("onDisconnect "+e,i),this.sendRequest(e,i,(e=>{r&&setTimeout((()=>{r(e.s,e.d);}),Math.floor(0));}));}put(e,t,n,r){this.putInternal("p",e,t,n,r);}merge(e,t,n,r){this.putInternal("m",e,t,n,r);}putInternal(e,t,n,r,i){this.initConnection_();const o={p:t,d:n};void 0!==i&&(o.h=i),this.outstandingPuts_.push({action:e,request:o,onComplete:r}),this.outstandingPutCount_++;const s=this.outstandingPuts_.length-1;this.connected_?this.sendPut_(s):this.log_("Buffering put: "+t);}sendPut_(e){const t=this.outstandingPuts_[e].action,n=this.outstandingPuts_[e].request,r=this.outstandingPuts_[e].onComplete;this.outstandingPuts_[e].queued=this.connected_,this.sendRequest(t,n,(n=>{this.log_(t+" response",n),delete this.outstandingPuts_[e],this.outstandingPutCount_--,0===this.outstandingPutCount_&&(this.outstandingPuts_=[]),r&&r(n.s,n.d);}));}reportStats(e){if(this.connected_){const t={c:e};this.log_("reportStats",t),this.sendRequest("s",t,(e=>{if("ok"!==e.s){const t=e.d;this.log_("reportStats","Error sending stats: "+t);}}));}}onDataMessage_(e){if("r"in e){this.log_("from server: "+stringify(e));const t=e.r,n=this.requestCBHash_[t];n&&(delete this.requestCBHash_[t],n(e.b));}else {if("error"in e)throw "A server-side error has occurred: "+e.error;"a"in e&&this.onDataPush_(e.a,e.b);}}onDataPush_(e,t){this.log_("handleServerMessage",e,t),"d"===e?this.onDataUpdate_(t.p,t.d,!1,t.t):"m"===e?this.onDataUpdate_(t.p,t.d,!0,t.t):"c"===e?this.onListenRevoked_(t.p,t.q):"ac"===e?this.onAuthRevoked_(t.s,t.d):"apc"===e?this.onAppCheckRevoked_(t.s,t.d):"sd"===e?this.onSecurityDebugPacket_(t):error("Unrecognized action received from server: "+stringify(e)+"\nAre you using the latest client?");}onReady_(e,t){this.log_("connection ready"),this.connected_=!0,this.lastConnectionEstablishedTime_=(new Date).getTime(),this.handleTimestamp_(e),this.lastSessionId=t,this.firstConnection_&&this.sendConnectStats_(),this.restoreState_(),this.firstConnection_=!1,this.onConnectStatus_(!0);}scheduleConnect_(e){assert(!this.realtime_,"Scheduling a connect when we're already connected/ing?"),this.establishConnectionTimer_&&clearTimeout(this.establishConnectionTimer_),this.establishConnectionTimer_=setTimeout((()=>{this.establishConnectionTimer_=null,this.establishConnection_();}),Math.floor(e));}initConnection_(){!this.realtime_&&this.firstConnection_&&this.scheduleConnect_(0);}onVisible_(e){e&&!this.visible_&&this.reconnectDelay_===this.maxReconnectDelay_&&(this.log_("Window became visible.  Reducing delay."),this.reconnectDelay_=1e3,this.realtime_||this.scheduleConnect_(0)),this.visible_=e;}onOnline_(e){e?(this.log_("Browser went online."),this.reconnectDelay_=1e3,this.realtime_||this.scheduleConnect_(0)):(this.log_("Browser went offline.  Killing connection."),this.realtime_&&this.realtime_.close());}onRealtimeDisconnect_(){if(this.log_("data client disconnected"),this.connected_=!1,this.realtime_=null,this.cancelSentTransactions_(),this.requestCBHash_={},this.shouldReconnect_()){if(this.visible_){if(this.lastConnectionEstablishedTime_){(new Date).getTime()-this.lastConnectionEstablishedTime_>3e4&&(this.reconnectDelay_=1e3),this.lastConnectionEstablishedTime_=null;}}else this.log_("Window isn't visible.  Delaying reconnect."),this.reconnectDelay_=this.maxReconnectDelay_,this.lastConnectionAttemptTime_=(new Date).getTime();const e=(new Date).getTime()-this.lastConnectionAttemptTime_;let t=Math.max(0,this.reconnectDelay_-e);t=Math.random()*t,this.log_("Trying to reconnect in "+t+"ms"),this.scheduleConnect_(t),this.reconnectDelay_=Math.min(this.maxReconnectDelay_,1.3*this.reconnectDelay_);}this.onConnectStatus_(!1);}async establishConnection_(){if(this.shouldReconnect_()){this.log_("Making a connection attempt"),this.lastConnectionAttemptTime_=(new Date).getTime(),this.lastConnectionEstablishedTime_=null;const e=this.onDataMessage_.bind(this),t=this.onReady_.bind(this),n=this.onRealtimeDisconnect_.bind(this),r=this.id+":"+PersistentConnection.nextConnectionId_++,i=this.lastSessionId;let o=!1,s=null;const closeFn=function(){s?s.close():(o=!0,n());},sendRequestFn=function(e){assert(s,"sendRequest call when we're not connected not allowed."),s.sendRequest(e);};this.realtime_={close:closeFn,sendRequest:sendRequestFn};const a=this.forceTokenRefresh_;this.forceTokenRefresh_=!1;try{const[l,h]=await Promise.all([this.authTokenProvider_.getToken(a),this.appCheckTokenProvider_.getToken(a)]);o?log("getToken() completed but was canceled"):(log("getToken() completed. Creating connection."),this.authToken_=l&&l.accessToken,this.appCheckToken_=h&&h.token,s=new Connection(r,this.repoInfo_,this.applicationId_,this.appCheckToken_,this.authToken_,e,t,n,(e=>{warn(e+" ("+this.repoInfo_.toString()+")"),this.interrupt("server_kill");}),i));}catch(e){this.log_("Failed to get token: "+e),o||(this.repoInfo_.nodeAdmin&&warn(e),closeFn());}}}interrupt(e){log("Interrupting connection for reason: "+e),this.interruptReasons_[e]=!0,this.realtime_?this.realtime_.close():(this.establishConnectionTimer_&&(clearTimeout(this.establishConnectionTimer_),this.establishConnectionTimer_=null),this.connected_&&this.onRealtimeDisconnect_());}resume(e){log("Resuming connection for reason: "+e),delete this.interruptReasons_[e],isEmpty(this.interruptReasons_)&&(this.reconnectDelay_=1e3,this.realtime_||this.scheduleConnect_(0));}handleTimestamp_(e){const t=e-(new Date).getTime();this.onServerInfoUpdate_({serverTimeOffset:t});}cancelSentTransactions_(){for(let e=0;e<this.outstandingPuts_.length;e++){const t=this.outstandingPuts_[e];t&&"h"in t.request&&t.queued&&(t.onComplete&&t.onComplete("disconnect"),delete this.outstandingPuts_[e],this.outstandingPutCount_--);}0===this.outstandingPutCount_&&(this.outstandingPuts_=[]);}onListenRevoked_(e,t){let n;n=t?t.map((e=>ObjectToUniqueKey(e))).join("$"):"default";const r=this.removeListen_(e,n);r&&r.onComplete&&r.onComplete("permission_denied");}removeListen_(e,t){const n=new Path(e).toString();let r;if(this.listens.has(n)){const e=this.listens.get(n);r=e.get(t),e.delete(t),0===e.size&&this.listens.delete(n);}else r=void 0;return r}onAuthRevoked_(e,t){log("Auth token revoked: "+e+"/"+t),this.authToken_=null,this.forceTokenRefresh_=!0,this.realtime_.close(),"invalid_token"!==e&&"permission_denied"!==e||(this.invalidAuthTokenCount_++,this.invalidAuthTokenCount_>=3&&(this.reconnectDelay_=3e4,this.authTokenProvider_.notifyForInvalidToken()));}onAppCheckRevoked_(e,t){log("App check token revoked: "+e+"/"+t),this.appCheckToken_=null,this.forceTokenRefresh_=!0,"invalid_token"!==e&&"permission_denied"!==e||(this.invalidAppCheckTokenCount_++,this.invalidAppCheckTokenCount_>=3&&this.appCheckTokenProvider_.notifyForInvalidToken());}onSecurityDebugPacket_(e){this.securityDebugCallback_?this.securityDebugCallback_(e):"msg"in e&&console.log("FIREBASE: "+e.msg.replace("\n","\nFIREBASE: "));}restoreState_(){this.tryAuth(),this.tryAppCheck();for(const e of this.listens.values())for(const t of e.values())this.sendListen_(t);for(let e=0;e<this.outstandingPuts_.length;e++)this.outstandingPuts_[e]&&this.sendPut_(e);for(;this.onDisconnectRequestQueue_.length;){const e=this.onDisconnectRequestQueue_.shift();this.sendOnDisconnect_(e.action,e.pathString,e.data,e.onComplete);}for(let e=0;e<this.outstandingGets_.length;e++)this.outstandingGets_[e]&&this.sendGet_(e);}sendConnectStats_(){const e={};e["sdk.js."+u.replace(/\./g,"-")]=1,isMobileCordova()?e["framework.cordova"]=1:function isReactNative(){return "object"==typeof navigator&&"ReactNative"===navigator.product}()&&(e["framework.reactnative"]=1),this.reportStats(e);}shouldReconnect_(){const e=OnlineMonitor.getInstance().currentlyOnline();return isEmpty(this.interruptReasons_)&&e}}PersistentConnection.nextPersistentConnectionId_=0,PersistentConnection.nextConnectionId_=0;class NamedNode{constructor(e,t){this.name=e,this.node=t;}static Wrap(e,t){return new NamedNode(e,t)}}class Index{getCompare(){return this.compare.bind(this)}indexedValueChanged(e,t){const n=new NamedNode(v,e),r=new NamedNode(v,t);return 0!==this.compare(n,r)}minPost(){return NamedNode.MIN}}let I;class KeyIndex extends Index{static get __EMPTY_NODE(){return I}static set __EMPTY_NODE(e){I=e;}compare(e,t){return nameCompare(e.name,t.name)}isDefinedOn(e){throw assertionError("KeyIndex.isDefinedOn not expected to be called.")}indexedValueChanged(e,t){return !1}minPost(){return NamedNode.MIN}maxPost(){return new NamedNode(C,I)}makePost(e,t){return assert("string"==typeof e,"KeyIndex indexValue must always be a string."),new NamedNode(e,I)}toString(){return ".key"}}const b=new KeyIndex;class SortedMapIterator{constructor(e,t,n,r,i=null){this.isReverse_=r,this.resultGenerator_=i,this.nodeStack_=[];let o=1;for(;!e.isEmpty();)if(e=e,o=t?n(e.key,t):1,r&&(o*=-1),o<0)e=this.isReverse_?e.left:e.right;else {if(0===o){this.nodeStack_.push(e);break}this.nodeStack_.push(e),e=this.isReverse_?e.right:e.left;}}getNext(){if(0===this.nodeStack_.length)return null;let e,t=this.nodeStack_.pop();if(e=this.resultGenerator_?this.resultGenerator_(t.key,t.value):{key:t.key,value:t.value},this.isReverse_)for(t=t.left;!t.isEmpty();)this.nodeStack_.push(t),t=t.right;else for(t=t.right;!t.isEmpty();)this.nodeStack_.push(t),t=t.left;return e}hasNext(){return this.nodeStack_.length>0}peek(){if(0===this.nodeStack_.length)return null;const e=this.nodeStack_[this.nodeStack_.length-1];return this.resultGenerator_?this.resultGenerator_(e.key,e.value):{key:e.key,value:e.value}}}class LLRBNode{constructor(e,t,n,r,i){this.key=e,this.value=t,this.color=null!=n?n:LLRBNode.RED,this.left=null!=r?r:SortedMap.EMPTY_NODE,this.right=null!=i?i:SortedMap.EMPTY_NODE;}copy(e,t,n,r,i){return new LLRBNode(null!=e?e:this.key,null!=t?t:this.value,null!=n?n:this.color,null!=r?r:this.left,null!=i?i:this.right)}count(){return this.left.count()+1+this.right.count()}isEmpty(){return !1}inorderTraversal(e){return this.left.inorderTraversal(e)||!!e(this.key,this.value)||this.right.inorderTraversal(e)}reverseTraversal(e){return this.right.reverseTraversal(e)||e(this.key,this.value)||this.left.reverseTraversal(e)}min_(){return this.left.isEmpty()?this:this.left.min_()}minKey(){return this.min_().key}maxKey(){return this.right.isEmpty()?this.key:this.right.maxKey()}insert(e,t,n){let r=this;const i=n(e,r.key);return r=i<0?r.copy(null,null,null,r.left.insert(e,t,n),null):0===i?r.copy(null,t,null,null,null):r.copy(null,null,null,null,r.right.insert(e,t,n)),r.fixUp_()}removeMin_(){if(this.left.isEmpty())return SortedMap.EMPTY_NODE;let e=this;return e.left.isRed_()||e.left.left.isRed_()||(e=e.moveRedLeft_()),e=e.copy(null,null,null,e.left.removeMin_(),null),e.fixUp_()}remove(e,t){let n,r;if(n=this,t(e,n.key)<0)n.left.isEmpty()||n.left.isRed_()||n.left.left.isRed_()||(n=n.moveRedLeft_()),n=n.copy(null,null,null,n.left.remove(e,t),null);else {if(n.left.isRed_()&&(n=n.rotateRight_()),n.right.isEmpty()||n.right.isRed_()||n.right.left.isRed_()||(n=n.moveRedRight_()),0===t(e,n.key)){if(n.right.isEmpty())return SortedMap.EMPTY_NODE;r=n.right.min_(),n=n.copy(r.key,r.value,null,null,n.right.removeMin_());}n=n.copy(null,null,null,null,n.right.remove(e,t));}return n.fixUp_()}isRed_(){return this.color}fixUp_(){let e=this;return e.right.isRed_()&&!e.left.isRed_()&&(e=e.rotateLeft_()),e.left.isRed_()&&e.left.left.isRed_()&&(e=e.rotateRight_()),e.left.isRed_()&&e.right.isRed_()&&(e=e.colorFlip_()),e}moveRedLeft_(){let e=this.colorFlip_();return e.right.left.isRed_()&&(e=e.copy(null,null,null,null,e.right.rotateRight_()),e=e.rotateLeft_(),e=e.colorFlip_()),e}moveRedRight_(){let e=this.colorFlip_();return e.left.left.isRed_()&&(e=e.rotateRight_(),e=e.colorFlip_()),e}rotateLeft_(){const e=this.copy(null,null,LLRBNode.RED,null,this.right.left);return this.right.copy(null,null,this.color,e,null)}rotateRight_(){const e=this.copy(null,null,LLRBNode.RED,this.left.right,null);return this.left.copy(null,null,this.color,null,e)}colorFlip_(){const e=this.left.copy(null,null,!this.left.color,null,null),t=this.right.copy(null,null,!this.right.color,null,null);return this.copy(null,null,!this.color,e,t)}checkMaxDepth_(){const e=this.check_();return Math.pow(2,e)<=this.count()+1}check_(){if(this.isRed_()&&this.left.isRed_())throw new Error("Red node has red child("+this.key+","+this.value+")");if(this.right.isRed_())throw new Error("Right child of ("+this.key+","+this.value+") is red");const e=this.left.check_();if(e!==this.right.check_())throw new Error("Black depths differ");return e+(this.isRed_()?0:1)}}LLRBNode.RED=!0,LLRBNode.BLACK=!1;class SortedMap{constructor(e,t=SortedMap.EMPTY_NODE){this.comparator_=e,this.root_=t;}insert(e,t){return new SortedMap(this.comparator_,this.root_.insert(e,t,this.comparator_).copy(null,null,LLRBNode.BLACK,null,null))}remove(e){return new SortedMap(this.comparator_,this.root_.remove(e,this.comparator_).copy(null,null,LLRBNode.BLACK,null,null))}get(e){let t,n=this.root_;for(;!n.isEmpty();){if(t=this.comparator_(e,n.key),0===t)return n.value;t<0?n=n.left:t>0&&(n=n.right);}return null}getPredecessorKey(e){let t,n=this.root_,r=null;for(;!n.isEmpty();){if(t=this.comparator_(e,n.key),0===t){if(n.left.isEmpty())return r?r.key:null;for(n=n.left;!n.right.isEmpty();)n=n.right;return n.key}t<0?n=n.left:t>0&&(r=n,n=n.right);}throw new Error("Attempted to find predecessor key for a nonexistent key.  What gives?")}isEmpty(){return this.root_.isEmpty()}count(){return this.root_.count()}minKey(){return this.root_.minKey()}maxKey(){return this.root_.maxKey()}inorderTraversal(e){return this.root_.inorderTraversal(e)}reverseTraversal(e){return this.root_.reverseTraversal(e)}getIterator(e){return new SortedMapIterator(this.root_,null,this.comparator_,!1,e)}getIteratorFrom(e,t){return new SortedMapIterator(this.root_,e,this.comparator_,!1,t)}getReverseIteratorFrom(e,t){return new SortedMapIterator(this.root_,e,this.comparator_,!0,t)}getReverseIterator(e){return new SortedMapIterator(this.root_,null,this.comparator_,!0,e)}}function NAME_ONLY_COMPARATOR(e,t){return nameCompare(e.name,t.name)}function NAME_COMPARATOR(e,t){return nameCompare(e,t)}let N;SortedMap.EMPTY_NODE=new class LLRBEmptyNode{copy(e,t,n,r,i){return this}insert(e,t,n){return new LLRBNode(e,t,null)}remove(e,t){return this}count(){return 0}isEmpty(){return !0}inorderTraversal(e){return !1}reverseTraversal(e){return !1}minKey(){return null}maxKey(){return null}check_(){return 0}isRed_(){return !1}};const priorityHashText=function(e){return "number"==typeof e?"number:"+doubleToIEEE754String(e):"string:"+e},validatePriorityNode=function(e){if(e.isLeafNode()){const t=e.val();assert("string"==typeof t||"number"==typeof t||"object"==typeof t&&contains(t,".sv"),"Priority must be a string or number.");}else assert(e===N||e.isEmpty(),"priority of unexpected type.");assert(e===N||e.getPriority().isEmpty(),"Priority nodes can't have a priority of their own.");};let R,k,A;class LeafNode{constructor(e,t=LeafNode.__childrenNodeConstructor.EMPTY_NODE){this.value_=e,this.priorityNode_=t,this.lazyHash_=null,assert(void 0!==this.value_&&null!==this.value_,"LeafNode shouldn't be created with null/undefined value."),validatePriorityNode(this.priorityNode_);}static set __childrenNodeConstructor(e){R=e;}static get __childrenNodeConstructor(){return R}isLeafNode(){return !0}getPriority(){return this.priorityNode_}updatePriority(e){return new LeafNode(this.value_,e)}getImmediateChild(e){return ".priority"===e?this.priorityNode_:LeafNode.__childrenNodeConstructor.EMPTY_NODE}getChild(e){return pathIsEmpty(e)?this:".priority"===pathGetFront(e)?this.priorityNode_:LeafNode.__childrenNodeConstructor.EMPTY_NODE}hasChild(){return !1}getPredecessorChildName(e,t){return null}updateImmediateChild(e,t){return ".priority"===e?this.updatePriority(t):t.isEmpty()&&".priority"!==e?this:LeafNode.__childrenNodeConstructor.EMPTY_NODE.updateImmediateChild(e,t).updatePriority(this.priorityNode_)}updateChild(e,t){const n=pathGetFront(e);return null===n?t:t.isEmpty()&&".priority"!==n?this:(assert(".priority"!==n||1===pathGetLength(e),".priority must be the last token in a path"),this.updateImmediateChild(n,LeafNode.__childrenNodeConstructor.EMPTY_NODE.updateChild(pathPopFront(e),t)))}isEmpty(){return !1}numChildren(){return 0}forEachChild(e,t){return !1}val(e){return e&&!this.getPriority().isEmpty()?{".value":this.getValue(),".priority":this.getPriority().val()}:this.getValue()}hash(){if(null===this.lazyHash_){let e="";this.priorityNode_.isEmpty()||(e+="priority:"+priorityHashText(this.priorityNode_.val())+":");const t=typeof this.value_;e+=t+":",e+="number"===t?doubleToIEEE754String(this.value_):this.value_,this.lazyHash_=sha1(e);}return this.lazyHash_}getValue(){return this.value_}compareTo(e){return e===LeafNode.__childrenNodeConstructor.EMPTY_NODE?1:e instanceof LeafNode.__childrenNodeConstructor?-1:(assert(e.isLeafNode(),"Unknown node type"),this.compareToLeafNode_(e))}compareToLeafNode_(e){const t=typeof e.value_,n=typeof this.value_,r=LeafNode.VALUE_TYPE_ORDER.indexOf(t),i=LeafNode.VALUE_TYPE_ORDER.indexOf(n);return assert(r>=0,"Unknown leaf type: "+t),assert(i>=0,"Unknown leaf type: "+n),r===i?"object"===n?0:this.value_<e.value_?-1:this.value_===e.value_?0:1:i-r}withIndex(){return this}isIndexed(){return !0}equals(e){if(e===this)return !0;if(e.isLeafNode()){const t=e;return this.value_===t.value_&&this.priorityNode_.equals(t.priorityNode_)}return !1}}LeafNode.VALUE_TYPE_ORDER=["object","boolean","number","string"];const x=new class PriorityIndex extends Index{compare(e,t){const n=e.node.getPriority(),r=t.node.getPriority(),i=n.compareTo(r);return 0===i?nameCompare(e.name,t.name):i}isDefinedOn(e){return !e.getPriority().isEmpty()}indexedValueChanged(e,t){return !e.getPriority().equals(t.getPriority())}minPost(){return NamedNode.MIN}maxPost(){return new NamedNode(C,new LeafNode("[PRIORITY-POST]",A))}makePost(e,t){const n=k(e);return new NamedNode(t,new LeafNode("[PRIORITY-POST]",n))}toString(){return ".priority"}},F=Math.log(2);class Base12Num{constructor(e){var t;this.count=(t=e+1,parseInt(Math.log(t)/F,10)),this.current_=this.count-1;const n=(r=this.count,parseInt(Array(r+1).join("1"),2));var r;this.bits_=e+1&n;}nextBitIsOne(){const e=!(this.bits_&1<<this.current_);return this.current_--,e}}const buildChildSet=function(e,t,n,r){e.sort(t);const buildBalancedTree=function(t,r){const i=r-t;let o,s;if(0===i)return null;if(1===i)return o=e[t],s=n?n(o):o,new LLRBNode(s,o.node,LLRBNode.BLACK,null,null);{const a=parseInt(i/2,10)+t,l=buildBalancedTree(t,a),h=buildBalancedTree(a+1,r);return o=e[a],s=n?n(o):o,new LLRBNode(s,o.node,LLRBNode.BLACK,l,h)}},i=function(t){let r=null,i=null,o=e.length;const buildPennant=function(t,r){const i=o-t,s=o;o-=t;const a=buildBalancedTree(i+1,s),l=e[i],h=n?n(l):l;attachPennant(new LLRBNode(h,l.node,r,null,a));},attachPennant=function(e){r?(r.left=e,r=e):(i=e,r=e);};for(let e=0;e<t.count;++e){const n=t.nextBitIsOne(),r=Math.pow(2,t.count-(e+1));n?buildPennant(r,LLRBNode.BLACK):(buildPennant(r,LLRBNode.BLACK),buildPennant(r,LLRBNode.RED));}return i}(new Base12Num(e.length));return new SortedMap(r||t,i)};let O;const D={};class IndexMap{constructor(e,t){this.indexes_=e,this.indexSet_=t;}static get Default(){return assert(D&&x,"ChildrenNode.ts has not been loaded"),O=O||new IndexMap({".priority":D},{".priority":x}),O}get(e){const t=safeGet(this.indexes_,e);if(!t)throw new Error("No index defined for "+e);return t instanceof SortedMap?t:null}hasIndex(e){return contains(this.indexSet_,e.toString())}addIndex(e,t){assert(e!==b,"KeyIndex always exists and isn't meant to be added to the IndexMap.");const n=[];let r=!1;const i=t.getIterator(NamedNode.Wrap);let o,s=i.getNext();for(;s;)r=r||e.isDefinedOn(s.node),n.push(s),s=i.getNext();o=r?buildChildSet(n,e.getCompare()):D;const a=e.toString(),l=Object.assign({},this.indexSet_);l[a]=e;const h=Object.assign({},this.indexes_);return h[a]=o,new IndexMap(h,l)}addToIndexes(e,t){const n=map(this.indexes_,((n,r)=>{const i=safeGet(this.indexSet_,r);if(assert(i,"Missing index implementation for "+r),n===D){if(i.isDefinedOn(e.node)){const n=[],r=t.getIterator(NamedNode.Wrap);let o=r.getNext();for(;o;)o.name!==e.name&&n.push(o),o=r.getNext();return n.push(e),buildChildSet(n,i.getCompare())}return D}{const r=t.get(e.name);let i=n;return r&&(i=i.remove(new NamedNode(e.name,r))),i.insert(e,e.node)}}));return new IndexMap(n,this.indexSet_)}removeFromIndexes(e,t){const n=map(this.indexes_,(n=>{if(n===D)return n;{const r=t.get(e.name);return r?n.remove(new NamedNode(e.name,r)):n}}));return new IndexMap(n,this.indexSet_)}}let L;class ChildrenNode{constructor(e,t,n){this.children_=e,this.priorityNode_=t,this.indexMap_=n,this.lazyHash_=null,this.priorityNode_&&validatePriorityNode(this.priorityNode_),this.children_.isEmpty()&&assert(!this.priorityNode_||this.priorityNode_.isEmpty(),"An empty node cannot have a priority");}static get EMPTY_NODE(){return L||(L=new ChildrenNode(new SortedMap(NAME_COMPARATOR),null,IndexMap.Default))}isLeafNode(){return !1}getPriority(){return this.priorityNode_||L}updatePriority(e){return this.children_.isEmpty()?this:new ChildrenNode(this.children_,e,this.indexMap_)}getImmediateChild(e){if(".priority"===e)return this.getPriority();{const t=this.children_.get(e);return null===t?L:t}}getChild(e){const t=pathGetFront(e);return null===t?this:this.getImmediateChild(t).getChild(pathPopFront(e))}hasChild(e){return null!==this.children_.get(e)}updateImmediateChild(e,t){if(assert(t,"We should always be passing snapshot nodes"),".priority"===e)return this.updatePriority(t);{const n=new NamedNode(e,t);let r,i;t.isEmpty()?(r=this.children_.remove(e),i=this.indexMap_.removeFromIndexes(n,this.children_)):(r=this.children_.insert(e,t),i=this.indexMap_.addToIndexes(n,this.children_));const o=r.isEmpty()?L:this.priorityNode_;return new ChildrenNode(r,o,i)}}updateChild(e,t){const n=pathGetFront(e);if(null===n)return t;{assert(".priority"!==pathGetFront(e)||1===pathGetLength(e),".priority must be the last token in a path");const r=this.getImmediateChild(n).updateChild(pathPopFront(e),t);return this.updateImmediateChild(n,r)}}isEmpty(){return this.children_.isEmpty()}numChildren(){return this.children_.count()}val(e){if(this.isEmpty())return null;const t={};let n=0,r=0,i=!0;if(this.forEachChild(x,((o,s)=>{t[o]=s.val(e),n++,i&&ChildrenNode.INTEGER_REGEXP_.test(o)?r=Math.max(r,Number(o)):i=!1;})),!e&&i&&r<2*n){const e=[];for(const n in t)e[n]=t[n];return e}return e&&!this.getPriority().isEmpty()&&(t[".priority"]=this.getPriority().val()),t}hash(){if(null===this.lazyHash_){let e="";this.getPriority().isEmpty()||(e+="priority:"+priorityHashText(this.getPriority().val())+":"),this.forEachChild(x,((t,n)=>{const r=n.hash();""!==r&&(e+=":"+t+":"+r);})),this.lazyHash_=""===e?"":sha1(e);}return this.lazyHash_}getPredecessorChildName(e,t,n){const r=this.resolveIndex_(n);if(r){const n=r.getPredecessorKey(new NamedNode(e,t));return n?n.name:null}return this.children_.getPredecessorKey(e)}getFirstChildName(e){const t=this.resolveIndex_(e);if(t){const e=t.minKey();return e&&e.name}return this.children_.minKey()}getFirstChild(e){const t=this.getFirstChildName(e);return t?new NamedNode(t,this.children_.get(t)):null}getLastChildName(e){const t=this.resolveIndex_(e);if(t){const e=t.maxKey();return e&&e.name}return this.children_.maxKey()}getLastChild(e){const t=this.getLastChildName(e);return t?new NamedNode(t,this.children_.get(t)):null}forEachChild(e,t){const n=this.resolveIndex_(e);return n?n.inorderTraversal((e=>t(e.name,e.node))):this.children_.inorderTraversal(t)}getIterator(e){return this.getIteratorFrom(e.minPost(),e)}getIteratorFrom(e,t){const n=this.resolveIndex_(t);if(n)return n.getIteratorFrom(e,(e=>e));{const n=this.children_.getIteratorFrom(e.name,NamedNode.Wrap);let r=n.peek();for(;null!=r&&t.compare(r,e)<0;)n.getNext(),r=n.peek();return n}}getReverseIterator(e){return this.getReverseIteratorFrom(e.maxPost(),e)}getReverseIteratorFrom(e,t){const n=this.resolveIndex_(t);if(n)return n.getReverseIteratorFrom(e,(e=>e));{const n=this.children_.getReverseIteratorFrom(e.name,NamedNode.Wrap);let r=n.peek();for(;null!=r&&t.compare(r,e)>0;)n.getNext(),r=n.peek();return n}}compareTo(e){return this.isEmpty()?e.isEmpty()?0:-1:e.isLeafNode()||e.isEmpty()?1:e===M?-1:0}withIndex(e){if(e===b||this.indexMap_.hasIndex(e))return this;{const t=this.indexMap_.addIndex(e,this.children_);return new ChildrenNode(this.children_,this.priorityNode_,t)}}isIndexed(e){return e===b||this.indexMap_.hasIndex(e)}equals(e){if(e===this)return !0;if(e.isLeafNode())return !1;{const t=e;if(this.getPriority().equals(t.getPriority())){if(this.children_.count()===t.children_.count()){const e=this.getIterator(x),n=t.getIterator(x);let r=e.getNext(),i=n.getNext();for(;r&&i;){if(r.name!==i.name||!r.node.equals(i.node))return !1;r=e.getNext(),i=n.getNext();}return null===r&&null===i}return !1}return !1}}resolveIndex_(e){return e===b?null:this.indexMap_.get(e.toString())}}ChildrenNode.INTEGER_REGEXP_=/^(0|[1-9]\d*)$/;const M=new class MaxNode extends ChildrenNode{constructor(){super(new SortedMap(NAME_COMPARATOR),ChildrenNode.EMPTY_NODE,IndexMap.Default);}compareTo(e){return e===this?0:1}equals(e){return e===this}getPriority(){return this}getImmediateChild(e){return ChildrenNode.EMPTY_NODE}isEmpty(){return !1}};Object.defineProperties(NamedNode,{MIN:{value:new NamedNode(v,ChildrenNode.EMPTY_NODE)},MAX:{value:new NamedNode(C,M)}}),KeyIndex.__EMPTY_NODE=ChildrenNode.EMPTY_NODE,LeafNode.__childrenNodeConstructor=ChildrenNode,function setMaxNode$1(e){N=e;}(M),function setMaxNode(e){A=e;}(M);function nodeFromJSON(e,t=null){if(null===e)return ChildrenNode.EMPTY_NODE;if("object"==typeof e&&".priority"in e&&(t=e[".priority"]),assert(null===t||"string"==typeof t||"number"==typeof t||"object"==typeof t&&".sv"in t,"Invalid priority type found: "+typeof t),"object"==typeof e&&".value"in e&&null!==e[".value"]&&(e=e[".value"]),"object"!=typeof e||".sv"in e){return new LeafNode(e,nodeFromJSON(t))}if(e instanceof Array){let n=ChildrenNode.EMPTY_NODE;return each(e,((t,r)=>{if(contains(e,t)&&"."!==t.substring(0,1)){const e=nodeFromJSON(r);!e.isLeafNode()&&e.isEmpty()||(n=n.updateImmediateChild(t,e));}})),n.updatePriority(nodeFromJSON(t))}{const n=[];let r=!1;if(each(e,((e,t)=>{if("."!==e.substring(0,1)){const i=nodeFromJSON(t);i.isEmpty()||(r=r||!i.getPriority().isEmpty(),n.push(new NamedNode(e,i)));}})),0===n.length)return ChildrenNode.EMPTY_NODE;const i=buildChildSet(n,NAME_ONLY_COMPARATOR,(e=>e.name),NAME_COMPARATOR);if(r){const e=buildChildSet(n,x.getCompare());return new ChildrenNode(i,nodeFromJSON(t),new IndexMap({".priority":e},{".priority":x}))}return new ChildrenNode(i,nodeFromJSON(t),IndexMap.Default)}}!function setNodeFromJSON(e){k=e;}(nodeFromJSON);class PathIndex extends Index{constructor(e){super(),this.indexPath_=e,assert(!pathIsEmpty(e)&&".priority"!==pathGetFront(e),"Can't create PathIndex with empty path or .priority key");}extractChild(e){return e.getChild(this.indexPath_)}isDefinedOn(e){return !e.getChild(this.indexPath_).isEmpty()}compare(e,t){const n=this.extractChild(e.node),r=this.extractChild(t.node),i=n.compareTo(r);return 0===i?nameCompare(e.name,t.name):i}makePost(e,t){const n=nodeFromJSON(e),r=ChildrenNode.EMPTY_NODE.updateChild(this.indexPath_,n);return new NamedNode(t,r)}maxPost(){const e=ChildrenNode.EMPTY_NODE.updateChild(this.indexPath_,M);return new NamedNode(C,e)}toString(){return pathSlice(this.indexPath_,0).join("/")}}const W$2=new class ValueIndex extends Index{compare(e,t){const n=e.node.compareTo(t.node);return 0===n?nameCompare(e.name,t.name):n}isDefinedOn(e){return !0}indexedValueChanged(e,t){return !e.equals(t)}minPost(){return NamedNode.MIN}maxPost(){return NamedNode.MAX}makePost(e,t){const n=nodeFromJSON(e);return new NamedNode(t,n)}toString(){return ".value"}};function changeValue(e){return {type:"value",snapshotNode:e}}function changeChildAdded(e,t){return {type:"child_added",snapshotNode:t,childName:e}}function changeChildRemoved(e,t){return {type:"child_removed",snapshotNode:t,childName:e}}function changeChildChanged(e,t,n){return {type:"child_changed",snapshotNode:t,childName:e,oldSnap:n}}class IndexedFilter{constructor(e){this.index_=e;}updateChild(e,t,n,r,i,o){assert(e.isIndexed(this.index_),"A node must be indexed if only a child is updated");const s=e.getImmediateChild(t);return s.getChild(r).equals(n.getChild(r))&&s.isEmpty()===n.isEmpty()?e:(null!=o&&(n.isEmpty()?e.hasChild(t)?o.trackChildChange(changeChildRemoved(t,s)):assert(e.isLeafNode(),"A child remove without an old child only makes sense on a leaf node"):s.isEmpty()?o.trackChildChange(changeChildAdded(t,n)):o.trackChildChange(changeChildChanged(t,n,s))),e.isLeafNode()&&n.isEmpty()?e:e.updateImmediateChild(t,n).withIndex(this.index_))}updateFullNode(e,t,n){return null!=n&&(e.isLeafNode()||e.forEachChild(x,((e,r)=>{t.hasChild(e)||n.trackChildChange(changeChildRemoved(e,r));})),t.isLeafNode()||t.forEachChild(x,((t,r)=>{if(e.hasChild(t)){const i=e.getImmediateChild(t);i.equals(r)||n.trackChildChange(changeChildChanged(t,r,i));}else n.trackChildChange(changeChildAdded(t,r));}))),t.withIndex(this.index_)}updatePriority(e,t){return e.isEmpty()?ChildrenNode.EMPTY_NODE:e.updatePriority(t)}filtersNodes(){return !1}getIndexedFilter(){return this}getIndex(){return this.index_}}class RangedFilter{constructor(e){this.indexedFilter_=new IndexedFilter(e.getIndex()),this.index_=e.getIndex(),this.startPost_=RangedFilter.getStartPost_(e),this.endPost_=RangedFilter.getEndPost_(e),this.startIsInclusive_=!e.startAfterSet_,this.endIsInclusive_=!e.endBeforeSet_;}getStartPost(){return this.startPost_}getEndPost(){return this.endPost_}matches(e){const t=this.startIsInclusive_?this.index_.compare(this.getStartPost(),e)<=0:this.index_.compare(this.getStartPost(),e)<0,n=this.endIsInclusive_?this.index_.compare(e,this.getEndPost())<=0:this.index_.compare(e,this.getEndPost())<0;return t&&n}updateChild(e,t,n,r,i,o){return this.matches(new NamedNode(t,n))||(n=ChildrenNode.EMPTY_NODE),this.indexedFilter_.updateChild(e,t,n,r,i,o)}updateFullNode(e,t,n){t.isLeafNode()&&(t=ChildrenNode.EMPTY_NODE);let r=t.withIndex(this.index_);r=r.updatePriority(ChildrenNode.EMPTY_NODE);const i=this;return t.forEachChild(x,((e,t)=>{i.matches(new NamedNode(e,t))||(r=r.updateImmediateChild(e,ChildrenNode.EMPTY_NODE));})),this.indexedFilter_.updateFullNode(e,r,n)}updatePriority(e,t){return e}filtersNodes(){return !0}getIndexedFilter(){return this.indexedFilter_}getIndex(){return this.index_}static getStartPost_(e){if(e.hasStart()){const t=e.getIndexStartName();return e.getIndex().makePost(e.getIndexStartValue(),t)}return e.getIndex().minPost()}static getEndPost_(e){if(e.hasEnd()){const t=e.getIndexEndName();return e.getIndex().makePost(e.getIndexEndValue(),t)}return e.getIndex().maxPost()}}class LimitedFilter{constructor(e){this.withinDirectionalStart=e=>this.reverse_?this.withinEndPost(e):this.withinStartPost(e),this.withinDirectionalEnd=e=>this.reverse_?this.withinStartPost(e):this.withinEndPost(e),this.withinStartPost=e=>{const t=this.index_.compare(this.rangedFilter_.getStartPost(),e);return this.startIsInclusive_?t<=0:t<0},this.withinEndPost=e=>{const t=this.index_.compare(e,this.rangedFilter_.getEndPost());return this.endIsInclusive_?t<=0:t<0},this.rangedFilter_=new RangedFilter(e),this.index_=e.getIndex(),this.limit_=e.getLimit(),this.reverse_=!e.isViewFromLeft(),this.startIsInclusive_=!e.startAfterSet_,this.endIsInclusive_=!e.endBeforeSet_;}updateChild(e,t,n,r,i,o){return this.rangedFilter_.matches(new NamedNode(t,n))||(n=ChildrenNode.EMPTY_NODE),e.getImmediateChild(t).equals(n)?e:e.numChildren()<this.limit_?this.rangedFilter_.getIndexedFilter().updateChild(e,t,n,r,i,o):this.fullLimitUpdateChild_(e,t,n,i,o)}updateFullNode(e,t,n){let r;if(t.isLeafNode()||t.isEmpty())r=ChildrenNode.EMPTY_NODE.withIndex(this.index_);else if(2*this.limit_<t.numChildren()&&t.isIndexed(this.index_)){let e;r=ChildrenNode.EMPTY_NODE.withIndex(this.index_),e=this.reverse_?t.getReverseIteratorFrom(this.rangedFilter_.getEndPost(),this.index_):t.getIteratorFrom(this.rangedFilter_.getStartPost(),this.index_);let n=0;for(;e.hasNext()&&n<this.limit_;){const t=e.getNext();if(this.withinDirectionalStart(t)){if(!this.withinDirectionalEnd(t))break;r=r.updateImmediateChild(t.name,t.node),n++;}}}else {let e;r=t.withIndex(this.index_),r=r.updatePriority(ChildrenNode.EMPTY_NODE),e=this.reverse_?r.getReverseIterator(this.index_):r.getIterator(this.index_);let n=0;for(;e.hasNext();){const t=e.getNext();n<this.limit_&&this.withinDirectionalStart(t)&&this.withinDirectionalEnd(t)?n++:r=r.updateImmediateChild(t.name,ChildrenNode.EMPTY_NODE);}}return this.rangedFilter_.getIndexedFilter().updateFullNode(e,r,n)}updatePriority(e,t){return e}filtersNodes(){return !0}getIndexedFilter(){return this.rangedFilter_.getIndexedFilter()}getIndex(){return this.index_}fullLimitUpdateChild_(e,t,n,r,i){let o;if(this.reverse_){const e=this.index_.getCompare();o=(t,n)=>e(n,t);}else o=this.index_.getCompare();const s=e;assert(s.numChildren()===this.limit_,"");const a=new NamedNode(t,n),l=this.reverse_?s.getFirstChild(this.index_):s.getLastChild(this.index_),h=this.rangedFilter_.matches(a);if(s.hasChild(t)){const e=s.getImmediateChild(t);let c=r.getChildAfterChild(this.index_,l,this.reverse_);for(;null!=c&&(c.name===t||s.hasChild(c.name));)c=r.getChildAfterChild(this.index_,c,this.reverse_);const d=null==c?1:o(c,a);if(h&&!n.isEmpty()&&d>=0)return null!=i&&i.trackChildChange(changeChildChanged(t,n,e)),s.updateImmediateChild(t,n);{null!=i&&i.trackChildChange(changeChildRemoved(t,e));const n=s.updateImmediateChild(t,ChildrenNode.EMPTY_NODE);return null!=c&&this.rangedFilter_.matches(c)?(null!=i&&i.trackChildChange(changeChildAdded(c.name,c.node)),n.updateImmediateChild(c.name,c.node)):n}}return n.isEmpty()?e:h&&o(l,a)>=0?(null!=i&&(i.trackChildChange(changeChildRemoved(l.name,l.node)),i.trackChildChange(changeChildAdded(t,n))),s.updateImmediateChild(t,n).updateImmediateChild(l.name,ChildrenNode.EMPTY_NODE)):e}}class QueryParams{constructor(){this.limitSet_=!1,this.startSet_=!1,this.startNameSet_=!1,this.startAfterSet_=!1,this.endSet_=!1,this.endNameSet_=!1,this.endBeforeSet_=!1,this.limit_=0,this.viewFrom_="",this.indexStartValue_=null,this.indexStartName_="",this.indexEndValue_=null,this.indexEndName_="",this.index_=x;}hasStart(){return this.startSet_}isViewFromLeft(){return ""===this.viewFrom_?this.startSet_:"l"===this.viewFrom_}getIndexStartValue(){return assert(this.startSet_,"Only valid if start has been set"),this.indexStartValue_}getIndexStartName(){return assert(this.startSet_,"Only valid if start has been set"),this.startNameSet_?this.indexStartName_:v}hasEnd(){return this.endSet_}getIndexEndValue(){return assert(this.endSet_,"Only valid if end has been set"),this.indexEndValue_}getIndexEndName(){return assert(this.endSet_,"Only valid if end has been set"),this.endNameSet_?this.indexEndName_:C}hasLimit(){return this.limitSet_}hasAnchoredLimit(){return this.limitSet_&&""!==this.viewFrom_}getLimit(){return assert(this.limitSet_,"Only valid if limit has been set"),this.limit_}getIndex(){return this.index_}loadsAllData(){return !(this.startSet_||this.endSet_||this.limitSet_)}isDefault(){return this.loadsAllData()&&this.index_===x}copy(){const e=new QueryParams;return e.limitSet_=this.limitSet_,e.limit_=this.limit_,e.startSet_=this.startSet_,e.startAfterSet_=this.startAfterSet_,e.indexStartValue_=this.indexStartValue_,e.startNameSet_=this.startNameSet_,e.indexStartName_=this.indexStartName_,e.endSet_=this.endSet_,e.endBeforeSet_=this.endBeforeSet_,e.indexEndValue_=this.indexEndValue_,e.endNameSet_=this.endNameSet_,e.indexEndName_=this.indexEndName_,e.index_=this.index_,e.viewFrom_=this.viewFrom_,e}}function queryParamsToRestQueryStringParameters(e){const t={};if(e.isDefault())return t;let n;if(e.index_===x?n="$priority":e.index_===W$2?n="$value":e.index_===b?n="$key":(assert(e.index_ instanceof PathIndex,"Unrecognized index type!"),n=e.index_.toString()),t.orderBy=stringify(n),e.startSet_){const n=e.startAfterSet_?"startAfter":"startAt";t[n]=stringify(e.indexStartValue_),e.startNameSet_&&(t[n]+=","+stringify(e.indexStartName_));}if(e.endSet_){const n=e.endBeforeSet_?"endBefore":"endAt";t[n]=stringify(e.indexEndValue_),e.endNameSet_&&(t[n]+=","+stringify(e.indexEndName_));}return e.limitSet_&&(e.isViewFromLeft()?t.limitToFirst=e.limit_:t.limitToLast=e.limit_),t}function queryParamsGetQueryObject(e){const t={};if(e.startSet_&&(t.sp=e.indexStartValue_,e.startNameSet_&&(t.sn=e.indexStartName_),t.sin=!e.startAfterSet_),e.endSet_&&(t.ep=e.indexEndValue_,e.endNameSet_&&(t.en=e.indexEndName_),t.ein=!e.endBeforeSet_),e.limitSet_){t.l=e.limit_;let n=e.viewFrom_;""===n&&(n=e.isViewFromLeft()?"l":"r"),t.vf=n;}return e.index_!==x&&(t.i=e.index_.toString()),t}class ReadonlyRestClient extends ServerActions{constructor(e,t,n,r){super(),this.repoInfo_=e,this.onDataUpdate_=t,this.authTokenProvider_=n,this.appCheckTokenProvider_=r,this.log_=logWrapper("p:rest:"),this.listens_={};}reportStats(e){throw new Error("Method not implemented.")}static getListenId_(e,t){return void 0!==t?"tag$"+t:(assert(e._queryParams.isDefault(),"should have a tag if it's not a default query."),e._path.toString())}listen(e,t,n,r){const i=e._path.toString();this.log_("Listen called for "+i+" "+e._queryIdentifier);const o=ReadonlyRestClient.getListenId_(e,n),s={};this.listens_[o]=s;const a=queryParamsToRestQueryStringParameters(e._queryParams);this.restRequest_(i+".json",a,((e,t)=>{let a=t;if(404===e&&(a=null,e=null),null===e&&this.onDataUpdate_(i,a,!1,n),safeGet(this.listens_,o)===s){let t;t=e?401===e?"permission_denied":"rest_error:"+e:"ok",r(t,null);}}));}unlisten(e,t){const n=ReadonlyRestClient.getListenId_(e,t);delete this.listens_[n];}get(e){const t=queryParamsToRestQueryStringParameters(e._queryParams),n=e._path.toString(),r=new Deferred;return this.restRequest_(n+".json",t,((e,t)=>{let i=t;404===e&&(i=null,e=null),null===e?(this.onDataUpdate_(n,i,!1,null),r.resolve(i)):r.reject(new Error(i));})),r.promise}refreshAuthToken(e){}restRequest_(e,t={},n){return t.format="export",Promise.all([this.authTokenProvider_.getToken(!1),this.appCheckTokenProvider_.getToken(!1)]).then((([r,i])=>{r&&r.accessToken&&(t.auth=r.accessToken),i&&i.token&&(t.ac=i.token);const o=(this.repoInfo_.secure?"https://":"http://")+this.repoInfo_.host+e+"?ns="+this.repoInfo_.namespace+function querystring(e){const t=[];for(const[n,r]of Object.entries(e))Array.isArray(r)?r.forEach((e=>{t.push(encodeURIComponent(n)+"="+encodeURIComponent(e));})):t.push(encodeURIComponent(n)+"="+encodeURIComponent(r));return t.length?"&"+t.join("&"):""}(t);this.log_("Sending REST request for "+o);const s=new XMLHttpRequest;s.onreadystatechange=()=>{if(n&&4===s.readyState){this.log_("REST Response for "+o+" received. status:",s.status,"response:",s.responseText);let e=null;if(s.status>=200&&s.status<300){try{e=jsonEval(s.responseText);}catch(e){warn("Failed to parse JSON response for "+o+": "+s.responseText);}n(null,e);}else 401!==s.status&&404!==s.status&&warn("Got unsuccessful REST response for "+o+" Status: "+s.status),n(s.status);n=null;}},s.open("GET",o,!0),s.send();}))}}class SnapshotHolder{constructor(){this.rootNode_=ChildrenNode.EMPTY_NODE;}getNode(e){return this.rootNode_.getChild(e)}updateSnapshot(e,t){this.rootNode_=this.rootNode_.updateChild(e,t);}}function newSparseSnapshotTree(){return {value:null,children:new Map}}function sparseSnapshotTreeRemember(e,t,n){if(pathIsEmpty(t))e.value=n,e.children.clear();else if(null!==e.value)e.value=e.value.updateChild(t,n);else {const r=pathGetFront(t);e.children.has(r)||e.children.set(r,newSparseSnapshotTree());sparseSnapshotTreeRemember(e.children.get(r),t=pathPopFront(t),n);}}function sparseSnapshotTreeForget(e,t){if(pathIsEmpty(t))return e.value=null,e.children.clear(),!0;if(null!==e.value){if(e.value.isLeafNode())return !1;{const n=e.value;return e.value=null,n.forEachChild(x,((t,n)=>{sparseSnapshotTreeRemember(e,new Path(t),n);})),sparseSnapshotTreeForget(e,t)}}if(e.children.size>0){const n=pathGetFront(t);if(t=pathPopFront(t),e.children.has(n)){sparseSnapshotTreeForget(e.children.get(n),t)&&e.children.delete(n);}return 0===e.children.size}return !0}function sparseSnapshotTreeForEachTree(e,t,n){null!==e.value?n(t,e.value):function sparseSnapshotTreeForEachChild(e,t){e.children.forEach(((e,n)=>{t(n,e);}));}(e,((e,r)=>{sparseSnapshotTreeForEachTree(r,new Path(t.toString()+"/"+e),n);}));}class StatsListener{constructor(e){this.collection_=e,this.last_=null;}get(){const e=this.collection_.get(),t=Object.assign({},e);return this.last_&&each(this.last_,((e,n)=>{t[e]=t[e]-n;})),this.last_=e,t}}class StatsReporter{constructor(e,t){this.server_=t,this.statsToReport_={},this.statsListener_=new StatsListener(e);const n=1e4+2e4*Math.random();setTimeoutNonBlocking(this.reportStats_.bind(this),Math.floor(n));}reportStats_(){const e=this.statsListener_.get(),t={};let n=!1;each(e,((e,r)=>{r>0&&contains(this.statsToReport_,e)&&(t[e]=r,n=!0);})),n&&this.server_.reportStats(t),setTimeoutNonBlocking(this.reportStats_.bind(this),Math.floor(2*Math.random()*3e5));}}var q;function newOperationSourceServerTaggedQuery(e){return {fromUser:!1,fromServer:!0,queryId:e,tagged:!0}}!function(e){e[e.OVERWRITE=0]="OVERWRITE",e[e.MERGE=1]="MERGE",e[e.ACK_USER_WRITE=2]="ACK_USER_WRITE",e[e.LISTEN_COMPLETE=3]="LISTEN_COMPLETE";}(q||(q={}));class AckUserWrite{constructor(e,t,n){this.path=e,this.affectedTree=t,this.revert=n,this.type=q.ACK_USER_WRITE,this.source={fromUser:!0,fromServer:!1,queryId:null,tagged:!1};}operationForChild(e){if(pathIsEmpty(this.path)){if(null!=this.affectedTree.value)return assert(this.affectedTree.children.isEmpty(),"affectedTree should not have overlapping affected paths."),this;{const t=this.affectedTree.subtree(new Path(e));return new AckUserWrite(newEmptyPath(),t,this.revert)}}return assert(pathGetFront(this.path)===e,"operationForChild called for unrelated child."),new AckUserWrite(pathPopFront(this.path),this.affectedTree,this.revert)}}class ListenComplete{constructor(e,t){this.source=e,this.path=t,this.type=q.LISTEN_COMPLETE;}operationForChild(e){return pathIsEmpty(this.path)?new ListenComplete(this.source,newEmptyPath()):new ListenComplete(this.source,pathPopFront(this.path))}}class Overwrite{constructor(e,t,n){this.source=e,this.path=t,this.snap=n,this.type=q.OVERWRITE;}operationForChild(e){return pathIsEmpty(this.path)?new Overwrite(this.source,newEmptyPath(),this.snap.getImmediateChild(e)):new Overwrite(this.source,pathPopFront(this.path),this.snap)}}class Merge{constructor(e,t,n){this.source=e,this.path=t,this.children=n,this.type=q.MERGE;}operationForChild(e){if(pathIsEmpty(this.path)){const t=this.children.subtree(new Path(e));return t.isEmpty()?null:t.value?new Overwrite(this.source,newEmptyPath(),t.value):new Merge(this.source,newEmptyPath(),t)}return assert(pathGetFront(this.path)===e,"Can't get a merge for a child not on the path of the operation"),new Merge(this.source,pathPopFront(this.path),this.children)}toString(){return "Operation("+this.path+": "+this.source.toString()+" merge: "+this.children.toString()+")"}}class CacheNode{constructor(e,t,n){this.node_=e,this.fullyInitialized_=t,this.filtered_=n;}isFullyInitialized(){return this.fullyInitialized_}isFiltered(){return this.filtered_}isCompleteForPath(e){if(pathIsEmpty(e))return this.isFullyInitialized()&&!this.filtered_;const t=pathGetFront(e);return this.isCompleteForChild(t)}isCompleteForChild(e){return this.isFullyInitialized()&&!this.filtered_||this.node_.hasChild(e)}getNode(){return this.node_}}class EventGenerator{constructor(e){this.query_=e,this.index_=this.query_._queryParams.getIndex();}}function eventGeneratorGenerateEventsForType(e,t,n,r,i,o){const s=r.filter((e=>e.type===n));s.sort(((t,n)=>function eventGeneratorCompareChanges(e,t,n){if(null==t.childName||null==n.childName)throw assertionError("Should only compare child_ events.");const r=new NamedNode(t.childName,t.snapshotNode),i=new NamedNode(n.childName,n.snapshotNode);return e.index_.compare(r,i)}(e,t,n))),s.forEach((n=>{const r=function eventGeneratorMaterializeSingleChange(e,t,n){return "value"===t.type||"child_removed"===t.type||(t.prevName=n.getPredecessorChildName(t.childName,t.snapshotNode,e.index_)),t}(e,n,o);i.forEach((i=>{i.respondsTo(n.type)&&t.push(i.createEvent(r,e.query_));}));}));}function newViewCache(e,t){return {eventCache:e,serverCache:t}}function viewCacheUpdateEventSnap(e,t,n,r){return newViewCache(new CacheNode(t,n,r),e.serverCache)}function viewCacheUpdateServerSnap(e,t,n,r){return newViewCache(e.eventCache,new CacheNode(t,n,r))}function viewCacheGetCompleteEventSnap(e){return e.eventCache.isFullyInitialized()?e.eventCache.getNode():null}function viewCacheGetCompleteServerSnap(e){return e.serverCache.isFullyInitialized()?e.serverCache.getNode():null}let G;class ImmutableTree{constructor(e,t=(()=>(G||(G=new SortedMap(stringCompare)),G))()){this.value=e,this.children=t;}static fromObject(e){let t=new ImmutableTree(null);return each(e,((e,n)=>{t=t.set(new Path(e),n);})),t}isEmpty(){return null===this.value&&this.children.isEmpty()}findRootMostMatchingPathAndValue(e,t){if(null!=this.value&&t(this.value))return {path:newEmptyPath(),value:this.value};if(pathIsEmpty(e))return null;{const n=pathGetFront(e),r=this.children.get(n);if(null!==r){const i=r.findRootMostMatchingPathAndValue(pathPopFront(e),t);if(null!=i){return {path:pathChild(new Path(n),i.path),value:i.value}}return null}return null}}findRootMostValueAndPath(e){return this.findRootMostMatchingPathAndValue(e,(()=>!0))}subtree(e){if(pathIsEmpty(e))return this;{const t=pathGetFront(e),n=this.children.get(t);return null!==n?n.subtree(pathPopFront(e)):new ImmutableTree(null)}}set(e,t){if(pathIsEmpty(e))return new ImmutableTree(t,this.children);{const n=pathGetFront(e),r=(this.children.get(n)||new ImmutableTree(null)).set(pathPopFront(e),t),i=this.children.insert(n,r);return new ImmutableTree(this.value,i)}}remove(e){if(pathIsEmpty(e))return this.children.isEmpty()?new ImmutableTree(null):new ImmutableTree(null,this.children);{const t=pathGetFront(e),n=this.children.get(t);if(n){const r=n.remove(pathPopFront(e));let i;return i=r.isEmpty()?this.children.remove(t):this.children.insert(t,r),null===this.value&&i.isEmpty()?new ImmutableTree(null):new ImmutableTree(this.value,i)}return this}}get(e){if(pathIsEmpty(e))return this.value;{const t=pathGetFront(e),n=this.children.get(t);return n?n.get(pathPopFront(e)):null}}setTree(e,t){if(pathIsEmpty(e))return t;{const n=pathGetFront(e),r=(this.children.get(n)||new ImmutableTree(null)).setTree(pathPopFront(e),t);let i;return i=r.isEmpty()?this.children.remove(n):this.children.insert(n,r),new ImmutableTree(this.value,i)}}fold(e){return this.fold_(newEmptyPath(),e)}fold_(e,t){const n={};return this.children.inorderTraversal(((r,i)=>{n[r]=i.fold_(pathChild(e,r),t);})),t(e,this.value,n)}findOnPath(e,t){return this.findOnPath_(e,newEmptyPath(),t)}findOnPath_(e,t,n){const r=!!this.value&&n(t,this.value);if(r)return r;if(pathIsEmpty(e))return null;{const r=pathGetFront(e),i=this.children.get(r);return i?i.findOnPath_(pathPopFront(e),pathChild(t,r),n):null}}foreachOnPath(e,t){return this.foreachOnPath_(e,newEmptyPath(),t)}foreachOnPath_(e,t,n){if(pathIsEmpty(e))return this;{this.value&&n(t,this.value);const r=pathGetFront(e),i=this.children.get(r);return i?i.foreachOnPath_(pathPopFront(e),pathChild(t,r),n):new ImmutableTree(null)}}foreach(e){this.foreach_(newEmptyPath(),e);}foreach_(e,t){this.children.inorderTraversal(((n,r)=>{r.foreach_(pathChild(e,n),t);})),this.value&&t(e,this.value);}foreachChild(e){this.children.inorderTraversal(((t,n)=>{n.value&&e(t,n.value);}));}}class CompoundWrite{constructor(e){this.writeTree_=e;}static empty(){return new CompoundWrite(new ImmutableTree(null))}}function compoundWriteAddWrite(e,t,n){if(pathIsEmpty(t))return new CompoundWrite(new ImmutableTree(n));{const r=e.writeTree_.findRootMostValueAndPath(t);if(null!=r){const i=r.path;let o=r.value;const s=newRelativePath(i,t);return o=o.updateChild(s,n),new CompoundWrite(e.writeTree_.set(i,o))}{const r=new ImmutableTree(n),i=e.writeTree_.setTree(t,r);return new CompoundWrite(i)}}}function compoundWriteAddWrites(e,t,n){let r=e;return each(n,((e,n)=>{r=compoundWriteAddWrite(r,pathChild(t,e),n);})),r}function compoundWriteRemoveWrite(e,t){if(pathIsEmpty(t))return CompoundWrite.empty();{const n=e.writeTree_.setTree(t,new ImmutableTree(null));return new CompoundWrite(n)}}function compoundWriteHasCompleteWrite(e,t){return null!=compoundWriteGetCompleteNode(e,t)}function compoundWriteGetCompleteNode(e,t){const n=e.writeTree_.findRootMostValueAndPath(t);return null!=n?e.writeTree_.get(n.path).getChild(newRelativePath(n.path,t)):null}function compoundWriteGetCompleteChildren(e){const t=[],n=e.writeTree_.value;return null!=n?n.isLeafNode()||n.forEachChild(x,((e,n)=>{t.push(new NamedNode(e,n));})):e.writeTree_.children.inorderTraversal(((e,n)=>{null!=n.value&&t.push(new NamedNode(e,n.value));})),t}function compoundWriteChildCompoundWrite(e,t){if(pathIsEmpty(t))return e;{const n=compoundWriteGetCompleteNode(e,t);return new CompoundWrite(null!=n?new ImmutableTree(n):e.writeTree_.subtree(t))}}function compoundWriteIsEmpty(e){return e.writeTree_.isEmpty()}function compoundWriteApply(e,t){return applySubtreeWrite(newEmptyPath(),e.writeTree_,t)}function applySubtreeWrite(e,t,n){if(null!=t.value)return n.updateChild(e,t.value);{let r=null;return t.children.inorderTraversal(((t,i)=>{".priority"===t?(assert(null!==i.value,"Priority writes must always be leaf nodes"),r=i.value):n=applySubtreeWrite(pathChild(e,t),i,n);})),n.getChild(e).isEmpty()||null===r||(n=n.updateChild(pathChild(e,".priority"),r)),n}}function writeTreeChildWrites(e,t){return newWriteTreeRef(t,e)}function writeTreeRemoveWrite(e,t){const n=e.allWrites.findIndex((e=>e.writeId===t));assert(n>=0,"removeWrite called with nonexistent writeId.");const r=e.allWrites[n];e.allWrites.splice(n,1);let i=r.visible,o=!1,s=e.allWrites.length-1;for(;i&&s>=0;){const t=e.allWrites[s];t.visible&&(s>=n&&writeTreeRecordContainsPath_(t,r.path)?i=!1:pathContains(r.path,t.path)&&(o=!0)),s--;}if(i){if(o)return function writeTreeResetTree_(e){e.visibleWrites=writeTreeLayerTree_(e.allWrites,writeTreeDefaultFilter_,newEmptyPath()),e.allWrites.length>0?e.lastWriteId=e.allWrites[e.allWrites.length-1].writeId:e.lastWriteId=-1;}(e),!0;if(r.snap)e.visibleWrites=compoundWriteRemoveWrite(e.visibleWrites,r.path);else {each(r.children,(t=>{e.visibleWrites=compoundWriteRemoveWrite(e.visibleWrites,pathChild(r.path,t));}));}return !0}return !1}function writeTreeRecordContainsPath_(e,t){if(e.snap)return pathContains(e.path,t);for(const n in e.children)if(e.children.hasOwnProperty(n)&&pathContains(pathChild(e.path,n),t))return !0;return !1}function writeTreeDefaultFilter_(e){return e.visible}function writeTreeLayerTree_(e,t,n){let r=CompoundWrite.empty();for(let i=0;i<e.length;++i){const o=e[i];if(t(o)){const e=o.path;let t;if(o.snap)pathContains(n,e)?(t=newRelativePath(n,e),r=compoundWriteAddWrite(r,t,o.snap)):pathContains(e,n)&&(t=newRelativePath(e,n),r=compoundWriteAddWrite(r,newEmptyPath(),o.snap.getChild(t)));else {if(!o.children)throw assertionError("WriteRecord should have .snap or .children");if(pathContains(n,e))t=newRelativePath(n,e),r=compoundWriteAddWrites(r,t,o.children);else if(pathContains(e,n))if(t=newRelativePath(e,n),pathIsEmpty(t))r=compoundWriteAddWrites(r,newEmptyPath(),o.children);else {const e=safeGet(o.children,pathGetFront(t));if(e){const n=e.getChild(pathPopFront(t));r=compoundWriteAddWrite(r,newEmptyPath(),n);}}}}}return r}function writeTreeCalcCompleteEventCache(e,t,n,r,i){if(r||i){const o=compoundWriteChildCompoundWrite(e.visibleWrites,t);if(!i&&compoundWriteIsEmpty(o))return n;if(i||null!=n||compoundWriteHasCompleteWrite(o,newEmptyPath())){const filter=function(e){return (e.visible||i)&&(!r||!~r.indexOf(e.writeId))&&(pathContains(e.path,t)||pathContains(t,e.path))};return compoundWriteApply(writeTreeLayerTree_(e.allWrites,filter,t),n||ChildrenNode.EMPTY_NODE)}return null}{const r=compoundWriteGetCompleteNode(e.visibleWrites,t);if(null!=r)return r;{const r=compoundWriteChildCompoundWrite(e.visibleWrites,t);if(compoundWriteIsEmpty(r))return n;if(null!=n||compoundWriteHasCompleteWrite(r,newEmptyPath())){return compoundWriteApply(r,n||ChildrenNode.EMPTY_NODE)}return null}}}function writeTreeRefCalcCompleteEventCache(e,t,n,r){return writeTreeCalcCompleteEventCache(e.writeTree,e.treePath,t,n,r)}function writeTreeRefCalcCompleteEventChildren(e,t){return function writeTreeCalcCompleteEventChildren(e,t,n){let r=ChildrenNode.EMPTY_NODE;const i=compoundWriteGetCompleteNode(e.visibleWrites,t);if(i)return i.isLeafNode()||i.forEachChild(x,((e,t)=>{r=r.updateImmediateChild(e,t);})),r;if(n){const i=compoundWriteChildCompoundWrite(e.visibleWrites,t);return n.forEachChild(x,((e,t)=>{const n=compoundWriteApply(compoundWriteChildCompoundWrite(i,new Path(e)),t);r=r.updateImmediateChild(e,n);})),compoundWriteGetCompleteChildren(i).forEach((e=>{r=r.updateImmediateChild(e.name,e.node);})),r}return compoundWriteGetCompleteChildren(compoundWriteChildCompoundWrite(e.visibleWrites,t)).forEach((e=>{r=r.updateImmediateChild(e.name,e.node);})),r}(e.writeTree,e.treePath,t)}function writeTreeRefCalcEventCacheAfterServerOverwrite(e,t,n,r){return function writeTreeCalcEventCacheAfterServerOverwrite(e,t,n,r,i){assert(r||i,"Either existingEventSnap or existingServerSnap must exist");const o=pathChild(t,n);if(compoundWriteHasCompleteWrite(e.visibleWrites,o))return null;{const t=compoundWriteChildCompoundWrite(e.visibleWrites,o);return compoundWriteIsEmpty(t)?i.getChild(n):compoundWriteApply(t,i.getChild(n))}}(e.writeTree,e.treePath,t,n,r)}function writeTreeRefShadowingWrite(e,t){return function writeTreeShadowingWrite(e,t){return compoundWriteGetCompleteNode(e.visibleWrites,t)}(e.writeTree,pathChild(e.treePath,t))}function writeTreeRefCalcIndexedSlice(e,t,n,r,i,o){return function writeTreeCalcIndexedSlice(e,t,n,r,i,o,s){let a;const l=compoundWriteChildCompoundWrite(e.visibleWrites,t),h=compoundWriteGetCompleteNode(l,newEmptyPath());if(null!=h)a=h;else {if(null==n)return [];a=compoundWriteApply(l,n);}if(a=a.withIndex(s),a.isEmpty()||a.isLeafNode())return [];{const e=[],t=s.getCompare(),n=o?a.getReverseIteratorFrom(r,s):a.getIteratorFrom(r,s);let l=n.getNext();for(;l&&e.length<i;)0!==t(l,r)&&e.push(l),l=n.getNext();return e}}(e.writeTree,e.treePath,t,n,r,i,o)}function writeTreeRefCalcCompleteChild(e,t,n){return function writeTreeCalcCompleteChild(e,t,n,r){const i=pathChild(t,n),o=compoundWriteGetCompleteNode(e.visibleWrites,i);if(null!=o)return o;if(r.isCompleteForChild(n))return compoundWriteApply(compoundWriteChildCompoundWrite(e.visibleWrites,i),r.getNode().getImmediateChild(n));return null}(e.writeTree,e.treePath,t,n)}function writeTreeRefChild(e,t){return newWriteTreeRef(pathChild(e.treePath,t),e.writeTree)}function newWriteTreeRef(e,t){return {treePath:e,writeTree:t}}class ChildChangeAccumulator{constructor(){this.changeMap=new Map;}trackChildChange(e){const t=e.type,n=e.childName;assert("child_added"===t||"child_changed"===t||"child_removed"===t,"Only child changes supported for tracking"),assert(".priority"!==n,"Only non-priority child changes can be tracked.");const r=this.changeMap.get(n);if(r){const i=r.type;if("child_added"===t&&"child_removed"===i)this.changeMap.set(n,changeChildChanged(n,e.snapshotNode,r.snapshotNode));else if("child_removed"===t&&"child_added"===i)this.changeMap.delete(n);else if("child_removed"===t&&"child_changed"===i)this.changeMap.set(n,changeChildRemoved(n,r.oldSnap));else if("child_changed"===t&&"child_added"===i)this.changeMap.set(n,changeChildAdded(n,e.snapshotNode));else {if("child_changed"!==t||"child_changed"!==i)throw assertionError("Illegal combination of changes: "+e+" occurred after "+r);this.changeMap.set(n,changeChildChanged(n,e.snapshotNode,r.oldSnap));}}else this.changeMap.set(n,e);}getChanges(){return Array.from(this.changeMap.values())}}const Q=new class NoCompleteChildSource_{getCompleteChild(e){return null}getChildAfterChild(e,t,n){return null}};class WriteTreeCompleteChildSource{constructor(e,t,n=null){this.writes_=e,this.viewCache_=t,this.optCompleteServerCache_=n;}getCompleteChild(e){const t=this.viewCache_.eventCache;if(t.isCompleteForChild(e))return t.getNode().getImmediateChild(e);{const t=null!=this.optCompleteServerCache_?new CacheNode(this.optCompleteServerCache_,!0,!1):this.viewCache_.serverCache;return writeTreeRefCalcCompleteChild(this.writes_,e,t)}}getChildAfterChild(e,t,n){const r=null!=this.optCompleteServerCache_?this.optCompleteServerCache_:viewCacheGetCompleteServerSnap(this.viewCache_),i=writeTreeRefCalcIndexedSlice(this.writes_,r,t,1,n,e);return 0===i.length?null:i[0]}}function viewProcessorApplyOperation(e,t,n,r,i){const o=new ChildChangeAccumulator;let s,a;if(n.type===q.OVERWRITE){const l=n;l.source.fromUser?s=viewProcessorApplyUserOverwrite(e,t,l.path,l.snap,r,i,o):(assert(l.source.fromServer,"Unknown source."),a=l.source.tagged||t.serverCache.isFiltered()&&!pathIsEmpty(l.path),s=viewProcessorApplyServerOverwrite(e,t,l.path,l.snap,r,i,a,o));}else if(n.type===q.MERGE){const l=n;l.source.fromUser?s=function viewProcessorApplyUserMerge(e,t,n,r,i,o,s){let a=t;return r.foreach(((r,l)=>{const h=pathChild(n,r);viewProcessorCacheHasChild(t,pathGetFront(h))&&(a=viewProcessorApplyUserOverwrite(e,a,h,l,i,o,s));})),r.foreach(((r,l)=>{const h=pathChild(n,r);viewProcessorCacheHasChild(t,pathGetFront(h))||(a=viewProcessorApplyUserOverwrite(e,a,h,l,i,o,s));})),a}(e,t,l.path,l.children,r,i,o):(assert(l.source.fromServer,"Unknown source."),a=l.source.tagged||t.serverCache.isFiltered(),s=viewProcessorApplyServerMerge(e,t,l.path,l.children,r,i,a,o));}else if(n.type===q.ACK_USER_WRITE){const a=n;s=a.revert?function viewProcessorRevertUserWrite(e,t,n,r,i,o){let s;if(null!=writeTreeRefShadowingWrite(r,n))return t;{const a=new WriteTreeCompleteChildSource(r,t,i),l=t.eventCache.getNode();let h;if(pathIsEmpty(n)||".priority"===pathGetFront(n)){let n;if(t.serverCache.isFullyInitialized())n=writeTreeRefCalcCompleteEventCache(r,viewCacheGetCompleteServerSnap(t));else {const e=t.serverCache.getNode();assert(e instanceof ChildrenNode,"serverChildren would be complete if leaf node"),n=writeTreeRefCalcCompleteEventChildren(r,e);}n=n,h=e.filter.updateFullNode(l,n,o);}else {const i=pathGetFront(n);let c=writeTreeRefCalcCompleteChild(r,i,t.serverCache);null==c&&t.serverCache.isCompleteForChild(i)&&(c=l.getImmediateChild(i)),h=null!=c?e.filter.updateChild(l,i,c,pathPopFront(n),a,o):t.eventCache.getNode().hasChild(i)?e.filter.updateChild(l,i,ChildrenNode.EMPTY_NODE,pathPopFront(n),a,o):l,h.isEmpty()&&t.serverCache.isFullyInitialized()&&(s=writeTreeRefCalcCompleteEventCache(r,viewCacheGetCompleteServerSnap(t)),s.isLeafNode()&&(h=e.filter.updateFullNode(h,s,o)));}return s=t.serverCache.isFullyInitialized()||null!=writeTreeRefShadowingWrite(r,newEmptyPath()),viewCacheUpdateEventSnap(t,h,s,e.filter.filtersNodes())}}(e,t,a.path,r,i,o):function viewProcessorAckUserWrite(e,t,n,r,i,o,s){if(null!=writeTreeRefShadowingWrite(i,n))return t;const a=t.serverCache.isFiltered(),l=t.serverCache;if(null!=r.value){if(pathIsEmpty(n)&&l.isFullyInitialized()||l.isCompleteForPath(n))return viewProcessorApplyServerOverwrite(e,t,n,l.getNode().getChild(n),i,o,a,s);if(pathIsEmpty(n)){let r=new ImmutableTree(null);return l.getNode().forEachChild(b,((e,t)=>{r=r.set(new Path(e),t);})),viewProcessorApplyServerMerge(e,t,n,r,i,o,a,s)}return t}{let h=new ImmutableTree(null);return r.foreach(((e,t)=>{const r=pathChild(n,e);l.isCompleteForPath(r)&&(h=h.set(e,l.getNode().getChild(r)));})),viewProcessorApplyServerMerge(e,t,n,h,i,o,a,s)}}(e,t,a.path,a.affectedTree,r,i,o);}else {if(n.type!==q.LISTEN_COMPLETE)throw assertionError("Unknown operation type: "+n.type);s=function viewProcessorListenComplete(e,t,n,r,i){const o=t.serverCache,s=viewCacheUpdateServerSnap(t,o.getNode(),o.isFullyInitialized()||pathIsEmpty(n),o.isFiltered());return viewProcessorGenerateEventCacheAfterServerEvent(e,s,n,r,Q,i)}(e,t,n.path,r,o);}const l=o.getChanges();return function viewProcessorMaybeAddValueEvent(e,t,n){const r=t.eventCache;if(r.isFullyInitialized()){const i=r.getNode().isLeafNode()||r.getNode().isEmpty(),o=viewCacheGetCompleteEventSnap(e);(n.length>0||!e.eventCache.isFullyInitialized()||i&&!r.getNode().equals(o)||!r.getNode().getPriority().equals(o.getPriority()))&&n.push(changeValue(viewCacheGetCompleteEventSnap(t)));}}(t,s,l),{viewCache:s,changes:l}}function viewProcessorGenerateEventCacheAfterServerEvent(e,t,n,r,i,o){const s=t.eventCache;if(null!=writeTreeRefShadowingWrite(r,n))return t;{let a,l;if(pathIsEmpty(n))if(assert(t.serverCache.isFullyInitialized(),"If change path is empty, we must have complete server data"),t.serverCache.isFiltered()){const n=viewCacheGetCompleteServerSnap(t),i=writeTreeRefCalcCompleteEventChildren(r,n instanceof ChildrenNode?n:ChildrenNode.EMPTY_NODE);a=e.filter.updateFullNode(t.eventCache.getNode(),i,o);}else {const n=writeTreeRefCalcCompleteEventCache(r,viewCacheGetCompleteServerSnap(t));a=e.filter.updateFullNode(t.eventCache.getNode(),n,o);}else {const h=pathGetFront(n);if(".priority"===h){assert(1===pathGetLength(n),"Can't have a priority with additional path components");const i=s.getNode();l=t.serverCache.getNode();const o=writeTreeRefCalcEventCacheAfterServerOverwrite(r,n,i,l);a=null!=o?e.filter.updatePriority(i,o):s.getNode();}else {const c=pathPopFront(n);let d;if(s.isCompleteForChild(h)){l=t.serverCache.getNode();const e=writeTreeRefCalcEventCacheAfterServerOverwrite(r,n,s.getNode(),l);d=null!=e?s.getNode().getImmediateChild(h).updateChild(c,e):s.getNode().getImmediateChild(h);}else d=writeTreeRefCalcCompleteChild(r,h,t.serverCache);a=null!=d?e.filter.updateChild(s.getNode(),h,d,c,i,o):s.getNode();}}return viewCacheUpdateEventSnap(t,a,s.isFullyInitialized()||pathIsEmpty(n),e.filter.filtersNodes())}}function viewProcessorApplyServerOverwrite(e,t,n,r,i,o,s,a){const l=t.serverCache;let h;const c=s?e.filter:e.filter.getIndexedFilter();if(pathIsEmpty(n))h=c.updateFullNode(l.getNode(),r,null);else if(c.filtersNodes()&&!l.isFiltered()){const e=l.getNode().updateChild(n,r);h=c.updateFullNode(l.getNode(),e,null);}else {const e=pathGetFront(n);if(!l.isCompleteForPath(n)&&pathGetLength(n)>1)return t;const i=pathPopFront(n),o=l.getNode().getImmediateChild(e).updateChild(i,r);h=".priority"===e?c.updatePriority(l.getNode(),o):c.updateChild(l.getNode(),e,o,i,Q,null);}const d=viewCacheUpdateServerSnap(t,h,l.isFullyInitialized()||pathIsEmpty(n),c.filtersNodes());return viewProcessorGenerateEventCacheAfterServerEvent(e,d,n,i,new WriteTreeCompleteChildSource(i,d,o),a)}function viewProcessorApplyUserOverwrite(e,t,n,r,i,o,s){const a=t.eventCache;let l,h;const c=new WriteTreeCompleteChildSource(i,t,o);if(pathIsEmpty(n))h=e.filter.updateFullNode(t.eventCache.getNode(),r,s),l=viewCacheUpdateEventSnap(t,h,!0,e.filter.filtersNodes());else {const i=pathGetFront(n);if(".priority"===i)h=e.filter.updatePriority(t.eventCache.getNode(),r),l=viewCacheUpdateEventSnap(t,h,a.isFullyInitialized(),a.isFiltered());else {const o=pathPopFront(n),h=a.getNode().getImmediateChild(i);let d;if(pathIsEmpty(o))d=r;else {const e=c.getCompleteChild(i);d=null!=e?".priority"===pathGetBack(o)&&e.getChild(pathParent(o)).isEmpty()?e:e.updateChild(o,r):ChildrenNode.EMPTY_NODE;}if(h.equals(d))l=t;else {l=viewCacheUpdateEventSnap(t,e.filter.updateChild(a.getNode(),i,d,o,c,s),a.isFullyInitialized(),e.filter.filtersNodes());}}}return l}function viewProcessorCacheHasChild(e,t){return e.eventCache.isCompleteForChild(t)}function viewProcessorApplyMerge(e,t,n){return n.foreach(((e,n)=>{t=t.updateChild(e,n);})),t}function viewProcessorApplyServerMerge(e,t,n,r,i,o,s,a){if(t.serverCache.getNode().isEmpty()&&!t.serverCache.isFullyInitialized())return t;let l,h=t;l=pathIsEmpty(n)?r:new ImmutableTree(null).setTree(n,r);const c=t.serverCache.getNode();return l.children.inorderTraversal(((n,r)=>{if(c.hasChild(n)){const l=viewProcessorApplyMerge(0,t.serverCache.getNode().getImmediateChild(n),r);h=viewProcessorApplyServerOverwrite(e,h,new Path(n),l,i,o,s,a);}})),l.children.inorderTraversal(((n,r)=>{const l=!t.serverCache.isCompleteForChild(n)&&null===r.value;if(!c.hasChild(n)&&!l){const l=viewProcessorApplyMerge(0,t.serverCache.getNode().getImmediateChild(n),r);h=viewProcessorApplyServerOverwrite(e,h,new Path(n),l,i,o,s,a);}})),h}class View{constructor(e,t){this.query_=e,this.eventRegistrations_=[];const n=this.query_._queryParams,r=new IndexedFilter(n.getIndex()),i=function queryParamsGetNodeFilter(e){return e.loadsAllData()?new IndexedFilter(e.getIndex()):e.hasLimit()?new LimitedFilter(e):new RangedFilter(e)}(n);this.processor_=function newViewProcessor(e){return {filter:e}}(i);const o=t.serverCache,s=t.eventCache,a=r.updateFullNode(ChildrenNode.EMPTY_NODE,o.getNode(),null),l=i.updateFullNode(ChildrenNode.EMPTY_NODE,s.getNode(),null),h=new CacheNode(a,o.isFullyInitialized(),r.filtersNodes()),c=new CacheNode(l,s.isFullyInitialized(),i.filtersNodes());this.viewCache_=newViewCache(c,h),this.eventGenerator_=new EventGenerator(this.query_);}get query(){return this.query_}}function viewGetCompleteServerCache(e,t){const n=viewCacheGetCompleteServerSnap(e.viewCache_);return n&&(e.query._queryParams.loadsAllData()||!pathIsEmpty(t)&&!n.getImmediateChild(pathGetFront(t)).isEmpty())?n.getChild(t):null}function viewIsEmpty(e){return 0===e.eventRegistrations_.length}function viewRemoveEventRegistration(e,t,n){const r=[];if(n){assert(null==t,"A cancel should cancel all event registrations.");const i=e.query._path;e.eventRegistrations_.forEach((e=>{const t=e.createCancelEvent(n,i);t&&r.push(t);}));}if(t){let n=[];for(let r=0;r<e.eventRegistrations_.length;++r){const i=e.eventRegistrations_[r];if(i.matches(t)){if(t.hasAnyCallback()){n=n.concat(e.eventRegistrations_.slice(r+1));break}}else n.push(i);}e.eventRegistrations_=n;}else e.eventRegistrations_=[];return r}function viewApplyOperation(e,t,n,r){t.type===q.MERGE&&null!==t.source.queryId&&(assert(viewCacheGetCompleteServerSnap(e.viewCache_),"We should always have a full cache before handling merges"),assert(viewCacheGetCompleteEventSnap(e.viewCache_),"Missing event cache, even though we have a server cache"));const i=e.viewCache_,o=viewProcessorApplyOperation(e.processor_,i,t,n,r);return function viewProcessorAssertIndexed(e,t){assert(t.eventCache.getNode().isIndexed(e.filter.getIndex()),"Event snap not indexed"),assert(t.serverCache.getNode().isIndexed(e.filter.getIndex()),"Server snap not indexed");}(e.processor_,o.viewCache),assert(o.viewCache.serverCache.isFullyInitialized()||!i.serverCache.isFullyInitialized(),"Once a server snap is complete, it should never go back"),e.viewCache_=o.viewCache,viewGenerateEventsForChanges_(e,o.changes,o.viewCache.eventCache.getNode(),null)}function viewGenerateEventsForChanges_(e,t,n,r){const i=r?[r]:e.eventRegistrations_;return function eventGeneratorGenerateEventsForChanges(e,t,n,r){const i=[],o=[];return t.forEach((t=>{"child_changed"===t.type&&e.index_.indexedValueChanged(t.oldSnap,t.snapshotNode)&&o.push(function changeChildMoved(e,t){return {type:"child_moved",snapshotNode:t,childName:e}}(t.childName,t.snapshotNode));})),eventGeneratorGenerateEventsForType(e,i,"child_removed",t,r,n),eventGeneratorGenerateEventsForType(e,i,"child_added",t,r,n),eventGeneratorGenerateEventsForType(e,i,"child_moved",o,r,n),eventGeneratorGenerateEventsForType(e,i,"child_changed",t,r,n),eventGeneratorGenerateEventsForType(e,i,"value",t,r,n),i}(e.eventGenerator_,t,n,i)}let U,B;class SyncPoint{constructor(){this.views=new Map;}}function syncPointApplyOperation(e,t,n,r){const i=t.source.queryId;if(null!==i){const o=e.views.get(i);return assert(null!=o,"SyncTree gave us an op for an invalid query."),viewApplyOperation(o,t,n,r)}{let i=[];for(const o of e.views.values())i=i.concat(viewApplyOperation(o,t,n,r));return i}}function syncPointGetView(e,t,n,r,i){const o=t._queryIdentifier,s=e.views.get(o);if(!s){let e=writeTreeRefCalcCompleteEventCache(n,i?r:null),o=!1;e?o=!0:r instanceof ChildrenNode?(e=writeTreeRefCalcCompleteEventChildren(n,r),o=!1):(e=ChildrenNode.EMPTY_NODE,o=!1);const s=newViewCache(new CacheNode(e,o,!1),new CacheNode(r,i,!1));return new View(t,s)}return s}function syncPointAddEventRegistration(e,t,n,r,i,o){const s=syncPointGetView(e,t,r,i,o);return e.views.has(t._queryIdentifier)||e.views.set(t._queryIdentifier,s),function viewAddEventRegistration(e,t){e.eventRegistrations_.push(t);}(s,n),function viewGetInitialEvents(e,t){const n=e.viewCache_.eventCache,r=[];n.getNode().isLeafNode()||n.getNode().forEachChild(x,((e,t)=>{r.push(changeChildAdded(e,t));}));return n.isFullyInitialized()&&r.push(changeValue(n.getNode())),viewGenerateEventsForChanges_(e,r,n.getNode(),t)}(s,n)}function syncPointRemoveEventRegistration(e,t,n,r){const i=t._queryIdentifier,o=[];let s=[];const a=syncPointHasCompleteView(e);if("default"===i)for(const[t,i]of e.views.entries())s=s.concat(viewRemoveEventRegistration(i,n,r)),viewIsEmpty(i)&&(e.views.delete(t),i.query._queryParams.loadsAllData()||o.push(i.query));else {const t=e.views.get(i);t&&(s=s.concat(viewRemoveEventRegistration(t,n,r)),viewIsEmpty(t)&&(e.views.delete(i),t.query._queryParams.loadsAllData()||o.push(t.query)));}return a&&!syncPointHasCompleteView(e)&&o.push(new(function syncPointGetReferenceConstructor(){return assert(U,"Reference.ts has not been loaded"),U}())(t._repo,t._path)),{removed:o,events:s}}function syncPointGetQueryViews(e){const t=[];for(const n of e.views.values())n.query._queryParams.loadsAllData()||t.push(n);return t}function syncPointGetCompleteServerCache(e,t){let n=null;for(const r of e.views.values())n=n||viewGetCompleteServerCache(r,t);return n}function syncPointViewForQuery(e,t){if(t._queryParams.loadsAllData())return syncPointGetCompleteView(e);{const n=t._queryIdentifier;return e.views.get(n)}}function syncPointViewExistsForQuery(e,t){return null!=syncPointViewForQuery(e,t)}function syncPointHasCompleteView(e){return null!=syncPointGetCompleteView(e)}function syncPointGetCompleteView(e){for(const t of e.views.values())if(t.query._queryParams.loadsAllData())return t;return null}let V=1;class SyncTree{constructor(e){this.listenProvider_=e,this.syncPointTree_=new ImmutableTree(null),this.pendingWriteTree_=function newWriteTree(){return {visibleWrites:CompoundWrite.empty(),allWrites:[],lastWriteId:-1}}(),this.tagToQueryMap=new Map,this.queryToTagMap=new Map;}}function syncTreeApplyUserOverwrite(e,t,n,r,i){return function writeTreeAddOverwrite(e,t,n,r,i){assert(r>e.lastWriteId,"Stacking an older write on top of newer ones"),void 0===i&&(i=!0),e.allWrites.push({path:t,snap:n,writeId:r,visible:i}),i&&(e.visibleWrites=compoundWriteAddWrite(e.visibleWrites,t,n)),e.lastWriteId=r;}(e.pendingWriteTree_,t,n,r,i),i?syncTreeApplyOperationToSyncPoints_(e,new Overwrite({fromUser:!0,fromServer:!1,queryId:null,tagged:!1},t,n)):[]}function syncTreeApplyUserMerge(e,t,n,r){!function writeTreeAddMerge(e,t,n,r){assert(r>e.lastWriteId,"Stacking an older merge on top of newer ones"),e.allWrites.push({path:t,children:n,writeId:r,visible:!0}),e.visibleWrites=compoundWriteAddWrites(e.visibleWrites,t,n),e.lastWriteId=r;}(e.pendingWriteTree_,t,n,r);const i=ImmutableTree.fromObject(n);return syncTreeApplyOperationToSyncPoints_(e,new Merge({fromUser:!0,fromServer:!1,queryId:null,tagged:!1},t,i))}function syncTreeAckUserWrite(e,t,n=!1){const r=function writeTreeGetWrite(e,t){for(let n=0;n<e.allWrites.length;n++){const r=e.allWrites[n];if(r.writeId===t)return r}return null}(e.pendingWriteTree_,t);if(writeTreeRemoveWrite(e.pendingWriteTree_,t)){let t=new ImmutableTree(null);return null!=r.snap?t=t.set(newEmptyPath(),!0):each(r.children,(e=>{t=t.set(new Path(e),!0);})),syncTreeApplyOperationToSyncPoints_(e,new AckUserWrite(r.path,t,n))}return []}function syncTreeApplyServerOverwrite(e,t,n){return syncTreeApplyOperationToSyncPoints_(e,new Overwrite({fromUser:!1,fromServer:!0,queryId:null,tagged:!1},t,n))}function syncTreeRemoveEventRegistration(e,t,n,r,i=!1){const o=t._path,s=e.syncPointTree_.get(o);let a=[];if(s&&("default"===t._queryIdentifier||syncPointViewExistsForQuery(s,t))){const l=syncPointRemoveEventRegistration(s,t,n,r);(function syncPointIsEmpty(e){return 0===e.views.size})(s)&&(e.syncPointTree_=e.syncPointTree_.remove(o));const h=l.removed;if(a=l.events,!i){const n=-1!==h.findIndex((e=>e._queryParams.loadsAllData())),i=e.syncPointTree_.findOnPath(o,((e,t)=>syncPointHasCompleteView(t)));if(n&&!i){const t=e.syncPointTree_.subtree(o);if(!t.isEmpty()){const n=function syncTreeCollectDistinctViewsForSubTree_(e){return e.fold(((e,t,n)=>{if(t&&syncPointHasCompleteView(t)){return [syncPointGetCompleteView(t)]}{let e=[];return t&&(e=syncPointGetQueryViews(t)),each(n,((t,n)=>{e=e.concat(n);})),e}}))}(t);for(let t=0;t<n.length;++t){const r=n[t],i=r.query,o=syncTreeCreateListenerForView_(e,r);e.listenProvider_.startListening(syncTreeQueryForListening_(i),syncTreeTagForQuery(e,i),o.hashFn,o.onComplete);}}}if(!i&&h.length>0&&!r)if(n){const n=null;e.listenProvider_.stopListening(syncTreeQueryForListening_(t),n);}else h.forEach((t=>{const n=e.queryToTagMap.get(syncTreeMakeQueryKey_(t));e.listenProvider_.stopListening(syncTreeQueryForListening_(t),n);}));}!function syncTreeRemoveTags_(e,t){for(let n=0;n<t.length;++n){const r=t[n];if(!r._queryParams.loadsAllData()){const t=syncTreeMakeQueryKey_(r),n=e.queryToTagMap.get(t);e.queryToTagMap.delete(t),e.tagToQueryMap.delete(n);}}}(e,h);}return a}function syncTreeApplyTaggedQueryOverwrite(e,t,n,r){const i=syncTreeQueryKeyForTag_(e,r);if(null!=i){const r=syncTreeParseQueryKey_(i),o=r.path,s=r.queryId,a=newRelativePath(o,t);return syncTreeApplyTaggedOperation_(e,o,new Overwrite(newOperationSourceServerTaggedQuery(s),a,n))}return []}function syncTreeAddEventRegistration(e,t,n,r=!1){const i=t._path;let o=null,s=!1;e.syncPointTree_.foreachOnPath(i,((e,t)=>{const n=newRelativePath(e,i);o=o||syncPointGetCompleteServerCache(t,n),s=s||syncPointHasCompleteView(t);}));let a,l=e.syncPointTree_.get(i);if(l?(s=s||syncPointHasCompleteView(l),o=o||syncPointGetCompleteServerCache(l,newEmptyPath())):(l=new SyncPoint,e.syncPointTree_=e.syncPointTree_.set(i,l)),null!=o)a=!0;else {a=!1,o=ChildrenNode.EMPTY_NODE;e.syncPointTree_.subtree(i).foreachChild(((e,t)=>{const n=syncPointGetCompleteServerCache(t,newEmptyPath());n&&(o=o.updateImmediateChild(e,n));}));}const h=syncPointViewExistsForQuery(l,t);if(!h&&!t._queryParams.loadsAllData()){const n=syncTreeMakeQueryKey_(t);assert(!e.queryToTagMap.has(n),"View does not exist, but we have a tag");const r=function syncTreeGetNextQueryTag_(){return V++}();e.queryToTagMap.set(n,r),e.tagToQueryMap.set(r,n);}let c=syncPointAddEventRegistration(l,t,n,writeTreeChildWrites(e.pendingWriteTree_,i),o,a);if(!h&&!s&&!r){const n=syncPointViewForQuery(l,t);c=c.concat(function syncTreeSetupListener_(e,t,n){const r=t._path,i=syncTreeTagForQuery(e,t),o=syncTreeCreateListenerForView_(e,n),s=e.listenProvider_.startListening(syncTreeQueryForListening_(t),i,o.hashFn,o.onComplete),a=e.syncPointTree_.subtree(r);if(i)assert(!syncPointHasCompleteView(a.value),"If we're adding a query, it shouldn't be shadowed");else {const t=a.fold(((e,t,n)=>{if(!pathIsEmpty(e)&&t&&syncPointHasCompleteView(t))return [syncPointGetCompleteView(t).query];{let e=[];return t&&(e=e.concat(syncPointGetQueryViews(t).map((e=>e.query)))),each(n,((t,n)=>{e=e.concat(n);})),e}}));for(let n=0;n<t.length;++n){const r=t[n];e.listenProvider_.stopListening(syncTreeQueryForListening_(r),syncTreeTagForQuery(e,r));}}return s}(e,t,n));}return c}function syncTreeCalcCompleteEventCache(e,t,n){const r=e.pendingWriteTree_,i=e.syncPointTree_.findOnPath(t,((e,n)=>{const r=syncPointGetCompleteServerCache(n,newRelativePath(e,t));if(r)return r}));return writeTreeCalcCompleteEventCache(r,t,i,n,!0)}function syncTreeGetServerValue(e,t){const n=t._path;let r=null;e.syncPointTree_.foreachOnPath(n,((e,t)=>{const i=newRelativePath(e,n);r=r||syncPointGetCompleteServerCache(t,i);}));let i=e.syncPointTree_.get(n);i?r=r||syncPointGetCompleteServerCache(i,newEmptyPath()):(i=new SyncPoint,e.syncPointTree_=e.syncPointTree_.set(n,i));const o=null!=r,s=o?new CacheNode(r,!0,!1):null;return function viewGetCompleteNode(e){return viewCacheGetCompleteEventSnap(e.viewCache_)}(syncPointGetView(i,t,writeTreeChildWrites(e.pendingWriteTree_,t._path),o?s.getNode():ChildrenNode.EMPTY_NODE,o))}function syncTreeApplyOperationToSyncPoints_(e,t){return syncTreeApplyOperationHelper_(t,e.syncPointTree_,null,writeTreeChildWrites(e.pendingWriteTree_,newEmptyPath()))}function syncTreeApplyOperationHelper_(e,t,n,r){if(pathIsEmpty(e.path))return syncTreeApplyOperationDescendantsHelper_(e,t,n,r);{const i=t.get(newEmptyPath());null==n&&null!=i&&(n=syncPointGetCompleteServerCache(i,newEmptyPath()));let o=[];const s=pathGetFront(e.path),a=e.operationForChild(s),l=t.children.get(s);if(l&&a){const e=n?n.getImmediateChild(s):null,t=writeTreeRefChild(r,s);o=o.concat(syncTreeApplyOperationHelper_(a,l,e,t));}return i&&(o=o.concat(syncPointApplyOperation(i,e,r,n))),o}}function syncTreeApplyOperationDescendantsHelper_(e,t,n,r){const i=t.get(newEmptyPath());null==n&&null!=i&&(n=syncPointGetCompleteServerCache(i,newEmptyPath()));let o=[];return t.children.inorderTraversal(((t,i)=>{const s=n?n.getImmediateChild(t):null,a=writeTreeRefChild(r,t),l=e.operationForChild(t);l&&(o=o.concat(syncTreeApplyOperationDescendantsHelper_(l,i,s,a)));})),i&&(o=o.concat(syncPointApplyOperation(i,e,r,n))),o}function syncTreeCreateListenerForView_(e,t){const n=t.query,r=syncTreeTagForQuery(e,n);return {hashFn:()=>{const e=function viewGetServerCache(e){return e.viewCache_.serverCache.getNode()}(t)||ChildrenNode.EMPTY_NODE;return e.hash()},onComplete:t=>{if("ok"===t)return r?function syncTreeApplyTaggedListenComplete(e,t,n){const r=syncTreeQueryKeyForTag_(e,n);if(r){const n=syncTreeParseQueryKey_(r),i=n.path,o=n.queryId,s=newRelativePath(i,t);return syncTreeApplyTaggedOperation_(e,i,new ListenComplete(newOperationSourceServerTaggedQuery(o),s))}return []}(e,n._path,r):function syncTreeApplyListenComplete(e,t){return syncTreeApplyOperationToSyncPoints_(e,new ListenComplete({fromUser:!1,fromServer:!0,queryId:null,tagged:!1},t))}(e,n._path);{const r=function errorForServerCode(e,t){let n="Unknown Error";"too_big"===e?n="The data requested exceeds the maximum size that can be accessed with a single request.":"permission_denied"===e?n="Client doesn't have permission to access the desired data.":"unavailable"===e&&(n="The service is unavailable");const r=new Error(e+" at "+t._path.toString()+": "+n);return r.code=e.toUpperCase(),r}(t,n);return syncTreeRemoveEventRegistration(e,n,null,r)}}}}function syncTreeTagForQuery(e,t){const n=syncTreeMakeQueryKey_(t);return e.queryToTagMap.get(n)}function syncTreeMakeQueryKey_(e){return e._path.toString()+"$"+e._queryIdentifier}function syncTreeQueryKeyForTag_(e,t){return e.tagToQueryMap.get(t)}function syncTreeParseQueryKey_(e){const t=e.indexOf("$");return assert(-1!==t&&t<e.length-1,"Bad queryKey."),{queryId:e.substr(t+1),path:new Path(e.substr(0,t))}}function syncTreeApplyTaggedOperation_(e,t,n){const r=e.syncPointTree_.get(t);assert(r,"Missing sync point for query tag that we're tracking");return syncPointApplyOperation(r,n,writeTreeChildWrites(e.pendingWriteTree_,t),null)}function syncTreeQueryForListening_(e){return e._queryParams.loadsAllData()&&!e._queryParams.isDefault()?new(function syncTreeGetReferenceConstructor(){return assert(B,"Reference.ts has not been loaded"),B}())(e._repo,e._path):e}class ExistingValueProvider{constructor(e){this.node_=e;}getImmediateChild(e){const t=this.node_.getImmediateChild(e);return new ExistingValueProvider(t)}node(){return this.node_}}class DeferredValueProvider{constructor(e,t){this.syncTree_=e,this.path_=t;}getImmediateChild(e){const t=pathChild(this.path_,e);return new DeferredValueProvider(this.syncTree_,t)}node(){return syncTreeCalcCompleteEventCache(this.syncTree_,this.path_)}}const resolveDeferredLeafValue=function(e,t,n){return e&&"object"==typeof e?(assert(".sv"in e,"Unexpected leaf node or priority contents"),"string"==typeof e[".sv"]?resolveScalarDeferredValue(e[".sv"],t,n):"object"==typeof e[".sv"]?resolveComplexDeferredValue(e[".sv"],t):void assert(!1,"Unexpected server value: "+JSON.stringify(e,null,2))):e},resolveScalarDeferredValue=function(e,t,n){if("timestamp"===e)return n.timestamp;assert(!1,"Unexpected server value: "+e);},resolveComplexDeferredValue=function(e,t,n){e.hasOwnProperty("increment")||assert(!1,"Unexpected server value: "+JSON.stringify(e,null,2));const r=e.increment;"number"!=typeof r&&assert(!1,"Unexpected increment value: "+r);const i=t.node();if(assert(null!=i,"Expected ChildrenNode.EMPTY_NODE for nulls"),!i.isLeafNode())return r;const o=i.getValue();return "number"!=typeof o?r:o+r},resolveDeferredValueTree=function(e,t,n,r){return resolveDeferredValue(t,new DeferredValueProvider(n,e),r)},resolveDeferredValueSnapshot=function(e,t,n){return resolveDeferredValue(e,new ExistingValueProvider(t),n)};function resolveDeferredValue(e,t,n){const r=e.getPriority().val(),i=resolveDeferredLeafValue(r,t.getImmediateChild(".priority"),n);let o;if(e.isLeafNode()){const r=e,o=resolveDeferredLeafValue(r.getValue(),t,n);return o!==r.getValue()||i!==r.getPriority().val()?new LeafNode(o,nodeFromJSON(i)):e}{const r=e;return o=r,i!==r.getPriority().val()&&(o=o.updatePriority(new LeafNode(i))),r.forEachChild(x,((e,r)=>{const i=resolveDeferredValue(r,t.getImmediateChild(e),n);i!==r&&(o=o.updateImmediateChild(e,i));})),o}}class Tree{constructor(e="",t=null,n={children:{},childCount:0}){this.name=e,this.parent=t,this.node=n;}}function treeSubTree(e,t){let n=t instanceof Path?t:new Path(t),r=e,i=pathGetFront(n);for(;null!==i;){const e=safeGet(r.node.children,i)||{children:{},childCount:0};r=new Tree(i,r,e),n=pathPopFront(n),i=pathGetFront(n);}return r}function treeGetValue(e){return e.node.value}function treeSetValue(e,t){e.node.value=t,treeUpdateParents(e);}function treeHasChildren(e){return e.node.childCount>0}function treeForEachChild(e,t){each(e.node.children,((n,r)=>{t(new Tree(n,e,r));}));}function treeForEachDescendant(e,t,n,r){n&&!r&&t(e),treeForEachChild(e,(e=>{treeForEachDescendant(e,t,!0,r);})),n&&r&&t(e);}function treeGetPath(e){return new Path(null===e.parent?e.name:treeGetPath(e.parent)+"/"+e.name)}function treeUpdateParents(e){null!==e.parent&&function treeUpdateChild(e,t,n){const r=function treeIsEmpty(e){return void 0===treeGetValue(e)&&!treeHasChildren(e)}(n),i=contains(e.node.children,t);r&&i?(delete e.node.children[t],e.node.childCount--,treeUpdateParents(e)):r||i||(e.node.children[t]=n.node,e.node.childCount++,treeUpdateParents(e));}(e.parent,e.name,e);}const H$2=/[\[\].#$\/\u0000-\u001F\u007F]/,j=/[\[\].#$\u0000-\u001F\u007F]/,isValidKey=function(e){return "string"==typeof e&&0!==e.length&&!H$2.test(e)},isValidPathString=function(e){return "string"==typeof e&&0!==e.length&&!j.test(e)},isValidPriority=function(e){return null===e||"string"==typeof e||"number"==typeof e&&!isInvalidJSONNumber(e)||e&&"object"==typeof e&&contains(e,".sv")},validateFirebaseDataArg=function(e,t,n,r){r&&void 0===t||validateFirebaseData(errorPrefix(e,"value"),t,n);},validateFirebaseData=function(e,t,n){const r=n instanceof Path?new ValidationPath(n,e):n;if(void 0===t)throw new Error(e+"contains undefined "+validationPathToErrorString(r));if("function"==typeof t)throw new Error(e+"contains a function "+validationPathToErrorString(r)+" with contents = "+t.toString());if(isInvalidJSONNumber(t))throw new Error(e+"contains "+t.toString()+" "+validationPathToErrorString(r));if("string"==typeof t&&t.length>10485760/3&&stringLength(t)>10485760)throw new Error(e+"contains a string greater than 10485760 utf8 bytes "+validationPathToErrorString(r)+" ('"+t.substring(0,50)+"...')");if(t&&"object"==typeof t){let n=!1,i=!1;if(each(t,((t,o)=>{if(".value"===t)n=!0;else if(".priority"!==t&&".sv"!==t&&(i=!0,!isValidKey(t)))throw new Error(e+" contains an invalid key ("+t+") "+validationPathToErrorString(r)+'.  Keys must be non-empty strings and can\'t contain ".", "#", "$", "/", "[", or "]"');!function validationPathPush(e,t){e.parts_.length>0&&(e.byteLength_+=1),e.parts_.push(t),e.byteLength_+=stringLength(t),validationPathCheckValid(e);}(r,t),validateFirebaseData(e,o,r),function validationPathPop(e){const t=e.parts_.pop();e.byteLength_-=stringLength(t),e.parts_.length>0&&(e.byteLength_-=1);}(r);})),n&&i)throw new Error(e+' contains ".value" child '+validationPathToErrorString(r)+" in addition to actual children.")}},validateFirebaseMergeDataArg=function(e,t,n,r){if(r&&void 0===t)return;const i=errorPrefix(e,"values");if(!t||"object"!=typeof t||Array.isArray(t))throw new Error(i+" must be an object containing the children to replace.");const o=[];each(t,((e,t)=>{const r=new Path(e);if(validateFirebaseData(i,t,pathChild(n,r)),".priority"===pathGetBack(r)&&!isValidPriority(t))throw new Error(i+"contains an invalid value for '"+r.toString()+"', which must be a valid Firebase priority (a string, finite number, server value, or null).");o.push(r);})),function(e,t){let n,r;for(n=0;n<t.length;n++){r=t[n];const i=pathSlice(r);for(let t=0;t<i.length;t++)if(".priority"===i[t]&&t===i.length-1);else if(!isValidKey(i[t]))throw new Error(e+"contains an invalid key ("+i[t]+") in path "+r.toString()+'. Keys must be non-empty strings and can\'t contain ".", "#", "$", "/", "[", or "]"')}t.sort(pathCompare);let i=null;for(n=0;n<t.length;n++){if(r=t[n],null!==i&&pathContains(i,r))throw new Error(e+"contains a path "+i.toString()+" that is ancestor of another path "+r.toString());i=r;}}(i,o);},validatePriority=function(e,t,n){if(!n||void 0!==t){if(isInvalidJSONNumber(t))throw new Error(errorPrefix(e,"priority")+"is "+t.toString()+", but must be a valid Firebase priority (a string, finite number, server value, or null).");if(!isValidPriority(t))throw new Error(errorPrefix(e,"priority")+"must be a valid Firebase priority (a string, finite number, server value, or null).")}},validatePathString=function(e,t,n,r){if(!(r&&void 0===n||isValidPathString(n)))throw new Error(errorPrefix(e,t)+'was an invalid path = "'+n+'". Paths must be non-empty strings and can\'t contain ".", "#", "$", "[", or "]"')},validateWritablePath=function(e,t){if(".info"===pathGetFront(t))throw new Error(e+" failed = Can't modify data under /.info/")},validateUrl=function(e,t){const n=t.path.toString();if("string"!=typeof t.repoInfo.host||0===t.repoInfo.host.length||!isValidKey(t.repoInfo.namespace)&&"localhost"!==t.repoInfo.host.split(":")[0]||0!==n.length&&!function(e){return e&&(e=e.replace(/^\/*\.info(\/|$)/,"/")),isValidPathString(e)}(n))throw new Error(errorPrefix(e,"url")+'must be a valid firebase URL and the path can\'t contain ".", "#", "$", "[", or "]".')};class EventQueue{constructor(){this.eventLists_=[],this.recursionDepth_=0;}}function eventQueueQueueEvents(e,t){let n=null;for(let r=0;r<t.length;r++){const i=t[r],o=i.getPath();null===n||pathEquals(o,n.path)||(e.eventLists_.push(n),n=null),null===n&&(n={events:[],path:o}),n.events.push(i);}n&&e.eventLists_.push(n);}function eventQueueRaiseEventsAtPath(e,t,n){eventQueueQueueEvents(e,n),eventQueueRaiseQueuedEventsMatchingPredicate(e,(e=>pathEquals(e,t)));}function eventQueueRaiseEventsForChangedPath(e,t,n){eventQueueQueueEvents(e,n),eventQueueRaiseQueuedEventsMatchingPredicate(e,(e=>pathContains(e,t)||pathContains(t,e)));}function eventQueueRaiseQueuedEventsMatchingPredicate(e,t){e.recursionDepth_++;let n=!0;for(let r=0;r<e.eventLists_.length;r++){const i=e.eventLists_[r];if(i){t(i.path)?(eventListRaise(e.eventLists_[r]),e.eventLists_[r]=null):n=!1;}}n&&(e.eventLists_=[]),e.recursionDepth_--;}function eventListRaise(e){for(let t=0;t<e.events.length;t++){const n=e.events[t];if(null!==n){e.events[t]=null;const r=n.getEventRunner();y&&log("event: "+n.toString()),exceptionGuard(r);}}}class Repo{constructor(e,t,n,r){this.repoInfo_=e,this.forceRestClient_=t,this.authTokenProvider_=n,this.appCheckProvider_=r,this.dataUpdateCount=0,this.statsListener_=null,this.eventQueue_=new EventQueue,this.nextWriteId_=1,this.interceptServerDataCallback_=null,this.onDisconnect_=newSparseSnapshotTree(),this.transactionQueueTree_=new Tree,this.persistentConnection_=null,this.key=this.repoInfo_.toURLString();}toString(){return (this.repoInfo_.secure?"https://":"http://")+this.repoInfo_.host}}function repoStart(e,t,n){if(e.stats_=statsManagerGetCollection(e.repoInfo_),e.forceRestClient_||("object"==typeof window&&window.navigator&&window.navigator.userAgent||"").search(/googlebot|google webmaster tools|bingbot|yahoo! slurp|baiduspider|yandexbot|duckduckbot/i)>=0)e.server_=new ReadonlyRestClient(e.repoInfo_,((t,n,r,i)=>{repoOnDataUpdate(e,t,n,r,i);}),e.authTokenProvider_,e.appCheckProvider_),setTimeout((()=>repoOnConnectStatus(e,!0)),0);else {if(null!=n){if("object"!=typeof n)throw new Error("Only objects are supported for option databaseAuthVariableOverride");try{stringify(n);}catch(e){throw new Error("Invalid authOverride provided: "+e)}}e.persistentConnection_=new PersistentConnection(e.repoInfo_,t,((t,n,r,i)=>{repoOnDataUpdate(e,t,n,r,i);}),(t=>{repoOnConnectStatus(e,t);}),(t=>{!function repoOnServerInfoUpdate(e,t){each(t,((t,n)=>{repoUpdateInfo(e,t,n);}));}(e,t);}),e.authTokenProvider_,e.appCheckProvider_,n),e.server_=e.persistentConnection_;}e.authTokenProvider_.addTokenChangeListener((t=>{e.server_.refreshAuthToken(t);})),e.appCheckProvider_.addTokenChangeListener((t=>{e.server_.refreshAppCheckToken(t.token);})),e.statsReporter_=function statsManagerGetOrCreateReporter(e,t){const n=e.toString();return S[n]||(S[n]=t()),S[n]}(e.repoInfo_,(()=>new StatsReporter(e.stats_,e.server_))),e.infoData_=new SnapshotHolder,e.infoSyncTree_=new SyncTree({startListening:(t,n,r,i)=>{let o=[];const s=e.infoData_.getNode(t._path);return s.isEmpty()||(o=syncTreeApplyServerOverwrite(e.infoSyncTree_,t._path,s),setTimeout((()=>{i("ok");}),0)),o},stopListening:()=>{}}),repoUpdateInfo(e,"connected",!1),e.serverSyncTree_=new SyncTree({startListening:(t,n,r,i)=>(e.server_.listen(t,r,n,((n,r)=>{const o=i(n,r);eventQueueRaiseEventsForChangedPath(e.eventQueue_,t._path,o);})),[]),stopListening:(t,n)=>{e.server_.unlisten(t,n);}});}function repoServerTime(e){const t=e.infoData_.getNode(new Path(".info/serverTimeOffset")).val()||0;return (new Date).getTime()+t}function repoGenerateServerValues(e){return (t=(t={timestamp:repoServerTime(e)})||{}).timestamp=t.timestamp||(new Date).getTime(),t;var t;}function repoOnDataUpdate(e,t,n,r,i){e.dataUpdateCount++;const o=new Path(t);n=e.interceptServerDataCallback_?e.interceptServerDataCallback_(t,n):n;let s=[];if(i)if(r){const t=map(n,(e=>nodeFromJSON(e)));s=function syncTreeApplyTaggedQueryMerge(e,t,n,r){const i=syncTreeQueryKeyForTag_(e,r);if(i){const r=syncTreeParseQueryKey_(i),o=r.path,s=r.queryId,a=newRelativePath(o,t),l=ImmutableTree.fromObject(n);return syncTreeApplyTaggedOperation_(e,o,new Merge(newOperationSourceServerTaggedQuery(s),a,l))}return []}(e.serverSyncTree_,o,t,i);}else {const t=nodeFromJSON(n);s=syncTreeApplyTaggedQueryOverwrite(e.serverSyncTree_,o,t,i);}else if(r){const t=map(n,(e=>nodeFromJSON(e)));s=function syncTreeApplyServerMerge(e,t,n){const r=ImmutableTree.fromObject(n);return syncTreeApplyOperationToSyncPoints_(e,new Merge({fromUser:!1,fromServer:!0,queryId:null,tagged:!1},t,r))}(e.serverSyncTree_,o,t);}else {const t=nodeFromJSON(n);s=syncTreeApplyServerOverwrite(e.serverSyncTree_,o,t);}let a=o;s.length>0&&(a=repoRerunTransactions(e,o)),eventQueueRaiseEventsForChangedPath(e.eventQueue_,a,s);}function repoOnConnectStatus(e,t){repoUpdateInfo(e,"connected",t),!1===t&&function repoRunOnDisconnectEvents(e){repoLog(e,"onDisconnectEvents");const t=repoGenerateServerValues(e),n=newSparseSnapshotTree();sparseSnapshotTreeForEachTree(e.onDisconnect_,newEmptyPath(),((r,i)=>{const o=resolveDeferredValueTree(r,i,e.serverSyncTree_,t);sparseSnapshotTreeRemember(n,r,o);}));let r=[];sparseSnapshotTreeForEachTree(n,newEmptyPath(),((t,n)=>{r=r.concat(syncTreeApplyServerOverwrite(e.serverSyncTree_,t,n));const i=repoAbortTransactions(e,t);repoRerunTransactions(e,i);})),e.onDisconnect_=newSparseSnapshotTree(),eventQueueRaiseEventsForChangedPath(e.eventQueue_,newEmptyPath(),r);}(e);}function repoUpdateInfo(e,t,n){const r=new Path("/.info/"+t),i=nodeFromJSON(n);e.infoData_.updateSnapshot(r,i);const o=syncTreeApplyServerOverwrite(e.infoSyncTree_,r,i);eventQueueRaiseEventsForChangedPath(e.eventQueue_,r,o);}function repoGetNextWriteId(e){return e.nextWriteId_++}function repoSetWithPriority(e,t,n,r,i){repoLog(e,"set",{path:t.toString(),value:n,priority:r});const o=repoGenerateServerValues(e),s=nodeFromJSON(n,r),a=syncTreeCalcCompleteEventCache(e.serverSyncTree_,t),l=resolveDeferredValueSnapshot(s,a,o),h=repoGetNextWriteId(e),c=syncTreeApplyUserOverwrite(e.serverSyncTree_,t,l,h,!0);eventQueueQueueEvents(e.eventQueue_,c),e.server_.put(t.toString(),s.val(!0),((n,r)=>{const o="ok"===n;o||warn("set at "+t+" failed: "+n);const s=syncTreeAckUserWrite(e.serverSyncTree_,h,!o);eventQueueRaiseEventsForChangedPath(e.eventQueue_,t,s),repoCallOnCompleteCallback(e,i,n,r);}));const d=repoAbortTransactions(e,t);repoRerunTransactions(e,d),eventQueueRaiseEventsForChangedPath(e.eventQueue_,d,[]);}function repoOnDisconnectCancel(e,t,n){e.server_.onDisconnectCancel(t.toString(),((r,i)=>{"ok"===r&&sparseSnapshotTreeForget(e.onDisconnect_,t),repoCallOnCompleteCallback(e,n,r,i);}));}function repoOnDisconnectSet(e,t,n,r){const i=nodeFromJSON(n);e.server_.onDisconnectPut(t.toString(),i.val(!0),((n,o)=>{"ok"===n&&sparseSnapshotTreeRemember(e.onDisconnect_,t,i),repoCallOnCompleteCallback(e,r,n,o);}));}function repoRemoveEventCallbackForQuery(e,t,n){let r;r=".info"===pathGetFront(t._path)?syncTreeRemoveEventRegistration(e.infoSyncTree_,t,n):syncTreeRemoveEventRegistration(e.serverSyncTree_,t,n),eventQueueRaiseEventsAtPath(e.eventQueue_,t._path,r);}function repoInterrupt(e){e.persistentConnection_&&e.persistentConnection_.interrupt("repo_interrupt");}function repoLog(e,...t){let n="";e.persistentConnection_&&(n=e.persistentConnection_.id+":"),log(n,...t);}function repoCallOnCompleteCallback(e,t,n,r){t&&exceptionGuard((()=>{if("ok"===n)t(null);else {const e=(n||"error").toUpperCase();let i=e;r&&(i+=": "+r);const o=new Error(i);o.code=e,t(o);}}));}function repoGetLatestState(e,t,n){return syncTreeCalcCompleteEventCache(e.serverSyncTree_,t,n)||ChildrenNode.EMPTY_NODE}function repoSendReadyTransactions(e,t=e.transactionQueueTree_){if(t||repoPruneCompletedTransactionsBelowNode(e,t),treeGetValue(t)){const n=repoBuildTransactionQueue(e,t);assert(n.length>0,"Sending zero length transaction queue");n.every((e=>0===e.status))&&function repoSendTransactionQueue(e,t,n){const r=n.map((e=>e.currentWriteId)),i=repoGetLatestState(e,t,r);let o=i;const s=i.hash();for(let e=0;e<n.length;e++){const r=n[e];assert(0===r.status,"tryToSendTransactionQueue_: items in queue should all be run."),r.status=1,r.retryCount++;const i=newRelativePath(t,r.path);o=o.updateChild(i,r.currentOutputSnapshotRaw);}const a=o.val(!0),l=t;e.server_.put(l.toString(),a,(r=>{repoLog(e,"transaction put response",{path:l.toString(),status:r});let i=[];if("ok"===r){const r=[];for(let t=0;t<n.length;t++)n[t].status=2,i=i.concat(syncTreeAckUserWrite(e.serverSyncTree_,n[t].currentWriteId)),n[t].onComplete&&r.push((()=>n[t].onComplete(null,!0,n[t].currentOutputSnapshotResolved))),n[t].unwatcher();repoPruneCompletedTransactionsBelowNode(e,treeSubTree(e.transactionQueueTree_,t)),repoSendReadyTransactions(e,e.transactionQueueTree_),eventQueueRaiseEventsForChangedPath(e.eventQueue_,t,i);for(let e=0;e<r.length;e++)exceptionGuard(r[e]);}else {if("datastale"===r)for(let e=0;e<n.length;e++)3===n[e].status?n[e].status=4:n[e].status=0;else {warn("transaction at "+l.toString()+" failed: "+r);for(let e=0;e<n.length;e++)n[e].status=4,n[e].abortReason=r;}repoRerunTransactions(e,t);}}),s);}(e,treeGetPath(t),n);}else treeHasChildren(t)&&treeForEachChild(t,(t=>{repoSendReadyTransactions(e,t);}));}function repoRerunTransactions(e,t){const n=repoGetAncestorTransactionNode(e,t),r=treeGetPath(n);return function repoRerunTransactionQueue(e,t,n){if(0===t.length)return;const r=[];let i=[];const o=t.filter((e=>0===e.status)).map((e=>e.currentWriteId));for(let a=0;a<t.length;a++){const l=t[a],h=newRelativePath(n,l.path);let c,d=!1;if(assert(null!==h,"rerunTransactionsUnderNode_: relativePath should not be null."),4===l.status)d=!0,c=l.abortReason,i=i.concat(syncTreeAckUserWrite(e.serverSyncTree_,l.currentWriteId,!0));else if(0===l.status)if(l.retryCount>=25)d=!0,c="maxretry",i=i.concat(syncTreeAckUserWrite(e.serverSyncTree_,l.currentWriteId,!0));else {const n=repoGetLatestState(e,l.path,o);l.currentInputSnapshot=n;const r=t[a].update(n.val());if(void 0!==r){validateFirebaseData("transaction failed: Data returned ",r,l.path);let t=nodeFromJSON(r);"object"==typeof r&&null!=r&&contains(r,".priority")||(t=t.updatePriority(n.getPriority()));const s=l.currentWriteId,a=repoGenerateServerValues(e),h=resolveDeferredValueSnapshot(t,n,a);l.currentOutputSnapshotRaw=t,l.currentOutputSnapshotResolved=h,l.currentWriteId=repoGetNextWriteId(e),o.splice(o.indexOf(s),1),i=i.concat(syncTreeApplyUserOverwrite(e.serverSyncTree_,l.path,h,l.currentWriteId,l.applyLocally)),i=i.concat(syncTreeAckUserWrite(e.serverSyncTree_,s,!0));}else d=!0,c="nodata",i=i.concat(syncTreeAckUserWrite(e.serverSyncTree_,l.currentWriteId,!0));}eventQueueRaiseEventsForChangedPath(e.eventQueue_,n,i),i=[],d&&(t[a].status=2,s=t[a].unwatcher,setTimeout(s,Math.floor(0)),t[a].onComplete&&("nodata"===c?r.push((()=>t[a].onComplete(null,!1,t[a].currentInputSnapshot))):r.push((()=>t[a].onComplete(new Error(c),!1,null)))));}var s;repoPruneCompletedTransactionsBelowNode(e,e.transactionQueueTree_);for(let e=0;e<r.length;e++)exceptionGuard(r[e]);repoSendReadyTransactions(e,e.transactionQueueTree_);}(e,repoBuildTransactionQueue(e,n),r),r}function repoGetAncestorTransactionNode(e,t){let n,r=e.transactionQueueTree_;for(n=pathGetFront(t);null!==n&&void 0===treeGetValue(r);)r=treeSubTree(r,n),n=pathGetFront(t=pathPopFront(t));return r}function repoBuildTransactionQueue(e,t){const n=[];return repoAggregateTransactionQueuesForNode(e,t,n),n.sort(((e,t)=>e.order-t.order)),n}function repoAggregateTransactionQueuesForNode(e,t,n){const r=treeGetValue(t);if(r)for(let e=0;e<r.length;e++)n.push(r[e]);treeForEachChild(t,(t=>{repoAggregateTransactionQueuesForNode(e,t,n);}));}function repoPruneCompletedTransactionsBelowNode(e,t){const n=treeGetValue(t);if(n){let e=0;for(let t=0;t<n.length;t++)2!==n[t].status&&(n[e]=n[t],e++);n.length=e,treeSetValue(t,n.length>0?n:void 0);}treeForEachChild(t,(t=>{repoPruneCompletedTransactionsBelowNode(e,t);}));}function repoAbortTransactions(e,t){const n=treeGetPath(repoGetAncestorTransactionNode(e,t)),r=treeSubTree(e.transactionQueueTree_,t);return function treeForEachAncestor(e,t,n){let r=n?e:e.parent;for(;null!==r;){if(t(r))return !0;r=r.parent;}return !1}(r,(t=>{repoAbortTransactionsOnNode(e,t);})),repoAbortTransactionsOnNode(e,r),treeForEachDescendant(r,(t=>{repoAbortTransactionsOnNode(e,t);})),n}function repoAbortTransactionsOnNode(e,t){const n=treeGetValue(t);if(n){const r=[];let i=[],o=-1;for(let t=0;t<n.length;t++)3===n[t].status||(1===n[t].status?(assert(o===t-1,"All SENT items should be at beginning of queue."),o=t,n[t].status=3,n[t].abortReason="set"):(assert(0===n[t].status,"Unexpected transaction status in abort"),n[t].unwatcher(),i=i.concat(syncTreeAckUserWrite(e.serverSyncTree_,n[t].currentWriteId,!0)),n[t].onComplete&&r.push(n[t].onComplete.bind(null,new Error("set"),!1,null))));-1===o?treeSetValue(t,void 0):n.length=o+1,eventQueueRaiseEventsForChangedPath(e.eventQueue_,treeGetPath(t),i);for(let e=0;e<r.length;e++)exceptionGuard(r[e]);}}const parseRepoInfo=function(e,t){const n=parseDatabaseURL(e),r=n.namespace;"firebase.com"===n.domain&&fatal(n.host+" is no longer supported. Please use <YOUR FIREBASE>.firebaseio.com instead"),r&&"undefined"!==r||"localhost"===n.domain||fatal("Cannot parse Firebase url. Please use https://<YOUR FIREBASE>.firebaseio.com"),n.secure||"undefined"!=typeof window&&window.location&&window.location.protocol&&-1!==window.location.protocol.indexOf("https:")&&warn("Insecure Firebase access from a secure page. Please use https in calls to new Firebase().");const i="ws"===n.scheme||"wss"===n.scheme;return {repoInfo:new RepoInfo(n.host,n.secure,r,i,t,"",r!==n.subdomain),path:new Path(n.pathString)}},parseDatabaseURL=function(e){let t="",n="",r="",i="",o="",s=!0,a="https",l=443;if("string"==typeof e){let h=e.indexOf("//");h>=0&&(a=e.substring(0,h-1),e=e.substring(h+2));let c=e.indexOf("/");-1===c&&(c=e.length);let d=e.indexOf("?");-1===d&&(d=e.length),t=e.substring(0,Math.min(c,d)),c<d&&(i=function decodePath(e){let t="";const n=e.split("/");for(let e=0;e<n.length;e++)if(n[e].length>0){let r=n[e];try{r=decodeURIComponent(r.replace(/\+/g," "));}catch(e){}t+="/"+r;}return t}(e.substring(c,d)));const u=function decodeQuery(e){const t={};"?"===e.charAt(0)&&(e=e.substring(1));for(const n of e.split("&")){if(0===n.length)continue;const r=n.split("=");2===r.length?t[decodeURIComponent(r[0])]=decodeURIComponent(r[1]):warn(`Invalid query segment '${n}' in query '${e}'`);}return t}(e.substring(Math.min(e.length,d)));h=t.indexOf(":"),h>=0?(s="https"===a||"wss"===a,l=parseInt(t.substring(h+1),10)):h=t.length;const p=t.slice(0,h);if("localhost"===p.toLowerCase())n="localhost";else if(p.split(".").length<=2)n=p;else {const e=t.indexOf(".");r=t.substring(0,e).toLowerCase(),n=t.substring(e+1),o=r;}"ns"in u&&(o=u.ns);}return {host:t,port:l,domain:n,subdomain:r,secure:s,scheme:a,pathString:i,namespace:o}},z="-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz",K=function(){let e=0;const t=[];return function(n){const r=n===e;let i;e=n;const o=new Array(8);for(i=7;i>=0;i--)o[i]=z.charAt(n%64),n=Math.floor(n/64);assert(0===n,"Cannot push at time == 0");let s=o.join("");if(r){for(i=11;i>=0&&63===t[i];i--)t[i]=0;t[i]++;}else for(i=0;i<12;i++)t[i]=Math.floor(64*Math.random());for(i=0;i<12;i++)s+=z.charAt(t[i]);return assert(20===s.length,"nextPushId: Length should be 20."),s}}();class DataEvent{constructor(e,t,n,r){this.eventType=e,this.eventRegistration=t,this.snapshot=n,this.prevName=r;}getPath(){const e=this.snapshot.ref;return "value"===this.eventType?e._path:e.parent._path}getEventType(){return this.eventType}getEventRunner(){return this.eventRegistration.getEventRunner(this)}toString(){return this.getPath().toString()+":"+this.eventType+":"+stringify(this.snapshot.exportVal())}}class CancelEvent{constructor(e,t,n){this.eventRegistration=e,this.error=t,this.path=n;}getPath(){return this.path}getEventType(){return "cancel"}getEventRunner(){return this.eventRegistration.getEventRunner(this)}toString(){return this.path.toString()+":cancel"}}class CallbackContext{constructor(e,t){this.snapshotCallback=e,this.cancelCallback=t;}onValue(e,t){this.snapshotCallback.call(null,e,t);}onCancel(e){return assert(this.hasCancelCallback,"Raising a cancel event on a listener with no cancel callback"),this.cancelCallback.call(null,e)}get hasCancelCallback(){return !!this.cancelCallback}matches(e){return this.snapshotCallback===e.snapshotCallback||void 0!==this.snapshotCallback.userCallback&&this.snapshotCallback.userCallback===e.snapshotCallback.userCallback&&this.snapshotCallback.context===e.snapshotCallback.context}}class OnDisconnect{constructor(e,t){this._repo=e,this._path=t;}cancel(){const e=new Deferred;return repoOnDisconnectCancel(this._repo,this._path,e.wrapCallback((()=>{}))),e.promise}remove(){validateWritablePath("OnDisconnect.remove",this._path);const e=new Deferred;return repoOnDisconnectSet(this._repo,this._path,null,e.wrapCallback((()=>{}))),e.promise}set(e){validateWritablePath("OnDisconnect.set",this._path),validateFirebaseDataArg("OnDisconnect.set",e,this._path,!1);const t=new Deferred;return repoOnDisconnectSet(this._repo,this._path,e,t.wrapCallback((()=>{}))),t.promise}setWithPriority(e,t){validateWritablePath("OnDisconnect.setWithPriority",this._path),validateFirebaseDataArg("OnDisconnect.setWithPriority",e,this._path,!1),validatePriority("OnDisconnect.setWithPriority",t,!1);const n=new Deferred;return function repoOnDisconnectSetWithPriority(e,t,n,r,i){const o=nodeFromJSON(n,r);e.server_.onDisconnectPut(t.toString(),o.val(!0),((n,r)=>{"ok"===n&&sparseSnapshotTreeRemember(e.onDisconnect_,t,o),repoCallOnCompleteCallback(0,i,n,r);}));}(this._repo,this._path,e,t,n.wrapCallback((()=>{}))),n.promise}update(e){validateWritablePath("OnDisconnect.update",this._path),validateFirebaseMergeDataArg("OnDisconnect.update",e,this._path,!1);const t=new Deferred;return function repoOnDisconnectUpdate(e,t,n,r){if(isEmpty(n))return log("onDisconnect().update() called with empty data.  Don't do anything."),void repoCallOnCompleteCallback(0,r,"ok",void 0);e.server_.onDisconnectMerge(t.toString(),n,((i,o)=>{"ok"===i&&each(n,((n,r)=>{const i=nodeFromJSON(r);sparseSnapshotTreeRemember(e.onDisconnect_,pathChild(t,n),i);})),repoCallOnCompleteCallback(0,r,i,o);}));}(this._repo,this._path,e,t.wrapCallback((()=>{}))),t.promise}}class QueryImpl{constructor(e,t,n,r){this._repo=e,this._path=t,this._queryParams=n,this._orderByCalled=r;}get key(){return pathIsEmpty(this._path)?null:pathGetBack(this._path)}get ref(){return new ReferenceImpl(this._repo,this._path)}get _queryIdentifier(){const e=queryParamsGetQueryObject(this._queryParams),t=ObjectToUniqueKey(e);return "{}"===t?"default":t}get _queryObject(){return queryParamsGetQueryObject(this._queryParams)}isEqual(e){if(!((e=getModularInstance(e))instanceof QueryImpl))return !1;const t=this._repo===e._repo,n=pathEquals(this._path,e._path),r=this._queryIdentifier===e._queryIdentifier;return t&&n&&r}toJSON(){return this.toString()}toString(){return this._repo.toString()+function pathToUrlEncodedString(e){let t="";for(let n=e.pieceNum_;n<e.pieces_.length;n++)""!==e.pieces_[n]&&(t+="/"+encodeURIComponent(String(e.pieces_[n])));return t||"/"}(this._path)}}class ReferenceImpl extends QueryImpl{constructor(e,t){super(e,t,new QueryParams,!1);}get parent(){const e=pathParent(this._path);return null===e?null:new ReferenceImpl(this._repo,e)}get root(){let e=this;for(;null!==e.parent;)e=e.parent;return e}}class DataSnapshot{constructor(e,t,n){this._node=e,this.ref=t,this._index=n;}get priority(){return this._node.getPriority().val()}get key(){return this.ref.key}get size(){return this._node.numChildren()}child(e){const t=new Path(e),n=child(this.ref,e);return new DataSnapshot(this._node.getChild(t),n,x)}exists(){return !this._node.isEmpty()}exportVal(){return this._node.val(!0)}forEach(e){if(this._node.isLeafNode())return !1;return !!this._node.forEachChild(this._index,((t,n)=>e(new DataSnapshot(n,child(this.ref,t),x))))}hasChild(e){const t=new Path(e);return !this._node.getChild(t).isEmpty()}hasChildren(){return !this._node.isLeafNode()&&!this._node.isEmpty()}toJSON(){return this.exportVal()}val(){return this._node.val()}}function ref(e,t){return (e=getModularInstance(e))._checkNotDeleted("ref"),void 0!==t?child(e._root,t):e._root}function child(e,t){var n,r,i,o;return null===pathGetFront((e=getModularInstance(e))._path)?(n="child",r="path",o=!1,(i=t)&&(i=i.replace(/^\/*\.info(\/|$)/,"/")),validatePathString(n,r,i,o)):validatePathString("child","path",t,!1),new ReferenceImpl(e._repo,pathChild(e._path,t))}function onDisconnect(e){return e=getModularInstance(e),new OnDisconnect(e._repo,e._path)}function push(e,t){e=getModularInstance(e),validateWritablePath("push",e._path),validateFirebaseDataArg("push",t,e._path,!0);const n=repoServerTime(e._repo),r=K(n),i=child(e,r),o=child(e,r);let s;return s=null!=t?set(o,t).then((()=>o)):Promise.resolve(o),i.then=s.then.bind(s),i.catch=s.then.bind(s,void 0),i}function remove(e){return validateWritablePath("remove",e._path),set(e,null)}function set(e,t){e=getModularInstance(e),validateWritablePath("set",e._path),validateFirebaseDataArg("set",t,e._path,!1);const n=new Deferred;return repoSetWithPriority(e._repo,e._path,t,null,n.wrapCallback((()=>{}))),n.promise}function update(e,t){validateFirebaseMergeDataArg("update",t,e._path,!1);const n=new Deferred;return function repoUpdate(e,t,n,r){repoLog(e,"update",{path:t.toString(),value:n});let i=!0;const o=repoGenerateServerValues(e),s={};if(each(n,((n,r)=>{i=!1,s[n]=resolveDeferredValueTree(pathChild(t,n),nodeFromJSON(r),e.serverSyncTree_,o);})),i)log("update() called with empty data.  Don't do anything."),repoCallOnCompleteCallback(0,r,"ok",void 0);else {const i=repoGetNextWriteId(e),o=syncTreeApplyUserMerge(e.serverSyncTree_,t,s,i);eventQueueQueueEvents(e.eventQueue_,o),e.server_.merge(t.toString(),n,((n,o)=>{const s="ok"===n;s||warn("update at "+t+" failed: "+n);const a=syncTreeAckUserWrite(e.serverSyncTree_,i,!s),l=a.length>0?repoRerunTransactions(e,t):t;eventQueueRaiseEventsForChangedPath(e.eventQueue_,l,a),repoCallOnCompleteCallback(0,r,n,o);})),each(n,(n=>{const r=repoAbortTransactions(e,pathChild(t,n));repoRerunTransactions(e,r);})),eventQueueRaiseEventsForChangedPath(e.eventQueue_,t,[]);}}(e._repo,e._path,t,n.wrapCallback((()=>{}))),n.promise}function get(e){e=getModularInstance(e);const t=new CallbackContext((()=>{})),n=new ValueEventRegistration(t);return function repoGetValue(e,t,n){const r=syncTreeGetServerValue(e.serverSyncTree_,t);return null!=r?Promise.resolve(r):e.server_.get(t).then((r=>{const i=nodeFromJSON(r).withIndex(t._queryParams.getIndex());let o;if(syncTreeAddEventRegistration(e.serverSyncTree_,t,n,!0),t._queryParams.loadsAllData())o=syncTreeApplyServerOverwrite(e.serverSyncTree_,t._path,i);else {const n=syncTreeTagForQuery(e.serverSyncTree_,t);o=syncTreeApplyTaggedQueryOverwrite(e.serverSyncTree_,t._path,i,n);}return eventQueueRaiseEventsForChangedPath(e.eventQueue_,t._path,o),syncTreeRemoveEventRegistration(e.serverSyncTree_,t,n,null,!0),i}),(n=>(repoLog(e,"get for query "+stringify(t)+" failed: "+n),Promise.reject(new Error(n)))))}(e._repo,e,n).then((t=>new DataSnapshot(t,new ReferenceImpl(e._repo,e._path),e._queryParams.getIndex())))}class ValueEventRegistration{constructor(e){this.callbackContext=e;}respondsTo(e){return "value"===e}createEvent(e,t){const n=t._queryParams.getIndex();return new DataEvent("value",this,new DataSnapshot(e.snapshotNode,new ReferenceImpl(t._repo,t._path),n))}getEventRunner(e){return "cancel"===e.getEventType()?()=>this.callbackContext.onCancel(e.error):()=>this.callbackContext.onValue(e.snapshot,null)}createCancelEvent(e,t){return this.callbackContext.hasCancelCallback?new CancelEvent(this,e,t):null}matches(e){return e instanceof ValueEventRegistration&&(!e.callbackContext||!this.callbackContext||e.callbackContext.matches(this.callbackContext))}hasAnyCallback(){return null!==this.callbackContext}}class ChildEventRegistration{constructor(e,t){this.eventType=e,this.callbackContext=t;}respondsTo(e){let t="children_added"===e?"child_added":e;return t="children_removed"===t?"child_removed":t,this.eventType===t}createCancelEvent(e,t){return this.callbackContext.hasCancelCallback?new CancelEvent(this,e,t):null}createEvent(e,t){assert(null!=e.childName,"Child events should have a childName.");const n=child(new ReferenceImpl(t._repo,t._path),e.childName),r=t._queryParams.getIndex();return new DataEvent(e.type,this,new DataSnapshot(e.snapshotNode,n,r),e.prevName)}getEventRunner(e){return "cancel"===e.getEventType()?()=>this.callbackContext.onCancel(e.error):()=>this.callbackContext.onValue(e.snapshot,e.prevName)}matches(e){return e instanceof ChildEventRegistration&&(this.eventType===e.eventType&&(!this.callbackContext||!e.callbackContext||this.callbackContext.matches(e.callbackContext)))}hasAnyCallback(){return !!this.callbackContext}}function addEventListener(e,t,n,r,i){let o;if("object"==typeof r&&(o=void 0,i=r),"function"==typeof r&&(o=r),i&&i.onlyOnce){const t=n,onceCallback=(n,r)=>{repoRemoveEventCallbackForQuery(e._repo,e,a),t(n,r);};onceCallback.userCallback=n.userCallback,onceCallback.context=n.context,n=onceCallback;}const s=new CallbackContext(n,o||void 0),a="value"===t?new ValueEventRegistration(s):new ChildEventRegistration(t,s);return function repoAddEventCallbackForQuery(e,t,n){let r;r=".info"===pathGetFront(t._path)?syncTreeAddEventRegistration(e.infoSyncTree_,t,n):syncTreeAddEventRegistration(e.serverSyncTree_,t,n),eventQueueRaiseEventsAtPath(e.eventQueue_,t._path,r);}(e._repo,e,a),()=>repoRemoveEventCallbackForQuery(e._repo,e,a)}function onValue(e,t,n,r){return addEventListener(e,"value",t,n,r)}!function syncPointSetReferenceConstructor(e){assert(!U,"__referenceConstructor has already been defined"),U=e;}(ReferenceImpl),function syncTreeSetReferenceConstructor(e){assert(!B,"__referenceConstructor has already been defined"),B=e;}(ReferenceImpl);const Y={};let $=!1;function repoManagerDatabaseFromApp(e,t,n,r,i){let o=r||e.options.databaseURL;void 0===o&&(e.options.projectId||fatal("Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp()."),log("Using default host for project ",e.options.projectId),o=`${e.options.projectId}-default-rtdb.firebaseio.com`);let s,a,l=parseRepoInfo(o,i),h=l.repoInfo;"undefined"!=typeof process&&process.env&&(a=process.env.FIREBASE_DATABASE_EMULATOR_HOST),a?(s=!0,o=`http://${a}?ns=${h.namespace}`,l=parseRepoInfo(o,i),h=l.repoInfo):s=!l.repoInfo.secure;const c=i&&s?new EmulatorTokenProvider(EmulatorTokenProvider.OWNER):new FirebaseAuthTokenProvider(e.name,e.options,t);validateUrl("Invalid Firebase Database URL",l),pathIsEmpty(l.path)||fatal("Database URL must point to the root of a Firebase Database (not including a child path).");const d=function repoManagerCreateRepo(e,t,n,r){let i=Y[t.name];i||(i={},Y[t.name]=i);let o=i[e.toURLString()];o&&fatal("Database initialized multiple times. Please make sure the format of the database URL matches with each database() call.");return o=new Repo(e,$,n,r),i[e.toURLString()]=o,o}(h,e,c,new AppCheckTokenProvider(e.name,n));return new Database(d,e)}class Database{constructor(e,t){this._repoInternal=e,this.app=t,this.type="database",this._instanceStarted=!1;}get _repo(){return this._instanceStarted||(repoStart(this._repoInternal,this.app.options.appId,this.app.options.databaseAuthVariableOverride),this._instanceStarted=!0),this._repoInternal}get _root(){return this._rootInternal||(this._rootInternal=new ReferenceImpl(this._repo,newEmptyPath())),this._rootInternal}_delete(){return null!==this._rootInternal&&(!function repoManagerDeleteRepo(e,t){const n=Y[t];n&&n[e.key]===e||fatal(`Database ${t}(${e.repoInfo_}) has already been deleted.`),repoInterrupt(e),delete n[e.key];}(this._repo,this.app.name),this._repoInternal=null,this._rootInternal=null),Promise.resolve()}_checkNotDeleted(e){null===this._rootInternal&&fatal("Cannot call "+e+" on a deleted database.");}}function getDatabase(t=getApp(),n){const r=_getProvider(t,"database").getImmediate({identifier:n});if(!r._instanceStarted){const e=getDefaultEmulatorHostnameAndPort("database");e&&connectDatabaseEmulator(r,...e);}return r}function connectDatabaseEmulator(e,t,n,r={}){(e=getModularInstance(e))._checkNotDeleted("useEmulator"),e._instanceStarted&&fatal("Cannot call useEmulator() after instance has already been initialized.");const i=e._repoInternal;let o;if(i.repoInfo_.nodeAdmin)r.mockUserToken&&fatal('mockUserToken is not supported by the Admin SDK. For client access with mock users, please use the "firebase" package instead of "firebase-admin".'),o=new EmulatorTokenProvider(EmulatorTokenProvider.OWNER);else if(r.mockUserToken){const t="string"==typeof r.mockUserToken?r.mockUserToken:function createMockUserToken(e,t){if(e.uid)throw new Error('The "uid" field is no longer supported by mockUserToken. Please use "sub" instead for Firebase Auth User ID.');const n=t||"demo-project",r=e.iat||0,i=e.sub||e.user_id;if(!i)throw new Error("mockUserToken must contain 'sub' or 'user_id' field!");const o=Object.assign({iss:`https://securetoken.google.com/${n}`,aud:n,iat:r,exp:r+3600,auth_time:r,sub:i,user_id:i,firebase:{sign_in_provider:"custom",identities:{}}},e);return [base64urlEncodeWithoutPadding(JSON.stringify({alg:"none",type:"JWT"})),base64urlEncodeWithoutPadding(JSON.stringify(o)),""].join(".")}(r.mockUserToken,e.app.options.projectId);o=new EmulatorTokenProvider(t);}!function repoManagerApplyEmulatorSettings(e,t,n,r){e.repoInfo_=new RepoInfo(`${t}:${n}`,!1,e.repoInfo_.namespace,e.repoInfo_.webSocketOnly,e.repoInfo_.nodeAdmin,e.repoInfo_.persistenceKey,e.repoInfo_.includeNamespaceInQueryParams,!0),r&&(e.authTokenProvider_=r);}(i,t,n,o);}function goOffline(e){(e=getModularInstance(e))._checkNotDeleted("goOffline"),repoInterrupt(e._repo);}function goOnline(e){(e=getModularInstance(e))._checkNotDeleted("goOnline"),function repoResume(e){e.persistentConnection_&&e.persistentConnection_.resume("repo_interrupt");}(e._repo);}function increment(e){return {".sv":{increment:e}}}class TransactionResult{constructor(e,t){this.committed=e,this.snapshot=t;}toJSON(){return {committed:this.committed,snapshot:this.snapshot.toJSON()}}}function runTransaction(e,t,n){var r;if(e=getModularInstance(e),validateWritablePath("Reference.transaction",e._path),".length"===e.key||".keys"===e.key)throw "Reference.transaction failed: "+e.key+" is a read-only object.";const i=null===(r=null==n?void 0:n.applyLocally)||void 0===r||r,o=new Deferred,s=onValue(e,(()=>{}));return function repoStartTransaction(e,t,n,r,i,o){repoLog(e,"transaction on "+t);const s={path:t,update:n,onComplete:r,status:null,order:f(),applyLocally:o,retryCount:0,unwatcher:i,abortReason:null,currentWriteId:null,currentInputSnapshot:null,currentOutputSnapshotRaw:null,currentOutputSnapshotResolved:null},a=repoGetLatestState(e,t,void 0);s.currentInputSnapshot=a;const l=s.update(a.val());if(void 0===l)s.unwatcher(),s.currentOutputSnapshotRaw=null,s.currentOutputSnapshotResolved=null,s.onComplete&&s.onComplete(null,!1,s.currentInputSnapshot);else {validateFirebaseData("transaction failed: Data returned ",l,s.path),s.status=0;const n=treeSubTree(e.transactionQueueTree_,t),r=treeGetValue(n)||[];let i;r.push(s),treeSetValue(n,r),"object"==typeof l&&null!==l&&contains(l,".priority")?(i=safeGet(l,".priority"),assert(isValidPriority(i),"Invalid priority returned by transaction. Priority must be a valid string, finite number, server value, or null.")):i=(syncTreeCalcCompleteEventCache(e.serverSyncTree_,t)||ChildrenNode.EMPTY_NODE).getPriority().val();const o=repoGenerateServerValues(e),h=nodeFromJSON(l,i),c=resolveDeferredValueSnapshot(h,a,o);s.currentOutputSnapshotRaw=h,s.currentOutputSnapshotResolved=c,s.currentWriteId=repoGetNextWriteId(e);const d=syncTreeApplyUserOverwrite(e.serverSyncTree_,t,c,s.currentWriteId,s.applyLocally);eventQueueRaiseEventsForChangedPath(e.eventQueue_,t,d),repoSendReadyTransactions(e,e.transactionQueueTree_);}}(e._repo,e._path,t,((t,n,r)=>{let i=null;t?o.reject(t):(i=new DataSnapshot(r,new ReferenceImpl(e._repo,e._path),x),o.resolve(new TransactionResult(n,i)));}),s,i),o.promise}PersistentConnection.prototype.simpleListen=function(e,t){this.sendRequest("q",{p:e},t);},PersistentConnection.prototype.echo=function(e,t){this.sendRequest("echo",{d:e},t);};!function registerDatabase(e){setSDKVersion(SDK_VERSION),_registerComponent(new Component("database",((e,{instanceIdentifier:t})=>repoManagerDatabaseFromApp(e.getProvider("app").getImmediate(),e.getProvider("auth-internal"),e.getProvider("app-check-internal"),t)),"PUBLIC").setMultipleInstances(!0)),registerVersion(d,"1.0.2",e),registerVersion(d,"1.0.2","esm2017");}();
 
@@ -3068,15 +2822,15 @@
   notice.setAttribute('role','status');
   notice.hidden = true;
   document.body.prepend(notice);
-  const detail = document.createElement('span');
+  const detail$1 = document.createElement('span');
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.textContent = tr("Reintentar");
-  notice.append(detail,retry);
+  notice.append(detail$1,retry);
   let connected$3 = false, configIssue = '', timer$1, firstTry;
   let roundUnavailable = false;
   function setNotice(message) {
-    detail.textContent = message;
+    detail$1.textContent = message;
     notice.hidden = !message;
     roundUnavailable = Boolean(message);
     document.dispatchEvent(new Event('roundconnection'));
@@ -3121,160 +2875,65 @@
     reconnect();
   });
 
-  const roster = ['Akaoni Atsushi', 'Aldun', 'Baade', 'Baiel', 'Beernox', 'Byun Woogyu', 'Capt Locke', 'Choi Yuhee', 'Choi Yuhyun', 'Code B', 'Code K', 'Croc Nile', 'Dallawan', 'Damian', 'Fogue', 'Gandope', 'Guala', 'Hakui', 'Jeffery', 'Ju Chenhan', 'Kagekuni', 'Kantos', 'Khafka', 'Kumoyama', 'Kyrian', 'Leo von Narcis', 'Meng', 'Mikeroo', 'Model AZ', 'Muwatakha', 'Orem', 'Owlbert', 'Paddy', 'Paul the Bear', 'Racles', 'Shibahiko', 'Spunk', 'Sylas', 'Tayangsuyi', 'Thug Ed', 'Tyrantino', 'Ya Namhyun', 'Yan Jiming', 'Yorick', 'Yugo'];
-  const normalized = value => value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_').replace(/[^a-z0-9_-]/g,'');
-  const roundId = cfg => cfg.reset_token || 'inicial';
-  const val = async (db, path) => (await get(ref(db,path))).val();
-  const inCd = (cd, time) => cd?.activo && cd.hasta > time;
-  const closed$1 = (cfg,time) => cfg.ganador_final || cfg.ganador_rescate || (cfg.fin_votacion > 0 && cfg.fin_votacion <= time);
-  const sum = values => Object.values(values).reduce((n,x) => n + Number(x || 0),0);
-  let offset = 0, connected$2 = false;
-  const now = () => Date.now() + offset;
-  function watchTime(db) { onValue(ref(db,'.info/connected'), s => { connected$2 = s.val() === true; }); return onValue(ref(db,'.info/serverTimeOffset'), snap => { offset = snap.val() || 0; }); }
+  // Efectos vectoriales exclusivos. Cada trayectoria usa coordenadas de un lienzo 240 × 180.
+  // Las posiciones estáticas también componen la insignia cuando se reduce el movimiento.
+  const stamp=(shape,x,y,size,angle=0)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})">${shape}</g>`;
+  const particle=(type,shape,x,y,size,delay,angle=0)=>stamp(
+    `<g class="${type}" style="--lag:-${delay}s">${shape}</g>`,x,y,size,angle
+  );
+  const star='<path d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12" fill="#fffbe2" stroke="currentColor" stroke-width=".7"/>';
+  const glints=points=>points.map(p=>particle('fxStar',star,...p)).join('');
+  const heart='<path fill="#ff4c86" stroke="#ffbddf" stroke-width="1.2" d="M0 9C-2 6-12 1-10-6Q-6-14 0-7Q7-14 10-6C12 1 2 6 0 9Z"/><path d="M-7-4Q-6-7-4-6" stroke="#fff" stroke-width="2"/>';
+  const paw='<g fill="#ffcd61" stroke="#fff0af" stroke-width=".8"><path d="M-9 6Q0-10 9 6C13 14 4 12 0 11C-4 12-13 14-9 6Z"/><ellipse cx="-11" cy="-3" rx="3.1" ry="4.7" transform="rotate(-24 -11 -3)"/><ellipse cx="-4" cy="-9" rx="3.1" ry="4.6"/><ellipse cx="4" cy="-9" rx="3.1" ry="4.6"/><ellipse cx="11" cy="-3" rx="3.1" ry="4.7" transform="rotate(24 11 -3)"/></g>';
+  const petal='<path d="M-9-6Q5-12 9 6Q-5 11-9-6" fill="#db2b65" stroke="#ff729c" stroke-width="1"/><path d="M-7-5Q3-5 8 5" stroke="#ffb6c9" stroke-width="1"/>';
+  const drop='<path fill="#45baff" stroke="#d9f6ff" stroke-width="1.2" d="M0-12C-1-8-8 0-8 5A8 8 0 1 0 8 5C8 0 1-8 0-12"/><path d="M-4 2Q-6 6-2 9" stroke="white" stroke-width="2.6"/>';
+  const pearl='<circle r="8" fill="#fdfaf1" stroke="#89deda" stroke-width="1.3"/><path d="M-6 2Q-1 7 5 0Q4 6 0 6Q-5 6-6 2" fill="#94cfdc"/><circle cx="-2.6" cy="-3" r="2" fill="white"/>';
+  const shaft='<path d="M-41 0H6M-17-6L-12 0-17 6M-23-6L-18 0-23 6" stroke="#ffcc64" stroke-width="2.2"/><path d="M-6-7L12 0-6 7-2 0Z" fill="#fff2af" stroke="#ffbd40" stroke-width="1.3"/>';
 
-  // Orden de llegada compartido entre pestañas y dispositivos. Cada conexión sólo
-  // retira su propio turno si se desconecta, incluso mientras espera al anterior.
-  // El SDK cancela transacciones locales superpuestas cuando otro update toca la cola.
-  let localTurn = Promise.resolve();
-  function roundWrite(db, prepare) {
-    const result = localTurn.then(() => takeTurn(db,prepare));
-    localTurn = result.catch(() => {});
-    return result;
+  function heartbeat(){
+   const outline='<path d="M120 162C105 151 26 104 41 58C51 22 91 24 120 52C149 24 189 22 199 58C214 104 135 151 120 162Z" stroke="#ff7aab" stroke-width="1.8"/>';
+   return `<g class="fxPulse">${outline}</g><g class="fxPulse echo">${outline}</g>`+
+    [[30,87,.85,1.2,-16],[62,116,.56,3,8],[52,49,.66,.6,20],[194,58,.75,1.9,18],[208,103,.97,3.5,10],[178,132,.64,2.3,-14]].map(p=>particle('fxHearts',heart,...p)).join('')+
+    glints([[37,63,.72,1],[204,74,.84,.15],[70,137,.59,1.8]]);
   }
-  async function takeTurn(db, prepare) {
-    if (!navigator.onLine || !connected$2) throw Error(tr("Sin conexión con la ronda. Volvé a intentar."));
-    const queue = ref(db,'turnos_ronda');
-    const entry = push(queue);
-    const key = entry.key;
-    const disconnect = onDisconnect(entry);
-    const cleanups = [];
-    let committed = false;
-    let lost = false;
-    try {
-      await disconnect.remove();
-      const turn = await runTransaction(queue, current => {
-        if (!connected$2) return;
-        const order = Object.values(current || {});
-        return {...current,[key]:Math.max(0,...order) + 1};
-      }, {applyLocally:false});
-      if (!turn.committed) throw Error(tr("Se interrumpió la conexión al solicitar turno."));
-      await new Promise((resolve,reject) => {
-        const timer = setTimeout(() => reject(Error(tr("La ronda está ocupada. Volvé a intentar."))),15000);
-        cleanups.push(() => clearTimeout(timer));
-        cleanups.push(onValue(ref(db,'.info/connected'), s => {
-          if (!s.val()) { lost = true; reject(Error(tr("Se interrumpió la conexión."))); }
-        },reject));
-        cleanups.push(onValue(queue, s => {
-          const positions = s.val() || {};
-          if (Object.hasOwn(positions,key) && positions[key] === Math.min(...Object.values(positions))) resolve();
-        },reject));
-      });
-      const changes = await prepare();
-      if (!changes) return false;
-      if (lost || !navigator.onLine) throw Error(tr("Se interrumpió la conexión. Revisá el estado de la ronda."));
-      await update(ref(db), {...changes,['turnos_ronda/'+key]:null});
-      committed = true;
-      return true;
-    } finally {
-      cleanups.forEach(stop => stop());
-      if (!committed) await remove(entry).catch(() => {});
-      await disconnect.cancel().catch(() => {});
-    }
+  function cupid(){
+   const path='<path stroke="currentColor" stroke-width="1.35" d="M14 112Q35 82 81 40M159 140Q205 98 226 68"/>';
+   return path+particle('fxArrow',shaft,47,74,.97,1.9,132)+particle('fxArrow',shaft,193,106,.97,3.8,132)+
+    glints([[40,119,.83,.2],[72,37,.85,1.5],[177,131,.65,1.1],[206,65,1.07,2],[96,19,.63,1],[146,154,.56,.2]])+
+    particle('fxJewel',heart,184,43,.65,1,-12)+particle('fxJewel',heart,58,131,.59,2,10);
+  }
+  function tracks(){
+   return '<path stroke="#61eed4" opacity=".48" stroke-dasharray="1 6" stroke-width="2.6" d="M75 145Q-4 82 81 28M165 145Q244 82 159 28"/>'+
+    [[62,129,.87,3.24,-39],[39,92,.72,2.7,-6],[61,54,.66,2.16,35],[175,128,.87,1.62,39],[201,89,.72,1.08,6],[177,51,.66,.54,-35]].map(p=>particle('fxStep',paw,...p)).join('')+
+    glints([[28,64,.74,2.1],[207,119,.9,1],[119,24,.8,.22]]);
+  }
+  function sunrise(){
+   const rays=Array.from({length:24},(_,i)=>`<path d="M117 53L120 ${i%2?10:1}L123 53Z" transform="rotate(${15*i} 120 90)" fill="${i%2?'#ffe988':'#fffbd2'}" opacity="${i%2?.45:.78}"/>`).join('');
+   return `<g class="fxRays">${rays}</g>
+ <g class="fxHalo"><ellipse cx="120" cy="21" rx="47" ry="10" stroke="#ffaf24" stroke-width="5"/><ellipse cx="120" cy="20" rx="47" ry="10" stroke="#fffee1" stroke-width="2"/>${stamp(star,162,16,.86)}</g>`+
+   glints([[33,76,1,1.2],[52,119,.64,.8],[209,73,.9,.39],[184,129,.82,2],[69,37,.7,1.7],[176,41,.51,1.35]]);
+  }
+  function rain(){
+   return [[45,61,.97,.6,9],[71,115,.76,1.75,-14],[32,105,.61,2.25,18],[193,49,.93,1.55,-8],[211,95,.65,.28,12],[174,121,.86,2.4,-15]].map(p=>particle('fxPetal',petal,...p)).join('')+
+    particle('fxTear',drop,57,100,.72,1.2)+particle('fxTear',drop,190,96,.75,2.85)+
+    '<ellipse class="fxRipple" cx="120" cy="162" rx="42" ry="6" stroke="#91deff" stroke-width="1.7"/>'+
+    glints([[68,145,.52,.35],[179,137,.59,1.2],[196,72,.5,1.75]]);
+  }
+  function nacre(){
+   const ribbons='<path stroke="#9bece4" stroke-width="1.6" d="M14 99Q4 76 40 60M206 119Q241 94 222 82"/><path stroke="#fff8e7" stroke-width="1.3" d="M16 107Q8 116 52 128M191 49Q223 51 228 65"/>';
+   return ribbons+[[21,84,.9,.9],[44,118,.67,2.6],[55,45,.52,1.6],[190,49,.72,.5],[217,90,1,2],[198,125,.58,3.2]].map(p=>particle('fxPearl',pearl,...p)).join('')+
+    glints([[27,111,.86,2],[209,62,.98,.4],[190,138,.68,1.5],[66,33,.66,.77]]);
   }
 
-  function audit(db, tipo, subtipo, mensaje, detalles={}) {
-    return {['logs/'+push(ref(db,'logs')).key]:{tipo,subtipo,mensaje,detalles,fecha:now()}};
-  }
-
-  function rollTie(names, random=Math.random) {
-    const rondas = [];
-    let candidates = [...names];
-    while (candidates.length > 1) {
-      const tiradas = Object.fromEntries(candidates.map(name => [name,1+Math.floor(random()*6)]));
-      rondas.push({ronda:rondas.length+1,candidatos:candidates,tiradas});
-      const high = Math.max(...Object.values(tiradas));
-      candidates = candidates.filter(name => tiradas[name] === high);
-    }
-    return {rondas,ganador:candidates[0],empate:names,fecha:now(),totalRondas:rondas.length};
-  }
-
-  async function finish(db,cfg,nombre,metodo,votos,rescates,existing=false) {
-    const token = roundId(cfg);
-    const date = now();
-    const changes = {'config/predicciones_resueltas_token':token};
-    if (!existing) {
-      changes['config/'+(metodo === 'rescate' ? 'ganador_rescate' : 'ganador_final')] = nombre;
-      changes['config/ganador_metodo'] = metodo;
-      changes['config/fin_votacion'] = cfg.fin_votacion > 0 && cfg.fin_votacion <= date ? cfg.fin_votacion : date;
-      changes['config/rng_trigger_at'] = 0;
-      if (cfg.auto_cd_activo) changes['cooldowns/'+nombre] = {activo:true,desde:date,hasta:date+(cfg.cd_dias || 60)*86400000,motivo:'Auto-CD al ganar por '+metodo};
-    }
-    const hist = 'historial/'+token+'_'+nombre;
-    if (!(await val(db,hist))) changes[hist] = {ganador:nombre,metodo,fecha:date,votos:votos[nombre] || 0,votosFinales:votos,rescatesFinales:rescates,totalMiembros:cfg.total_miembros || 41,participantes:sum(votos)+sum(rescates)};
-    const predictions = await val(db,'predicciones') || {};
-    for (const [user,p] of Object.entries(predictions)) {
-      if (p.resetToken !== token || p.resuelta) continue;
-      const stats = await val(db,'stats_usuarios/'+user) || {};
-      const right = p.personaje === nombre;
-      const streak = right ? (stats.streak_actual || 0)+1 : 0;
-      changes['predicciones/'+user] = {...p,resuelta:true,acertada:right,rachaAntes:stats.streak_actual || 0,maxAntes:stats.streak_maximo || 0};
-      changes['stats_usuarios/'+user+'/streak_actual'] = streak;
-      changes['stats_usuarios/'+user+'/streak_maximo'] = Math.max(streak,stats.streak_maximo || 0);
-      if (right) changes['stats_usuarios/'+user+'/predicciones_acertadas'] = increment(1);
-    }
-    return {...changes,...audit(db,metodo === 'rng' ? 'rng':'admin','resultado','Ganador por '+metodo+': '+nombre,{ganador:nombre,metodo,resetToken:token})};
-  }
-
-  async function participate(db, kind, name, user, display, voterId, token) {
-    if (!roster.includes(name) || !user || !['voto','rescate','prediccion'].includes(kind)) throw Error(tr("Elección inválida."));
-    await roundWrite(db,async () => {
-      const [cfg,account,normal,rescue,cd] = await Promise.all(['config','usuarios/'+user,'votantes/'+user,'rescatadores/'+user,'cooldowns/'+name].map(p=>val(db,p)));
-      if (!cfg || roundId(cfg) !== token || closed$1(cfg,now()) || cfg.mantenimiento) throw Error(tr("La ronda cambió o ya está cerrada."));
-      if (!account?.pin_hash) throw Error(tr("Ingresá con tu nombre y PIN."));
-      const record = {personaje:name,nombreOriginal:display,fecha:now(),voterId};
-      const log = audit(db,kind === 'prediccion' ? 'admin':kind,kind,display+' · '+kind+' · '+name,{username:user,personaje:name});
-      if (kind === 'prediccion') {
-        const prev = await val(db,'predicciones/'+user);
-        if (prev?.resetToken === token) throw Error(tr("Ya registraste una predicción en esta ronda."));
-        return {...log,['predicciones/'+user]:{...record,resetToken:token},['stats_usuarios/'+user+'/predicciones_totales']:increment(1)};
-      }
-      if (normal || rescue) throw Error(tr("Ya usaste tu voto en esta ronda."));
-      const saving = kind === 'rescate';
-      if (Boolean(inCd(cd,now())) !== saving) throw Error(tr("El estado del campeón cambió. Revisá la sala de rescate."));
-      const changes = {...log,[(saving?'rescatadores/':'votantes/')+user]:record,[(saving?'rescates/':'votos/')+name]:increment(1)};
-      if (!saving && cfg.primer_votante?.resetToken !== token) {
-        changes['config/primer_votante'] = {username:user,usernameOriginal:display,fecha:now(),resetToken:token};
-        changes['stats_usuarios/'+user+'/primer_voto_ronda'] = increment(1);
-      }
-      if (saving) {
-        changes['stats_usuarios/'+user+'/rescates_emitidos'] = increment(1);
-        const rescates = await val(db,'rescates') || {};
-        rescates[name] = (rescates[name] || 0)+1;
-        if (rescates[name] >= Math.ceil((cfg.total_miembros || 41)/2)) Object.assign(changes, await finish(db,cfg,name,'rescate',await val(db,'votos') || {},rescates));
-      }
-      return changes;
-    });
-  }
-
-  function settle(db, mode, expected) {
-    return roundWrite(db,async () => {
-      const cfg = await val(db,'config') || {};
-      const time = now();
-      if (roundId(cfg) !== expected || (mode !== 'close' && !closed$1(cfg,time))) return;
-      const winner = cfg.ganador_rescate || cfg.ganador_final;
-      if (winner && cfg.predicciones_resueltas_token === expected && await val(db,'historial/'+expected+'_'+winner)) return;
-      const [votes,cd,rescues] = await Promise.all(['votos','cooldowns','rescates'].map(async p=>await val(db,p) || {}));
-      if (winner) return finish(db,cfg,winner,cfg.ganador_rescate ? 'rescate':cfg.ganador_metodo || 'votos',votes,rescues,true);
-      const ranked = roster.filter(n => votes[n] > 0 && !inCd(cd[n],time)).sort((a,b)=>votes[b]-votes[a]);
-      const tied = ranked.filter(n=>votes[n] === votes[ranked[0]]);
-      if (!tied.length) return mode === 'close' ? {'config/fin_votacion':time,...audit(db,'admin','cerrar_votacion','Ronda cerrada sin votos')} : null;
-      if (tied.length === 1) return finish(db,cfg,tied[0],'votos',votes,rescues);
-      if (mode !== 'force' && !cfg.rng_trigger_at) return {'config/fin_votacion':cfg.fin_votacion > 0 && cfg.fin_votacion <= time ? cfg.fin_votacion:time,'config/rng_trigger_at':time+60000,...audit(db,'rng','programado','Desempate programado en un minuto')};
-      if (mode !== 'force' && cfg.rng_trigger_at > time) return;
-      const roll = rollTie(tied);
-      roll.votosMax = votes[tied[0]];
-      return {...await finish(db,cfg,roll.ganador,'rng',votes,rescues),'config/rng_resultado':roll};
-    });
+  const effects=new Map([
+   ['boyfriend',['hearts',heartbeat]],['primera-vista',['cupid',cupid]],['good-boy',['paws',tracks]],
+   ['elegido',['sun',sunrise]],['no-correspondido',['rain',rain]],['cumlicker',['nacre',nacre]]
+  ]);
+  function secretFrame(id,emblem){
+   const effect=effects.get(id);
+   if(!effect)return emblem;
+   const [name,draw]=effect;
+   return `<span class="secretArt" data-fx="${name}"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 180">${draw()}</svg>${emblem}</span>`;
   }
 
   const certificateSize = 5;
@@ -3283,7 +2942,7 @@
   // El prefijo también permite nombres de ronda como "constructor". Firebase prohíbe el punto en las claves.
   const roundKey = token => 'r_' + encodeURIComponent(String(token)).replaceAll('.', '%2E');
 
-  function book(state) {
+  function book$1(state) {
     if (state?.certificacion) return state.certificacion;
     let previas = Object.values(state?.huellas || {}).filter(v=>v===true).length;
     const rondas = {};
@@ -3296,7 +2955,7 @@
   }
 
   function creditRound(state, token) {
-    const previous = book(state);
+    const previous = book$1(state);
     const key = roundKey(token);
     if (previous.rondas?.[key]) return previous;
     return {...previous,rondas:{...previous.rondas,[key]:true}};
@@ -3304,12 +2963,237 @@
 
   // Materializa también el último acierto si lo escribió un cliente de la edición anterior.
   function certificateBook(state) {
-    return state?.acertado && state.ronda ? creditRound(state,state.ronda) : book(state);
+    return state?.acertado && state.ronda ? creditRound(state,state.ronda) : book$1(state);
   }
   function certificateTotal(state) {
     const record=certificateBook(state);
     return record.previas + Object.keys(record.rondas || {}).length;
   }
+
+  const art$1=Object.fromEntries(JSON.parse(document.getElementById('activityArt').textContent));
+  const img=id=>`<img alt="" src="${art$1[id]}">`;
+  const editPen='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>';
+  const editLabel=local('Editar perfil','Edit profile','编辑资料');
+  const camera='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>';
+  const stackable=new Set(['primer-voto','voto-ganador','oraculo','triple-vision','rescatista','doble-intuicion','bendito-rng','cumlicker']);
+  const stages$1=[
+    [1,local('Original','Original','初始')],
+    [5,local('Plata','Silver','白银')],
+    [10,local('Oro','Gold','黄金')],
+    [25,local('Amatista','Amethyst','紫晶')],
+    [50,local('Diamante','Diamond','钻石')],
+    [100,local('Prisma','Prism','棱彩')]
+  ];
+  // La escala es visual. La cantidad ganada y los puntos se calculan aparte.
+  const certificateStages=[1,2,3,5,7,10].map((qty,i)=>[qty,stages$1[i][1]]);
+  const levelsFor=r=>r.id==='cumlicker'?certificateStages:stages$1;
+  const tier=r=>stackable.has(r.id)?levelsFor(r).findLastIndex(([n])=>r.qty>=n):-1;
+  function medalPicture(r){
+   const n=tier(r);
+   const emblem=n<1?img(r.id):`<span class="evoArt" data-tier="${n}" aria-label="${stages$1[n][1]}" role="img"><i></i>${img(r.id)}<span class="orbit"></span>${n>=4?'<span class="orbit satellites"></span>':''}</span>`;
+   return r.hidden&&r.qty>0?secretFrame(r.id,emblem):emblem;
+  }
+  function evolution(r){
+   const active=tier(r);
+   if(active<0)return '';
+   const scale=levelsFor(r),next=scale[active+1],remaining=next?next[0]-r.qty:0;
+   const hint=next?local('Te falta'+(remaining===1?' ':'n ')+remaining+' para '+next[1],remaining+' more for '+next[1],'还需 '+remaining+' 枚升至'+next[1]):local('Nivel máximo','Max level','已达最高等级');
+   const track=scale.map(([n,label],i)=>`<div data-tier="${i}" class="${active>=i?'lit':''}" title="${label}"><i></i><small>×${n}</small></div>`).join('');
+   let note='';
+   if(r.id==='cumlicker'){
+     const total=next&&next[0]*certificateSize;
+     const text=next?local(next[1]+' se desbloquea al resolver '+total+' misterios en total.','Solve '+total+' mysteries in total to unlock '+next[1]+'.','累计解开 '+total+' 个谜题即可解锁'+next[1]+'。'):
+       local('Seguirás ganando medallas y PA cada cinco misterios.','Keep earning medals and PA every five mysteries.','此后每解开五个谜题仍可获得勋章和积分。');
+     note='<small class="sealGoal">'+text+'</small>';
+   }
+   return `<section class="evolution" data-tier="${active}"><div class="spread"><b>${local('Evolución','Evolution','勋章进阶')} · ${scale[active][1]}</b><small>${hint}</small></div><div class="gemTrack">${track}</div>${note}</section>`;
+  }
+  const visualNote=local('Las medallas de esta lista cambian de aspecto en ×5, ×10, ×25, ×50 y ×100. Conservan su rareza y sus PA.','The medals listed here change appearance at ×5, ×10, ×25, ×50 and ×100. Their rarity and PA value stay the same.','下列勋章在累计 5、10、25、50 和 100 枚时改变外观，稀有度和积分保持不变。');
+
+  // Los títulos son identificadores del catálogo. Cada cliente los muestra en su idioma.
+  const titles=[
+   ['primer-voto',10,local('El madrugador','Early Bird','早起鸟')],
+   ['oraculo',10,local('Profeta de AXN','AXN Prophet','AXN 预言家')],
+   ['voto-ganador',10,local('Ojo de campeón','Champion’s Eye','冠军之眼')],
+   ['rescatista',5,local('Guardián del clan','Clan Guardian','公会守护者')],
+   ['triple-vision',3,local('Vidente estelar','Stargazer','观星者')],
+   ['doble-intuicion',5,local('Sexto sentido','Sixth Sense','第六感')],
+   ['bendito-rng',5,local('Favorito de los dados','Dice Darling','骰子宠儿')],
+   ['clarividencia',1,local('El que todo lo ve','The All-Seeing','洞察万象')],
+   ['miembro-ejemplar',1,local('Siempre presente','Always Here','全勤之星')],
+   ['lealtad-absoluta',1,local('Alma del clan','Heart of the Clan','公会之魂')],
+   ['veterano-axn',1,local('Vieja guardia','Old Guard','元老卫士')],
+   ['dinastia',1,local('Soberano de AXN','AXN Sovereign','AXN 主宰')],
+   ['good-boy',1,'Goodest Boy',true],
+   ['boyfriend',1,local('Material de novio','Boyfriend Material','理想男友'),true],
+   ['no-correspondido',1,local('Corazón de cristal','Glass Heart','玻璃心'),true],
+   ['primera-vista',1,local('Flechazo','Love Struck','一眼倾心'),true],
+   ['elegido',1,local('Hijo del destino','Child of Fate','命运之子'),true],
+   ['cumlicker',1,local('Lengua de oro','Golden Tongue','黄金之舌'),true]
+  ];
+  const none=local('Sin título','No title','不佩戴称号');
+  const rookie=local('Recluta AXN','AXN Recruit','AXN 新人');
+  const profileTitle=id=>id==='axn'?rookie:titles.find(t=>t[0]===id)?.[2]||'';
+  function eligible(d,id){
+   if(!id||id==='axn')return true;
+   const target=titles.find(t=>t[0]===id);
+   return !!target&&d.rows.some(r=>r.id===id&&r.qty>=target[1]);
+  }
+  const safePhoto=s=>typeof s==='string'&&s.length<=32768&&/^data:image\/(jpeg|webp);base64,[a-z0-9+/]+={0,2}$/i.test(s)?s:'';
+  const initial=name=>escapeHTML(Array.from(name||'?')[0].toUpperCase());
+  function face(photo,name){
+   const src=safePhoto(photo);
+   return src?`<img alt="" src="${src}">`:initial(name);
+  }
+  function renderIdentity(account,d){
+   const p=account.profile||{},title=eligible(d,p.titulo)?profileTitle(p.titulo):'';
+   const outer=document.getElementById('profileOpen'),avatar=document.getElementById('upAvatar'),label=document.getElementById('upTitle');
+   if(outer.title!==editLabel)outer.title=editLabel;
+   if(account.renderedPhoto!==p.foto||!avatar.querySelector('i')){
+     avatar.innerHTML=face(p.foto,account.display)+'<i>'+camera+'</i>';
+     account.renderedPhoto=p.foto;
+   }
+   if(label.textContent!==(title||editLabel))label.textContent=title||editLabel;
+   return `<span class="badgeInitial">${face(p.foto,account.display)}</span><span>${title||editLabel}</span>${editPen}`;
+  }
+  function options(d){
+   const result=[{id:'',title:none,ready:true},{id:'axn',title:rookie,ready:true,art:'pa',rule:local('Miembro del clan','Clan member','公会成员')}];
+   for(const [id,target,title,hidden] of titles){
+    const medal=d.rows.find(r=>r.id===id),qty=medal?.qty||0;
+    if(hidden&&qty<target)continue;
+    result.push({id,title,art:id,hidden,ready:qty>=target,rule:(medal?.label||d.labels[id])+(target>1?' · '+Math.min(target,qty)+'/'+target:'')});
+   }
+   return result.sort((a,b)=>Number(b.ready)-Number(a.ready));
+  }
+  const selectPhoto=local('Elegir imagen','Choose photo','选择图片');
+  const removePhoto=local('Quitar imagen','Remove photo','移除图片');
+  const adjust=local('Arrastrá o usá las flechas para encuadrar.','Drag or use the arrow keys to position.','拖动或用方向键调整位置。');
+  const invalid=local('Usá una imagen JPG, PNG o WebP de hasta 12 MB.','Choose a JPG, PNG or WebP image up to 12 MB.','请使用不超过 12 MB 的 JPG、PNG 或 WebP 图片。');
+  const moveError=local('No se pudo leer la imagen. Probá con otra.','Could not read this image. Try another one.','图片读取失败，请换一张。');
+  const titleLabel=local('Títulos','Titles','称号');
+  const privacy=local('La foto y el título se ven en la clasificación del clan. Se guarda solo el recorte.','Your photo and title appear in clan rankings. Only the crop is saved.','头像和称号将显示在公会排行榜上。仅保存裁剪后的图片。');
+  const secretWarning=local('Al equiparlo, otros miembros podrán ver este título secreto.','Equipping this title makes it visible to other members.','佩戴后，其他成员将能看到这个隐藏称号。');
+  const saveText=local('Guardar perfil','Save profile','保存资料');
+  const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/></svg>';
+  function profileEditor(root,save){
+   const dlg=document.createElement('dialog');
+   dlg.id='customize';dlg.setAttribute('aria-labelledby','customTitle');
+   root.append(dlg);
+   let session=null;
+   const q=s=>dlg.querySelector(s);
+   function reset(){
+     session?.source?.close();session=null;
+     dlg.replaceChildren();document.body.classList.remove('profile-open');
+   }
+   dlg.addEventListener('close',()=>{if(!dlg.open)reset();});
+   dlg.addEventListener('cancel',e=>{if(session?.saving)e.preventDefault();});
+   const close=()=>{if(dlg.open)dlg.close();reset();};
+   function open(a,d){
+    if(dlg.open)return;
+    const list=options(d),prev=a.profile||{};
+    const s=session={id:a.id,source:null,loading:0,saving:false,photo:safePhoto(prev.foto),selected:eligible(d,prev.titulo)?prev.titulo||'':'',x:0,y:0};
+    const item=t=>`<button type="button" class="choice" data-title="${t.id}" ${t.ready?'':'disabled'}><span class="pickIcon">${t.art?img(t.art):'—'}</span><span><b>${t.title}</b>${t.rule?'<small>'+escapeHTML(t.rule)+'</small>':''}</span>${t.ready?'<i aria-hidden="true"></i>':lock}</button>`;
+    dlg.innerHTML=`<div class="editTop"><h2 id="customTitle">${editLabel}</h2><button type="button" class="xEdit" aria-label="${local('Cerrar','Close','关闭')}">×</button></div>
+   <div class="customGrid"><section class="portraitSide"><div class="portraitShow">
+    <div class="portraitFrame"><div class="preview"></div><canvas width="224" height="224" tabindex="0" aria-label="${adjust}" hidden></canvas></div>
+    <h3>${escapeHTML(a.display)}</h3><div id="wearing"></div>
+   </div><div class="cropTools" hidden><label>${local('Zoom','Zoom','缩放')} <input type="range" min="1" max="3" step="0.02" value="1"></label><small>${adjust}</small></div>
+   <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+   <div class="photoActions"><button type="button" class="pickPhoto">${camera} ${selectPhoto}</button><button type="button" class="clearPhoto">${removePhoto}</button></div>
+   <small class="format">JPG · PNG · WebP · 12 MB</small><small class="sharing">${privacy}</small><small class="secretWarning" hidden>${secretWarning}</small>
+   </section><section class="titleSide"><div class="spread"><h3>${titleLabel}</h3><small>${local('Disponibles','Available','可用')} · ${list.filter(t=>t.ready&&t.id).length}</small></div>
+     <div class="choices">${list.map(item).join('')}</div></section></div>
+   <div class="editFoot"><span role="status"></span><button type="button" class="saveUser">${saveText}</button></div>`;
+    const file=q('[type=file]'),zoom=q('[type=range]'),canvas=q('canvas'),ctx=canvas.getContext('2d'),saveButton=q('.saveUser');
+    const status=txt=>q('[role=status]').textContent=txt;
+    const select=id=>{
+     s.selected=id;
+     for(const el of dlg.querySelectorAll('[data-title]'))el.setAttribute('aria-pressed',String(el.dataset.title===id));
+     q('#wearing').textContent=profileTitle(id)||none;
+     q('.secretWarning').hidden=!list.find(t=>t.id===id)?.hidden;
+    };
+    const draw=()=>{
+     const src=s.source,n=canvas.width;
+     canvas.hidden=q('.cropTools').hidden=!src;
+     q('.preview').hidden=!!src;
+     q('.clearPhoto').hidden=!src&&!s.photo;
+     if(!src){q('.preview').innerHTML=face(s.photo,a.display);return}
+     const scale=+zoom.value*n/Math.min(src.width,src.height),w=src.width*scale,h=src.height*scale;
+     s.x=Math.max((n-w)/2,Math.min((w-n)/2,s.x));
+     s.y=Math.max((n-h)/2,Math.min((h-n)/2,s.y));
+     ctx.fillStyle='#1d2730';ctx.fillRect(0,0,n,n);ctx.imageSmoothingQuality='high';
+     // Descartar también las esquinas que quedan fuera del marco de vista previa.
+     ctx.save();ctx.beginPath();ctx.arc(n/2,n/2,n/2,0,Math.PI*2);ctx.clip();
+     ctx.drawImage(src,(n-w)/2+s.x,(n-h)/2+s.y,w,h);
+     ctx.restore();
+    };
+    const busy=pending=>{saveButton.disabled=pending;q('.clearPhoto').disabled=pending;};
+    file.onchange=async()=>{
+     const f=file.files[0];file.value='';if(!f)return;
+     const task=++s.loading;
+     status('');busy(false);
+     if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>12*1024*1024){status(invalid);return}
+     busy(true);
+     try{
+      const pic=await createImageBitmap(f,{imageOrientation:'from-image'});
+      if(session!==s||s.loading!==task){pic.close();return}
+      s.source?.close();s.source=pic;s.x=s.y=0;zoom.value=1;draw();
+     }catch{if(session===s&&task===s.loading)status(moveError);}
+     finally{if(session===s&&task===s.loading)busy(false);}
+    };
+    zoom.oninput=draw;
+    let drag=null;
+    canvas.onpointerdown=e=>{
+     canvas.setPointerCapture(e.pointerId);
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    };
+    canvas.onpointermove=e=>{
+     if(drag?.id!==e.pointerId)return;
+     const k=canvas.width/canvas.clientWidth;
+     s.x+=k*(e.clientX-drag.x);s.y+=k*(e.clientY-drag.y);
+     drag.x=e.clientX;drag.y=e.clientY;draw();
+    };
+    canvas.onlostpointercapture=()=>{drag=null;};
+    canvas.onkeydown=e=>{
+     const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+     if(dir){e.preventDefault();s.x+=4*dir[0];s.y+=4*dir[1];draw();}
+    };
+    q('.xEdit').onclick=()=>{if(!s.saving)close();};
+    q('.pickPhoto').onclick=()=>file.click();
+    q('.clearPhoto').onclick=()=>{s.source?.close();s.source=null;s.photo='';status('');draw();};
+    q('.choices').onclick=e=>{
+     const button=e.target.closest('button');
+     if(button&&!button.disabled&&!s.saving)select(button.dataset.title);
+    };
+    saveButton.onclick=async()=>{
+     if(s.saving)return;
+     let photo=s.photo;
+     if(s.source){
+      photo='';
+      for(const quality of [.9,.8,.65,.48,.32]){
+       photo=safePhoto(canvas.toDataURL('image/webp',quality))||safePhoto(canvas.toDataURL('image/jpeg',quality));
+       if(photo)break;
+      }
+      if(!photo){status(moveError);return}
+     }
+     busy(true);s.saving=true;q('.customGrid').inert=true;
+     status(local('Guardando…','Saving…','正在保存…'));
+     try{
+      await save(a,s.selected,photo,prev);
+      if(session===s)close();
+     }catch(e){
+      if(session!==s)return;
+      status(e.userMessage||local('No se pudo guardar. Revisá la conexión y volvé a intentar.','Could not save. Check your connection and try again.','保存失败，请检查网络后重试。'));
+      s.saving=false;q('.customGrid').inert=false;busy(false);
+     }
+    };
+    select(s.selected);draw();dlg.showModal();dlg.scrollTop=0;document.body.classList.add('profile-open');
+   }
+   return {open,close};
+  }
+
+  const normalized = value => value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_').replace(/[^a-z0-9_-]/g,'');
+  const roundId = cfg => cfg.reset_token || 'inicial';
 
   // Coordenadas porcentuales sobre el retrato 4:5 encuadrado desde arriba.
   const clues = {
@@ -3532,23 +3416,6 @@
   ];
   const fullyRevealed = play => Boolean(play.acertado) || glassIsClean(play.pistas || 0);
 
-  // Las frases dependen de la ronda y del momento del juego, nunca del personaje.
-  const lines = {
-    start:[tr("¿Te animás a romper el hielo con la lengua?"), tr("Ese vidrio pide un lengüetazo. ¿Quién se atreve?"), tr("Acercate un poquito. El primer movimiento es tuyo.")],
-    waiting:[tr("¿Te quedaste con ganas de seguir lamiendo a este macho? Mañana te espera acá."), tr("Guardate esas ganas para mañana. Él sabe esperarte."), tr("Por hoy lo dejaste con la intriga. Mañana tienen otra cita.")],
-    ready:[tr("Todavía te queda lengua para otra pasada. ¿Seguís o te la jugás?"), tr("Ese vidrio aguanta otra pasada. ¿Y vos?"), tr("Te guardaste un lengüetazo. Qué lindo momento para usarlo.")],
-    finalists:[tr("Quedan tres. Si te quedaste con ganas, mañana podés limpiar más."), tr("Podés decir su nombre hoy o seguir lamiendo mañana."), tr("Llegaste a los tres finalistas. Mañana ese vidrio vuelve a ser tuyo.")],
-    final:[tr("Ya quedó impecable. Ahora decime su nombre."), tr("A esta altura ya hay confianza. ¿Cómo se llama?"), tr("Lo tenés frente a vos. ¿Te animás a decir su nombre?")],
-    missed:[tr("Ese nombre no era. Mañana tenés revancha, si te animás."), tr("Te hiciste desear. Volvé mañana a probar con otro nombre."), tr("Hoy te dejó con la duda. Mañana podés volver a jugártela.")],
-    solved:[tr("Lo tenías en la punta de la lengua."), tr("Con que ya se conocían… Bien jugado."), tr("Te acordaste de su nombre. Eso suma puntos.")]
-  };
-  function shadowVoice(token, passes, balance, solved=false, missed=false) {
-    const mood=solved?'solved':missed?'missed':glassIsClean(passes)?'final':passes===openingPasses && !balance?'finalists':passes===0 && balance?'start':balance?'ready':'waiting';
-    let seed=passes;
-    for(const ch of String(token)) seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
-    return lines[mood][seed%lines[mood].length];
-  }
-
   function reserveLimit(config) {
     const limit=config?.sombra_max_lenguetazos;
     return Number.isSafeInteger(limit) && limit>0 ? limit : 1;
@@ -3587,11 +3454,11 @@
     return saved?.dia===next.dia && saved.saldo===next.saldo && saved.gasto===next.gasto;
   }
 
-  const names = Object.keys(clues).sort();
+  const names$1 = Object.keys(clues).sort();
   // Las rondas anteriores conservan su respuesta y sus sospechosos originales.
   const additions = new Set(['Code XY','Crimson Moon Code B','Delacroy','Warmaster Hakui']);
-  const previousNames = names.filter(name => !additions.has(name));
-  const catalogFor = cfg => cfg?.sombra?.catalogo === 81 ? names : previousNames;
+  const previousNames = names$1.filter(name => !additions.has(name));
+  const catalogFor = cfg => cfg?.sombra?.catalogo === 81 ? names$1 : previousNames;
   const dayFormat = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'});
   const clanDay = time => dayFormat.format(time);
 
@@ -3603,14 +3470,14 @@
   function subject(cfg) {
     const token = String(roundId(cfg));
     const saved = cfg.sombra;
-    if (saved?.ronda === token && names.includes(saved.nombre)) return saved.nombre;
+    if (saved?.ronda === token && names$1.includes(saved.nombre)) return saved.nombre;
     const candidates = previousNames.filter(name => name !== saved?.nombre);
     return candidates[hash(token) % candidates.length];
   }
 
   // Parte de los señuelos comparte detalles descritos en los retratos.
   const stopWords = new Set('sobre entre debajo junto borde bordes tono tonos clara claro oscuro oscura con una bajo para hacia alrededor color'.split(' '));
-  const traits = new Map(names.map(n=>[n,new Set(clues[n].flatMap(clue =>
+  const traits = new Map(names$1.map(n=>[n,new Set(clues[n].flatMap(clue =>
     clue[2].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z]+/).filter(w=>w.length>3 && !stopWords.has(w))))]));
   function editionOf(cfg) {
     return cfg?.sombra?.edicion === 2 && cfg.sombra.ronda === String(roundId(cfg)) ? 2 : 1;
@@ -3619,7 +3486,7 @@
   function finalistAt(play,edition) {
     return edition===2 && (play.finalistasDesde===3 || (!play.finalistasDesde && play.pistas>=3)) ? 3 : openingPasses;
   }
-  function suspects(token, answer, edition=2, revealed=0, threshold=openingPasses, catalog=names) {
+  function suspects(token, answer, edition=2, revealed=0, threshold=openingPasses, catalog=names$1) {
     const all = catalog.filter(n=>n!==answer).map(name=>({
       name, order:hash(token+'|'+name),
       matches:[...traits.get(name)].filter(t=>traits.get(answer).has(t)).length
@@ -3644,7 +3511,7 @@
   function personalCase(state, token) {
     return state?.ronda === token ? state : {ronda:token,pistas:0,fallos:0,acertado:false,descartados:{},extras:0};
   }
-  function act(state, token, answer, day, action, selection, edition=2, limit=1, catalog=names, amount=1) {
+  function act(state, token, answer, day, action, selection, edition=2, limit=1, catalog=names$1, amount=1) {
     const play = personalCase(state,token);
     if (play.acertado && action!=='lick') throw Error(tr("Ya resolviste este misterio."));
     const reserve=dailyReserve(state,day,limit,amount);
@@ -3671,6 +3538,1228 @@
       return {...next,acertado:true,certificacion:creditRound(next,token)};
     }
     return {...next,fallos:play.fallos+1,ultimoFallo:day,descartados:{...play.descartados,[identity]:true}};
+  }
+
+  // Núcleo de actividad. Todas las escrituras de este módulo se preparan dentro
+
+  // Premios de cierre: h = Oráculo, s = Triple visión, g = Voto ganador, r = Rescatista.
+  const rates={v:15,p:10,m:5,d:10,f:10,h:10,s:15,g:10,r:10,c:20,doble:5,rng:10};
+  const oneTime={clarividencia:30,'miembro-ejemplar':30,'lealtad-absoluta':75,'veterano-axn':30,dinastia:100,
+    'primera-vista':30,'good-boy':35,elegido:40,'no-correspondido':20};
+  const visionSize=3;
+  const levels=[1,2,4,6,8,10];
+  const perSeason=8;
+  const points$1=n=>levels.reduce((total,rate,i)=>total+rate*Math.max(0,Math.min(n-5*i,i===5?Infinity:5)),0);
+  const nextRate=n=>levels[Math.min(5,Math.floor(n/5))];
+  const count=n=>Number.isSafeInteger(n)&&n>0?n:0;
+  const bestStreak=stats=>Math.max(count(stats?.streak_maximo),count(stats?.streak_actual));
+  // El récord antiguo certifica una cantidad mínima. Puede solaparse con las medallas guardadas.
+  const visionMedals=(stored,stats)=>Math.max(count(stored),Math.floor(bestStreak(stats)/visionSize));
+  const score=row=>Object.entries(rates).reduce((sum,[key,rate])=>sum+count(row?.[key])*rate,0);
+  const bookKey=token=>'r_'+encodeURIComponent(String(token)).replaceAll('.','%2E');
+  const read=async(db,path)=>(await get(ref(db,path))).val();
+  const current=id=>'actividad/actual/'+id;
+  const personal=id=>'actividad/personal/'+id+'/';
+  const sequence='actividad/secuencia';
+  const dayGap=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
+
+  // Los hitos se calculan con el historial confirmado. Reabrir un cierre también corrige estos totales.
+  function milestones(personal,stats,seasons){
+    const days=count(personal.asistencia?.record);
+    const played=seasons.reduce((n,s)=>n+s.played,0);
+    const cups=seasons.filter(s=>s.won).length;
+    return {clarividencia:bestStreak(stats),'miembro-ejemplar':days,'lealtad-absoluta':days,'veterano-axn':played,dinastia:cups};
+  }
+  const goals={clarividencia:6,'miembro-ejemplar':30,'lealtad-absoluta':100,'veterano-axn':25,dinastia:3};
+
+  function attendance(old,today){
+    if(old?.dia>=today)return null;
+    const actual=dayGap(today,old?.dia)===1?count(old.actual)+1:1;
+    return {dia:today,actual,record:Math.max(actual,count(old?.record))};
+  }
+  function activeDays(old,today){
+    return old && dayGap(today,old.dia)<=1 ? count(old.actual):0;
+  }
+  // Cuenta un día una sola vez. Las rondas cerradas permiten conservar la serie
+  // con una visita, pero siete visitas sin ninguna jornada activa no dan el logro.
+  function completedDay(old,today,active){
+    // La ronda puede abrirse después de una visita sin actividades ese mismo día.
+    if(old?.dia===today&&active&&old.activa!==today)return {...old,activa:today};
+    if(old?.dia>=today)return null;
+    const consecutive=dayGap(today,old?.dia)===1;
+    const total=consecutive?count(old.total)+1:1;
+    const last=active?today:consecutive?old.activa||'':'';
+    return {dia:today,total,activa:last};
+  }
+  async function dailyChallenge(db,edits,id,row,cfg,today,active){
+    const code=bookKey(roundId(cfg)),base=personal(id);
+    if(active){
+      if(!row.p||(!row.d&&row.juegoDia!==today))return;
+      // Un rescate transferido en un reinicio parcial ya ocupa el voto.
+      if(!row.v&&!await read(db,'rescatadores/'+id))return;
+    }
+    const [old,earned]=await Promise.all([read(db,base+'jornadas'),read(db,base+'goodBoy')]);
+    if(earned)return;
+    const next=completedDay(old,today,active);
+    if(!next)return;
+    edits[base+'jornadas']=next;
+    if(active&&row.v&&row.baseDias===undefined)edits[current(id)]={...row,baseDias:old||false};
+    if(next.total>=7&&next.activa&&dayGap(today,next.activa)<7)edits[base+'goodBoy']=code;
+  }
+  async function markVisit(db,id,today,time=Date.now()){
+    const path=personal(id)+'asistencia';
+    const [hasPin,old,cfg,existing]=await Promise.all([read(db,'usuarios/'+id+'/pin_hash'),read(db,path),read(db,'config'),read(db,current(id))]);
+    const next=hasPin&&attendance(old,today);
+    if(!next||!cfg||cfg.mantenimiento)return null;
+    const edits={[path]:next};
+    const row=existing?.t===String(roundId(cfg))?existing:{};
+    await dailyChallenge(db,edits,id,row,cfg,today,!shadowClosed(cfg,time));
+    return edits;
+  }
+  const bump=(edits,user,key,n=1)=>{edits[personal(user)+key]=increment(n);};
+  async function serial(db,edits){
+    edits[sequence]=count(edits[sequence]??await read(db,sequence))+1;
+    return edits[sequence];
+  }
+  // Un registro por jugador y ronda. No se guardan aquí elecciones ni respuestas.
+  async function stage(db,edits,id,name,token,keys,cfg,day){
+    const path=current(id);
+    const old=await read(db,path);
+    const row=String(old?.t)===String(token)?{...old}:{t:String(token),nombre:name||id};
+    let changed=false;
+    for(const k of keys){
+      if(!k||row[k])continue;
+      row[k]=1;
+      if(['v','p','m','d'].includes(k))bump(edits,id,k);
+      changed=true;
+    }
+    if(keys.includes('m')&&day&&row.juegoDia!==day){
+      row.juegoDia=day;
+      edits[path]=row;
+    }
+    if(changed){
+      row.orden=await serial(db,edits);
+      if(keys.includes('v'))row.antesVoto=old?.t===String(token)?old.orden||0:0;
+      if(!keys.includes('v')||keys.includes('p'))row.otraAccion=row.orden;
+      edits[path]=row;
+    }
+    if(cfg&&day){
+      if(row.v&&row.d&&(keys.includes('v')||keys.includes('d'))){
+        const vote=edits['votantes/'+id]||await read(db,'votantes/'+id);
+        const key=personal(id)+'flechazo';
+        if((vote?.personaje??vote)===subject(cfg)&&!await read(db,key))edits[key]=bookKey(token);
+      }
+      await dailyChallenge(db,edits,id,row,cfg,day,true);
+    }
+    return edits;
+  }
+  function stageMystery(db,edits,id,account,token,next,cfg,day){
+    const cert=state=>Math.floor(certificateTotal(state)/certificateSize);
+    const old=account.sombra;
+    const play=String(old?.ronda)===String(token)?old:null;
+    // No volver a puntuar un misterio ya completado con una edición anterior.
+    if(play?.acertado)return edits;
+    return stage(db,edits,id,account.nombreOriginal,token,['m',next.acertado&&'d',cert(next)>cert(old)&&'c'],cfg,day);
+  }
+  async function finishActivity(db,edits,token,winner,method,date){
+    const code=bookKey(token), path='actividad/historial/'+code;
+    const [exists,pending,prior,choices,rescues]=await Promise.all([read(db,path),read(db,'actividad/actual'),read(db,'actividad/cierres'),
+      read(db,'votantes'),method==='rescate'?read(db,'rescatadores'):null]);
+    if(exists)return;
+    const entries=new Map();
+    for(const [id,row] of Object.entries(pending||{})){
+      if(String(row?.t)===String(token))entries.set(id,{...row});
+    }
+    // El último rescate puede cerrar la votación en la misma escritura.
+    const supports=new Map(Object.entries(rescues||{}));
+    for(const [p,value] of Object.entries(edits)){
+      if(p.startsWith('actividad/actual/'))entries.set(p.split('/')[2],{...value});
+      if(p.startsWith('rescatadores/'))supports.set(p.split('/')[1],value);
+    }
+    const bonuses=new Map();
+    function reward(id,name,key){
+      if(!entries.has(id))entries.set(id,{nombre:name||id});
+      const row=entries.get(id);
+      row[key]=1;
+      if(!bonuses.has(id))bonuses.set(id,{});
+      bonuses.get(id)[key]=true;
+      if(key!=='h'&&key!=='s')bump(edits,id,key);
+    }
+    for(const [p,pred] of Object.entries(edits)){
+      if(!p.startsWith('predicciones/')||!pred?.acertada)continue;
+      const id=p.split('/')[1];
+      reward(id,pred.nombreOriginal,'h');
+      if((count(pred.rachaAntes)+1)%visionSize===0){
+        const path=personal(id)+'s';
+        const prior=visionMedals(await read(db,path),{streak_maximo:pred.maxAntes,streak_actual:pred.rachaAntes});
+        reward(id,pred.nombreOriginal,'s');
+        edits[path]=prior+1;
+      }
+    }
+    // El voto normal y la predicción son independientes. En un empate cuenta el resultado de los dados.
+    if(method==='votos'||method==='rng'){
+      for(const [id,vote] of Object.entries(choices||{})){
+        if((vote?.personaje??vote)!==winner)continue;
+        reward(id,vote.nombreOriginal,'g');
+        if(entries.get(id).h)reward(id,vote.nombreOriginal,'doble');
+        if(method==='rng')reward(id,vote.nombreOriginal,'rng');
+      }
+    }
+    for(const [id,support] of supports){
+      if((support?.personaje??support)!==winner||support?.paGanado)continue;
+      reward(id,support?.nombreOriginal,'r');
+      if(typeof support==='object')edits['rescatadores/'+id]={...support,paGanado:code};
+      else edits['rescatadores/'+id]={personaje:winner,nombreOriginal:id,paGanado:code};
+    }
+    // En un mismo cierre, los bonos mantienen el orden de participación.
+    if(bonuses.size){
+      let order=count(edits[sequence]??await read(db,sequence));
+      for(const id of [...bonuses.keys()].sort((a,b)=>count(entries.get(a).orden)-count(entries.get(b).orden)||a.localeCompare(b))){
+        entries.get(id).orden=++order;
+      }
+      edits[sequence]=order;
+    }
+    // Las crónicas cuentan predicciones, aciertos y misterios sin guardar las elecciones.
+    const jugadores=Object.fromEntries([...entries].filter(([,r])=>score(r)>0).map(([id,r])=>[id,{
+      nombre:r.nombre||id,pa:score(r),orden:r.orden||0,p:r.p||r.h?1:0,h:r.h?1:0,d:r.d?1:0
+    }]));
+    if(!Object.keys(jugadores).length)return;
+    // Estos premios son personales. El historial de temporada solo recibe PA y orden.
+    await Promise.all(Object.entries(choices||{}).map(async([id,vote])=>{
+      const choice=vote?.personaje??vote;
+      if(typeof choice!=='string'||!choice)return;
+      const base=personal(id),row=entries.get(id);
+      const profile=await read(db,base.slice(0,-1))||{};
+      const b=bonuses.get(id)||{};
+      if(row?.f&&row.d&&b.doble&&!profile.elegido){
+        edits[base+'elegido']=code;
+        b.elegido=true;
+      }
+      if(!profile.desamor){
+        const key='k_'+normalized(choice),anterior=count(profile.intentos?.[key]);
+        const next=choice===winner?0:anterior+1;
+        if(next!==anterior){
+          edits[base+'intentos/'+key]=next||null;
+          b.intento={key,anterior};
+          if(next>=5){
+            edits[base+'desamor']=code;
+            b.desamor=true;
+          }
+        }
+      }
+      if(Object.keys(b).length)bonuses.set(id,b);
+    }));
+    const n=count(prior)+1;
+    edits[path]={n,fecha:date,jugadores,version:2};
+    edits['actividad/cierres']=n;
+    edits['actividad/premios']={ronda:code,usuarios:Object.fromEntries(bonuses)};
+  }
+
+  function standings(rounds){
+    const byUser=new Map();
+    for(const r of rounds){
+      for(const [id,player] of Object.entries(r.jugadores||{})){
+        if(!count(player?.pa))continue;
+        const item=byUser.get(id)||{id,points:0,played:0};
+        item.name=String(player.nombre||id);item.points+=player.pa;item.played++;
+        item.lastRound=r.n;item.order=count(player.orden);
+        byUser.set(id,item);
+      }
+    }
+    return [...byUser.values()].sort((a,b)=>b.points-a.points||b.played-a.played||a.lastRound-b.lastRound||a.order-b.order||a.id.localeCompare(b.id));
+  }
+  function seasonList(history,token,open,user,pending){
+    const rows=Object.entries(history||{}).filter(([,r])=>count(r.n)).sort(([,a],[,b])=>a.n-b.n);
+    const parts=[];
+    for(let j=0;j<rows.length;j+=perSeason)parts.push(rows.slice(j,j+perSeason).map(([key,r])=>({...r,key})));
+    const finalized=Object.hasOwn(history||{},bookKey(token));
+    if((open&&!finalized)&&rows.length%perSeason===0)parts.push([]);
+    return parts.map((rounds,i)=>{
+      const board=standings(rounds),place=board.findIndex(x=>x.id===user)+1;
+      const me=board[place-1],closed=rounds.length===perSeason;
+      const provisional=!closed&&!finalized&&pending?.t===String(token)?score(pending):0;
+      return {id:i+1,board,place,closed,rounds,won:closed&&place===1,played:me?.played||0,confirmed:me?.points||0,provisional,
+        points:rounds.map(r=>count(r.jugadores?.[user]?.pa))};
+    }).reverse();
+  }
+
+  const roster = ['Akaoni Atsushi', 'Aldun', 'Baade', 'Baiel', 'Beernox', 'Byun Woogyu', 'Capt Locke', 'Choi Yuhee', 'Choi Yuhyun', 'Code B', 'Code K', 'Croc Nile', 'Dallawan', 'Damian', 'Fogue', 'Gandope', 'Guala', 'Hakui', 'Jeffery', 'Ju Chenhan', 'Kagekuni', 'Kantos', 'Khafka', 'Kumoyama', 'Kyrian', 'Leo von Narcis', 'Meng', 'Mikeroo', 'Model AZ', 'Muwatakha', 'Orem', 'Owlbert', 'Paddy', 'Paul the Bear', 'Racles', 'Shibahiko', 'Spunk', 'Sylas', 'Tayangsuyi', 'Thug Ed', 'Tyrantino', 'Ya Namhyun', 'Yan Jiming', 'Yorick', 'Yugo'];
+  const val = async (db, path) => (await get(ref(db,path))).val();
+  const inCd = (cd, time) => cd?.activo && cd.hasta > time;
+  const closed$1 = (cfg,time) => cfg.ganador_final || cfg.ganador_rescate || (cfg.fin_votacion > 0 && cfg.fin_votacion <= time);
+  const sum = values => Object.values(values).reduce((n,x) => n + Number(x || 0),0);
+  let offset = 0, connected$2 = false;
+  const now = () => Date.now() + offset;
+  function watchTime(db) { onValue(ref(db,'.info/connected'), s => { connected$2 = s.val() === true; }); return onValue(ref(db,'.info/serverTimeOffset'), snap => { offset = snap.val() || 0; }); }
+
+  // Orden de llegada compartido entre pestañas y dispositivos. Cada conexión sólo
+  // retira su propio turno si se desconecta, incluso mientras espera al anterior.
+  // El SDK cancela transacciones locales superpuestas cuando otro update toca la cola.
+  let localTurn = Promise.resolve();
+  function roundWrite(db, prepare) {
+    const result = localTurn.then(() => takeTurn(db,prepare));
+    localTurn = result.catch(() => {});
+    return result;
+  }
+  async function takeTurn(db, prepare) {
+    if (!navigator.onLine || !connected$2) throw Error(tr("Sin conexión con la ronda. Volvé a intentar."));
+    const queue = ref(db,'turnos_ronda');
+    const entry = push(queue);
+    const key = entry.key;
+    const disconnect = onDisconnect(entry);
+    const cleanups = [];
+    let committed = false;
+    let lost = false;
+    try {
+      await disconnect.remove();
+      const turn = await runTransaction(queue, current => {
+        if (!connected$2) return;
+        const order = Object.values(current || {});
+        return {...current,[key]:Math.max(0,...order) + 1};
+      }, {applyLocally:false});
+      if (!turn.committed) throw Error(tr("Se interrumpió la conexión al solicitar turno."));
+      await new Promise((resolve,reject) => {
+        const timer = setTimeout(() => reject(Error(tr("La ronda está ocupada. Volvé a intentar."))),15000);
+        cleanups.push(() => clearTimeout(timer));
+        cleanups.push(onValue(ref(db,'.info/connected'), s => {
+          if (!s.val()) { lost = true; reject(Error(tr("Se interrumpió la conexión."))); }
+        },reject));
+        cleanups.push(onValue(queue, s => {
+          const positions = s.val() || {};
+          if (Object.hasOwn(positions,key) && positions[key] === Math.min(...Object.values(positions))) resolve();
+        },reject));
+      });
+      const changes = await prepare();
+      if (!changes) return false;
+      if (lost || !navigator.onLine) throw Error(tr("Se interrumpió la conexión. Revisá el estado de la ronda."));
+      await update(ref(db), {...changes,['turnos_ronda/'+key]:null});
+      committed = true;
+      return true;
+    } finally {
+      cleanups.forEach(stop => stop());
+      if (!committed) await remove(entry).catch(() => {});
+      await disconnect.cancel().catch(() => {});
+    }
+  }
+
+  function audit(db, tipo, subtipo, mensaje, detalles={}) {
+    return {['logs/'+push(ref(db,'logs')).key]:{tipo,subtipo,mensaje,detalles,fecha:now()}};
+  }
+
+  function rollTie(names, random=Math.random) {
+    const rondas = [];
+    let candidates = [...names];
+    while (candidates.length > 1) {
+      const tiradas = Object.fromEntries(candidates.map(name => [name,1+Math.floor(random()*6)]));
+      rondas.push({ronda:rondas.length+1,candidatos:candidates,tiradas});
+      const high = Math.max(...Object.values(tiradas));
+      candidates = candidates.filter(name => tiradas[name] === high);
+    }
+    return {rondas,ganador:candidates[0],empate:names,fecha:now(),totalRondas:rondas.length};
+  }
+
+  async function finish(db,cfg,nombre,metodo,votos,rescates,existing=false,extra={}) {
+    const token = roundId(cfg);
+    const date = now();
+    const changes = {...extra,'config/predicciones_resueltas_token':token};
+    if (!existing) {
+      changes['config/'+(metodo === 'rescate' ? 'ganador_rescate' : 'ganador_final')] = nombre;
+      changes['config/ganador_metodo'] = metodo;
+      changes['config/fin_votacion'] = cfg.fin_votacion > 0 && cfg.fin_votacion <= date ? cfg.fin_votacion : date;
+      changes['config/rng_trigger_at'] = 0;
+      if (cfg.auto_cd_activo) changes['cooldowns/'+nombre] = {activo:true,desde:date,hasta:date+(cfg.cd_dias || 60)*86400000,motivo:'Auto-CD al ganar por '+metodo};
+    }
+    const hist = 'historial/'+token+'_'+nombre;
+    if (!(await val(db,hist))) changes[hist] = {ganador:nombre,metodo,fecha:date,votos:votos[nombre] || 0,votosFinales:votos,rescatesFinales:rescates,totalMiembros:cfg.total_miembros || 41,participantes:sum(votos)+sum(rescates)};
+    const predictions = await val(db,'predicciones') || {};
+    // El rescate que alcanza el umbral puede traer una predicción en esta misma operación.
+    for(const [path,pred] of Object.entries(extra)){
+      if(path.startsWith('predicciones/'))predictions[path.split('/')[1]]=pred;
+    }
+    for (const [user,p] of Object.entries(predictions)) {
+      if (p.resetToken !== token || p.resuelta) continue;
+      const stats = await val(db,'stats_usuarios/'+user) || {};
+      const right = p.personaje === nombre;
+      const streak = right ? count(stats.streak_actual)+1 : 0;
+      const previousBest=bestStreak(stats);
+      changes['predicciones/'+user] = {...p,resuelta:true,acertada:right,rachaAntes:count(stats.streak_actual),maxAntes:previousBest};
+      changes['stats_usuarios/'+user+'/streak_actual'] = streak;
+      changes['stats_usuarios/'+user+'/streak_maximo'] = Math.max(streak,previousBest);
+      if (right) changes['stats_usuarios/'+user+'/predicciones_acertadas'] = increment(1);
+    }
+    if(!existing) await finishActivity(db,changes,token,nombre,metodo,date);
+    return {...changes,...audit(db,metodo === 'rng' ? 'rng':'admin','resultado','Ganador por '+metodo+': '+nombre,{ganador:nombre,metodo,resetToken:token})};
+  }
+
+  async function participate(db, kind, name, user, display, voterId, token, withOracle=false) {
+    if (!roster.includes(name) || !user || !['voto','rescate','prediccion'].includes(kind)) throw Error(tr("Elección inválida."));
+    await roundWrite(db,async () => {
+      const [cfg,account,normal,rescue,cd] = await Promise.all(['config','usuarios/'+user,'votantes/'+user,'rescatadores/'+user,'cooldowns/'+name].map(p=>val(db,p)));
+      if (!cfg || roundId(cfg) !== token || closed$1(cfg,now()) || cfg.mantenimiento) throw Error(tr("La ronda cambió o ya está cerrada."));
+      if (!account?.pin_hash) throw Error(tr("Ingresá con tu nombre y PIN."));
+      const record = {personaje:name,nombreOriginal:display,fecha:now(),voterId};
+      const logFor = action=>audit(db,action==='prediccion'?'admin':action,action,display+' · '+action+' · '+name,{username:user,personaje:name});
+      const changes={};
+      if (kind === 'prediccion'||withOracle) {
+        const prev = await val(db,'predicciones/'+user);
+        if (prev?.resetToken===token&&kind!=='prediccion') throw Error(local(
+          'Ya tenés una predicción. Confirmá de nuevo solo tu voto.',
+          'You already have a prediction. Confirm your vote again on its own.',
+          '你已提交预测，请重新确认本次投票。'));
+        if (prev?.resetToken === token) throw Error(tr("Ya registraste una predicción en esta ronda."));
+        Object.assign(changes,logFor('prediccion'));
+        changes['predicciones/'+user]={...record,resetToken:token};
+        changes['stats_usuarios/'+user+'/predicciones_totales']=increment(1);
+        if(kind==='prediccion')return stage(db,changes,user,account.nombreOriginal,token,['p'],cfg,clanDay(record.fecha));
+      }
+      if (normal || rescue) throw Error(tr("Ya usaste tu voto en esta ronda."));
+      const saving = kind === 'rescate';
+      if (Boolean(inCd(cd,now())) !== saving) throw Error(tr("El estado del campeón cambió. Revisá la sala de rescate."));
+      Object.assign(changes,logFor(kind));
+      changes[(saving?'rescatadores/':'votantes/')+user]=record;
+      changes[(saving?'rescates/':'votos/')+name]=increment(1);
+      if (!saving && cfg.primer_votante?.resetToken !== token) {
+        changes['config/primer_votante'] = {username:user,usernameOriginal:display,fecha:now(),resetToken:token};
+        changes['stats_usuarios/'+user+'/primer_voto_ronda'] = increment(1);
+      }
+      await stage(db,changes,user,account.nombreOriginal,token,['v',withOracle&&'p',changes['config/primer_votante']&&'f'],cfg,clanDay(record.fecha));
+      if (saving) {
+        changes['stats_usuarios/'+user+'/rescates_emitidos'] = increment(1);
+        const rescates = await val(db,'rescates') || {};
+        rescates[name] = (rescates[name] || 0)+1;
+        if (rescates[name] >= Math.ceil((cfg.total_miembros || 41)/2)) return finish(db,cfg,name,'rescate',await val(db,'votos') || {},rescates,false,changes);
+      }
+      return changes;
+    });
+  }
+
+  function settle(db, mode, expected) {
+    return roundWrite(db,async () => {
+      const cfg = await val(db,'config') || {};
+      const time = now();
+      if (roundId(cfg) !== expected || (mode !== 'close' && !closed$1(cfg,time))) return;
+      const winner = cfg.ganador_rescate || cfg.ganador_final;
+      if (winner && cfg.predicciones_resueltas_token === expected && await val(db,'historial/'+expected+'_'+winner)) return;
+      const [votes,cd,rescues] = await Promise.all(['votos','cooldowns','rescates'].map(async p=>await val(db,p) || {}));
+      if (winner) return finish(db,cfg,winner,cfg.ganador_rescate ? 'rescate':cfg.ganador_metodo || 'votos',votes,rescues,true);
+      const ranked = roster.filter(n => votes[n] > 0 && !inCd(cd[n],time)).sort((a,b)=>votes[b]-votes[a]);
+      const tied = ranked.filter(n=>votes[n] === votes[ranked[0]]);
+      if (!tied.length) return mode === 'close' ? {'config/fin_votacion':time,...audit(db,'admin','cerrar_votacion','Ronda cerrada sin votos')} : null;
+      if (tied.length === 1) return finish(db,cfg,tied[0],'votos',votes,rescues);
+      if (mode !== 'force' && !cfg.rng_trigger_at) return {'config/fin_votacion':cfg.fin_votacion > 0 && cfg.fin_votacion <= time ? cfg.fin_votacion:time,'config/rng_trigger_at':time+60000,...audit(db,'rng','programado','Desempate programado en un minuto')};
+      if (mode !== 'force' && cfg.rng_trigger_at > time) return;
+      const roll = rollTie(tied);
+      roll.votosMax = votes[tied[0]];
+      return {...await finish(db,cfg,roll.ganador,'rng',votes,rescues),'config/rng_resultado':roll};
+    });
+  }
+
+  const glyphs=[
+  'M0 131Q0 0 134 0H226Q360 0 360 131V469Q360 600 226 600H134Q0 600 0 469Z M129 151V449Q129 485 166 485H194Q231 485 231 449V151Q231 115 194 115H166Q129 115 129 151Z',
+  'M9 103L153 0H267V478H355V600H12V478H125V168L9 240Z',
+  'M4 179V117Q4 0 126 0H236Q355 0 355 117V195Q355 255 303 312L133 477H358V600H0V467Q0 430 40 391L208 217Q224 200 224 173V145Q224 115 193 115H165Q136 115 136 146V179Z',
+  'M3 0H352V112L216 246H243Q355 246 355 360V474Q355 600 228 600H125Q1 600 1 475V418H130V452Q130 484 161 484H194Q225 484 225 453V380Q225 349 193 349H85V243L218 116H3Z',
+  'M131 0H266L112 365H185L215 212H316V365H366V480H316V600H184V480H0V353Z',
+  'M14 0H348V117H135L130 232Q155 192 218 192H245Q357 192 357 316V477Q357 600 232 600H125Q1 600 1 476V413H130V452Q130 484 161 484H194Q226 484 226 452V334Q226 303 195 303H166Q137 303 133 336H4Z',
+  'M1 144Q1 0 132 0H232Q355 0 355 122V162H228V147Q228 114 198 114H164Q132 114 132 149V248Q158 214 209 214H244Q359 214 359 333V475Q359 600 232 600H129Q1 600 1 475Z M132 356V452Q132 485 166 485H194Q228 485 228 452V356Q228 323 194 323H166Q132 323 132 356Z',
+  'M0 0H360V117L176 600H32L225 123H0Z',
+  'M12 120Q12 0 135 0H225Q348 0 348 120V185Q348 262 285 282Q360 302 360 385V478Q360 600 235 600H125Q0 600 0 478V385Q0 302 75 282Q12 262 12 185Z M136 143V196Q136 231 168 231H192Q224 231 224 196V143Q224 110 192 110H168Q136 110 136 143Z M130 370V453Q130 487 164 487H196Q230 487 230 453V370Q230 336 196 336H164Q130 336 130 370Z',
+  'M359 456Q359 600 228 600H128Q5 600 5 478V438H132V453Q132 486 162 486H196Q228 486 228 451V352Q202 386 151 386H116Q1 386 1 267V125Q1 0 128 0H231Q359 0 359 125Z M228 244V148Q228 115 194 115H166Q132 115 132 148V244Q132 277 166 277H194Q228 277 228 244Z'
+  ];
+  function cupNumber(i){
+   if(i>10)return '<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"><text font-family="sans-serif" font-size="125" font-weight="900" stroke="#44124d" stroke-width="14" paint-order="stroke" fill="#ffdc68" text-anchor="end" x="308" y="300">'+Number(i)+'</text></svg>';
+   const shape=i===10?'<path d="M0 88 117 0H217V600H77V179L0 230Z"/><path transform="translate(268 0)" d="'+glyphs[0]+'"/>':'<path d="'+glyphs[i]+'"/>';
+   const layer=(w,c,x=0,y=0,fill=c)=>'<use href="#letters" transform="translate('+x+' '+y+')" stroke-width="'+w+'" stroke="'+c+'" fill="'+fill+'"/>';
+   const bevel=(id,stops,dir='y')=>'<linearGradient id="'+id+'" x2="'+(dir==='x'?1:0)+'" y2="'+(dir==='x'?0:1)+'">'+stops.map(([pos,cl])=>'<stop offset="'+pos+'%" stop-color="#'+cl+'"/>').join('')+'</linearGradient>';
+   return `<svg viewBox="0 0 1254 1254" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ ${bevel('front',[[0,'fffffe'],[25,'fffce0'],[47,'ffe589'],[48,'ffcf49'],[72,'ffac11'],[90,'ffe257'],[100,'fff6ae']])}
+ ${bevel('gold',[[0,'ffed7c'],[14,'fffac6'],[28,'ffb833'],[46,'ffa114'],[62,'ffffc7'],[83,'ffd749'],[100,'fff19b']],'x')}
+ ${bevel('extrude',[[0,'4c1188'],[32,'8a32eb'],[51,'371257'],[83,'9114cc'],[100,'320e69']])}
+ ${bevel('amber',[[0,'b04300'],[21,'ffac00'],[57,'a74401'],[70,'e57700'],[100,'964003']])}
+ <g id="letters">${shape}</g>
+ <path id="star" d="M0 -74Q8 -9 60 0Q9 7 0 76Q-6 7 -60 0Q-7 -8 0 -74Z" stroke-linejoin="round"/>
+ </defs>
+ <g transform="${i===10?'translate(702 575) skewX(-6) scale(.806 .975)':'translate(839 532) skewX(-7) scale(1 1.045)'}" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">
+ ${layer(87,'#21062a',-7,31)}${layer(87,'#260724')}${layer(71,'url(#extrude)',-6,26)}${layer(67,'#411165',-2,11)}
+ ${layer(55,'#4d1055')}${layer(39,'url(#gold)')}${layer(27,'url(#amber)',0,5)}${layer(9,'#fffee0',0,-1,'url(#front)')}
+ </g>
+ <g fill="#fff" stroke="#ffd944"><use href="#star" transform="translate(${i===1?1084:i===10?1050:1098} ${i===10?561:520}) rotate(9)" stroke-width="5"/></g>
+ </svg>`
+  }
+
+  // Nombres de https://sectionhunk.moe/char enlazados por ID con sus catálogos en, cn y tw.
+  // La tercera columna, si difiere, es un alias de búsqueda en chino tradicional.
+  // Los votos, el historial y las respuestas del misterio conservan la clave original.
+  const names = [
+    ["Akaoni Atsushi", "赤鬼淳史"],
+    ["Aldun", "阿尔顿", "阿爾頓"],
+    ["Baade", "巴德"],
+    ["Baiel", "博耶"],
+    ["Beernox", "彼亚诺斯", "彼亞諾斯"],
+    ["Boss Ren", "任富言"],
+    ["Byun Woogyu", "卞宇奎"],
+    ["Capt. Locke", "卡‧拉特"],
+    ["Choi Yuhee", "崔鼬熙"],
+    ["Choi Yuhyun", "崔鼬玄"],
+    ["Code B", "代号B", "代號B"],
+    ["Code K", "代号K", "代號K"],
+    ["Code XY", "代号XY", "代號XY"],
+    ["Covetous Wolf", "贪狼", "貪狼"],
+    ["Crimson Moon Code B", "赤月的代号B", "赤月的代號B"],
+    ["Croc Nile", "冰九"],
+    ["Croklein", "库克莱恩", "庫克萊恩"],
+    ["Dallawan", "达拉万", "達拉萬"],
+    ["Damian", "达米安", "達米安"],
+    ["Delacroy", "多拉克罗亚", "多拉克羅亞"],
+    ["Divine Blessing Suichong", "降祐之夕岁崇", "降祐之夕歲崇"],
+    ["Duncan Charles", "邓肯‧查拉斯", "鄧肯‧查拉斯"],
+    ["Famido", "法米多"],
+    ["Fogue", "弗格"],
+    ["Gandope", "甘德普"],
+    ["Golden Ryder", "金鸣连驾", "金鳴連駕"],
+    ["Guala", "谷勒塔"],
+    ["Hakui", "白威"],
+    ["Haniya", "哈尼耶"],
+    ["Hellhound Anuberus", "冥界卫犬阿努比洛斯", "冥界衛犬阿努比洛斯"],
+    ["Invisible Man", "透明人"],
+    ["Izuminosuke", "泉之助"],
+    ["Jeffery", "杰佛瑞", "傑佛瑞"],
+    ["Jet Black", "喷射布莱克", "噴射布萊克"],
+    ["Ju Chenhan", "居晨翰"],
+    ["Kagekuni", "景国", "景國"],
+    ["Kantos", "卡托斯"],
+    ["Khafka", "卡夫卡"],
+    ["Kumoyama", "云山", "雲山"],
+    ["Kyrian", "奇里叶", "奇里葉"],
+    ["Leo von Narcis", "里欧", "里歐"],
+    ["Lin Yuzhan", "林煜崭", "林煜嶄"],
+    ["Meng", "孟叔"],
+    ["Mengkui", "蒙奎"],
+    ["Mikeroo", "麦克", "麥克"],
+    ["Model AZ", "AZ型智慧小管家"],
+    ["Mountain Lord Lee Taeho", "五峰山君李泰虎"],
+    ["Moyru", "莫伊鲁", "莫伊魯"],
+    ["Muwatakha", "穆瓦塔卡"],
+    ["Orem", "奥雷姆", "奧雷姆"],
+    ["Otherworld Blade Mumei", "异世之刃无名", "異世之刃無名"],
+    ["Owlbert", "威尔伯特", "威爾伯特"],
+    ["Oyamada Mataya", "小山田又弥", "小山田又彌"],
+    ["Paddy", "潘迪"],
+    ["Paper Bag Man", "纸袋人", "紙袋人"],
+    ["Paul the Bear", "波勒佩尔", "波勒佩爾"],
+    ["Racles", "埃雷斯"],
+    ["Ricano", "瑞卡诺", "瑞卡諾"],
+    ["Rutenix", "鲁特尼希", "魯特尼希"],
+    ["Saeng", "绚", "絢"],
+    ["Shibahiko", "柴彦", "柴彥"],
+    ["Shin Rirang", "申里狼"],
+    ["Souran", "苍岚", "蒼嵐"],
+    ["Spunk", "斯巴克"],
+    ["Sylas", "赛拉斯", "賽拉斯"],
+    ["Tamamaru", "玉丸"],
+    ["Tayangsuyi", "答扬速亦", "答揚速亦"],
+    ["Thug Ed", "炎八"],
+    ["Tyrantino", "塔兰迪欧", "塔蘭迪歐"],
+    ["Wang", "旺"],
+    ["Warmaster Hakui", "银煌斗神白威", "銀煌鬥神白威"],
+    ["Watanabe Hitoha", "渡边一羽", "渡邊一羽"],
+    ["Water loving Paul", "欢水的波勒佩尔", "歡水的波勒佩爾"],
+    ["Wave Charger Dallawan", "浪尖奔牛达拉万", "浪尖奔牛達拉萬"],
+    ["Xuying", "旭影"],
+    ["Ya Namhyun", "夜南贤", "夜南賢"],
+    ["Yan Jiming", "阎纪明", "閻紀明"],
+    ["Ying Hugeeu", "阿佑"],
+    ["Yorick", "亚罗里克", "亞羅里克"],
+    ["Yugo", "熊梧"],
+    ["Zetto", "桀特"],
+  ];
+
+  // «Capt Locke» y «Capt. Locke» son dos claves históricas del mismo personaje.
+  function fold(name) {
+    return String(name).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f\s._:‧·-]/g,'');
+  }
+  const labels = new Map();
+  const aliases = new Map();
+  for (const [name, cn, tw] of names) {
+    const key = fold(name);
+    labels.set(key, cn);
+    aliases.set(key, [key, fold(cn), ...(tw ? [fold(tw)] : [])]);
+  }
+
+  function championName(name) {
+    return local(name, name, labels.get(fold(name)) || name);
+  }
+
+  function matchesChampion(name, query) {
+    const text = fold(query);
+    return Boolean(text && aliases.get(fold(name))?.some(alias => alias.includes(text)));
+  }
+
+  // Separar el título y el nombre en pantallas estrechas sin alterar el texto copiable.
+  const breaks = new Map([
+    ['AZ型智慧小管家', 3], ['银煌斗神白威', 4], ['冥界卫犬阿努比洛斯', 4],
+    ['赤月的代号B', 3], ['降祐之夕岁崇', 4], ['五峰山君李泰虎', 4],
+    ['异世之刃无名', 4], ['欢水的波勒佩尔', 3], ['浪尖奔牛达拉万', 4]
+  ]);
+  function paintChampionName(element, name) {
+    const label = championName(name);
+    if (element.textContent === label) return;
+    const at = breaks.get(label);
+    element.classList.toggle('split-name', Boolean(at));
+    if (at) element.replaceChildren(label.slice(0, at), document.createElement('wbr'), label.slice(at));
+    else element.textContent = label;
+  }
+
+  const heading=local('Crónicas de AXN','AXN Chronicles','AXN 纪事');
+  const book='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 9l4 1m-4 3 4 1M15 10l4-1m-4 5 4-1"/></svg>';
+  const season$1=n=>local('Temporada '+n,'Season '+n,'第 '+n+' 赛季');
+  const journalLink=s=>`<button type="button" class="issue" data-go="chronicle-${s.id}">${book}<b>${heading}</b><span>${season$1(s.id)} ↗</span></button>`;
+  const coming=s=>`<div class="issue pending">${book}<div><b>${heading}</b><small>${local('La primera edición se publica al cerrar la octava ronda.','The first edition arrives when round eight closes.','第八轮结算后将发布第一期。')}</small></div><span>${s?.rounds.length||0} / 8</span></div>`;
+  const outcome=method=>method==='rng'?local('Dados','Dice','掷骰'):method==='rescate'?local('Rescate','Rescue','救援'):method==='votos'?local('Votos','Vote','投票'):'—';
+  const leaders=map=>{
+   const best=Math.max(0,...map.values());
+   return {best,keys:[...map].filter(([,n])=>best&&n===best).map(([key])=>key)};
+  };
+  // La clave de historial incluye al ganador. El token completo puede contener guiones bajos.
+  function summarize(s,results){
+   const byKey=new Map();
+   for(const [key,h] of Object.entries(results||{})){
+     if(!h||typeof h.ganador!=='string'||!key.endsWith('_'+h.ganador))continue;
+     const code=bookKey(key.slice(0,-h.ganador.length-1));
+     if(s.rounds.some(r=>r.key===code))byKey.set(code,h);
+   }
+   let dice=0,rescued=0,mysteries=0,games=0,details=0,counts=0;
+   const votes=new Map(),hits=new Map(),attempts=new Map(),wins=[];
+   for(const r of s.rounds){
+     const match=byKey.get(r.key);wins.push(match);
+     if(match){
+       if(match.metodo==='rng')dice++;
+       if(match.metodo==='rescate')rescued++;
+       if(['rng','rescate','votos'].includes(match.metodo))games++;
+       if(match.votosFinales){
+         counts++;
+         for(const [name,n] of Object.entries(match.votosFinales)){
+           votes.set(name,(votes.get(name)||0)+count(n));
+         }
+       }else if(r.version===2&&match.metodo==='rescate')counts++;
+     }
+     if(r.version!==2)continue;
+     details++;
+     for(const [id,p] of Object.entries(r.jugadores||{})){
+       if(p.d===1)mysteries++;
+       if(p.p===1)attempts.set(id,(attempts.get(id)||0)+1);
+       if(p.h===1)hits.set(id,(hits.get(id)||0)+1);
+     }
+   }
+   return {wins,dice,rescued,mysteries,games,details,counts,favorite:leaders(votes),oracle:leaders(hits),attempts};
+  }
+  function portrait$1(name){
+   const card=[...document.querySelectorAll('#grid .vote-btn')].find(b=>b.dataset.vote===name)?.closest('.card');
+   const url=card?.querySelector('img')?.getAttribute('src');
+   return url?`<img class="thumb" src="${escapeHTML(url)}" alt="">`:img('voto-ganador');
+  }
+  const sample=n=>local('Datos de '+n+' de '+perSeason+' rondas','Data from '+n+' of '+perSeason+' rounds','数据来自 '+n+'/'+perSeason+' 轮');
+  const plural=(n,s,p,en,ep,zh)=>local(n+' '+(n===1?s:p),n+' '+(n===1?en:ep),n+zh);
+  function headline(s,x){
+   const [first,second]=s.board;
+   if(!first)return '';
+   const user=escapeHTML(first.name),lead=second&&first.points-second.points;
+   if(lead===0)return local(
+     'Empate en PA. '+user+' se llevó la copa '+(first.played>second.played?'por participar en más rondas.':'por llegar antes al puntaje final.'),
+     'Tied on PA! '+user+' took the trophy '+(first.played>second.played?'by playing more rounds.':'by reaching the final score first.'),
+     '积分相同！'+user+(first.played>second.played?' 凭借更多参赛轮次夺冠。':' 率先达到最终积分，获得冠军。'));
+   if(lead&&lead<=15)return local('¡Por un pelo! Solo '+lead+' PA separaron a '+user+' del segundo puesto.','A photo finish! '+user+' won by just '+lead+' PA.','险胜！'+user+' 仅以 '+lead+' 分的优势夺冠。');
+   if(x.games===8&&x.dice>=2)return local('Los dados tuvieron la última palabra en '+x.dice+' de las ocho rondas. ¡Que alguien revise esas patitas!','The dice settled '+x.dice+' of eight rounds. Someone check those paws!','八轮中有 '+x.dice+' 轮由骰子决定。快检查一下那些爪子！');
+   if(x.details===8&&x.oracle.best===8)return local('Ocho rondas y ocho aciertos. ¡El Oráculo va a tener que compartir su bola de cristal!','Eight rounds, eight correct predictions. The Oracle may need to share that crystal ball!','八轮全中！先知该把水晶球借出去啦！');
+   if(x.games===8&&x.rescued>0)return local('El clan sacó las garras. La sala de rescate decidió '+x.rescued+' de las ocho rondas.','Claws out! Rescues decided '+x.rescued+' of the eight rounds.','公会齐心协力，救援决定了八轮中的 '+x.rescued+' 轮。');
+   return first.played===8?local(user+' sumó en las ocho rondas y se llevó la copa. ¡Asistencia perfecta!',user+' scored in all eight rounds and took the trophy. A perfect run!',user+' 在全部八轮中获得积分并夺冠。全勤登顶！'):local(user+' cerró la temporada en lo más alto del podio.',user+' finished the season on top of the podium.',user+' 在本赛季登上了冠军领奖台。');
+  }
+  function chronicle(s,results,cup){
+   const x=summarize(s,results),best=s.board[0],players=new Map(s.board.map(p=>[p.id,p.name]));
+   const points=s.board.reduce((n,v)=>n+v.points,0),full=s.board.filter(v=>v.played===perSeason).length;
+   const highlights=[];
+   const box=(icon,label,main,sub='')=>highlights.push(`<div class="newsStat">${icon}<div><small>${label}</small><strong>${main}</strong>${sub?'<small>'+sub+'</small>':''}</div></div>`);
+   const champ=n=>escapeHTML(championName(n));
+   const join=names=>names.join(' · ');
+   if(x.favorite.best){
+    const names=x.favorite.keys;
+    box(portrait$1(names[0]),local('Favorito del clan','Clan favorite','公会最爱'),join(names.map(champ)),plural(x.favorite.best,'voto','votos','vote','votes',' 票')+(names.length>1?local(' por personaje',' each',' / 角色'):'')+(x.counts<8?' · '+sample(x.counts):''));
+   }
+   if(x.details&&x.oracle.best){
+    const names=x.oracle.keys.map(id=>escapeHTML(players.get(id)||id)+' ('+x.oracle.best+'/'+x.attempts.get(id)+')');
+    box(img('oraculo'),local('Más aciertos del Oráculo','Most correct predictions','预测命中最多'),join(names),local('Aciertos / predicciones','Hits / predictions','命中 / 预测'));
+   }
+   if(x.games){
+     box(img('bendito-rng'),local('Desempates por dados','Dice tiebreakers','掷骰决胜'),String(x.dice));
+     box(img('rescatista'),local('Rescates exitosos','Successful rescues','成功救援'),String(x.rescued));
+   }
+   if(x.details)box(img('pa'),local('Misterios resueltos','Mysteries solved','解谜成功次数'),String(x.mysteries));
+   box(img('miembro-ejemplar'),local('Participación perfecta','Perfect participation','全程参与'),plural(full,'miembro','miembros','player','players',' 人'),local('Con PA en las ocho rondas','PA in all eight rounds','八轮均有积分'));
+   const reel=x.wins.map((w,i)=>`<div class="roundStill"><span>0${i+1}</span>${w?portrait$1(w.ganador):img('pa')}<div><b>${w?champ(w.ganador):'—'}</b><small>${outcome(w?.metodo)}</small></div></div>`).join('');
+   const caption=!x.details?local('Esta edición es anterior al registro del Oráculo y del misterio por ronda.','This edition predates per-round Oracle and mystery stats.','本赛季未记录逐轮预测和解谜数据。'):x.details<8?local('Oráculo y misterio','Oracle and mystery','预测和解谜')+' · '+sample(x.details):'';
+   const cover=best?`<div class="frontPage"><div><small>${local('Campeón de temporada','Season champion','赛季冠军')}</small><h3>${escapeHTML(best.name)}</h3><b>${best.points} PA</b> · ${best.played}/8 ${local('rondas','rounds','轮')}</div>${cup(s.id)}</div>`:'';
+   const notes=[caption,x.games<8?local('Resultados','Results','赛果')+' · '+sample(x.games):''].filter(Boolean).map(n=>'<p class="sample">'+n+'</p>').join('');
+   return `<article class="journal"><div class="cap">${book} AXCEND LATAM / ${season$1(s.id)}</div><h2 id="dialogTitle">${heading}</h2>${cover}
+ ${best?'<p class="newsLead">'+headline(s,x)+'</p>':''}
+ <div class="newsLine">${plural(s.board.length,'participante','participantes','player','players',' 位参与者')}<span>✦</span>${points} PA ${local('del clan','for the clan','公会总积分')}</div>
+ <div class="newsGrid">${highlights.join('')}</div>${notes}
+ ${x.wins.some(Boolean)?'<h3>'+local('Ganadores por ronda','Round winners','各轮冠军')+'</h3><div class="reel">'+reel+'</div>':''}
+ <button class="full" type="button" data-go="t${s.id}">${local('Ver clasificación final','View final standings','查看最终排名')}</button></article>`;
+  }
+
+  const paths={
+    arrow:'M6 18 18 6M6 6h12v12',cup:'M6 3h12v6a6 6 0 0 1-12 0V3Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10',
+    medals:'M12 16a7 7 0 1 0 0-14 7 7 0 1 0 0 14ZM8 15l-1 7 5-3 5 3-1-7M12 6l1 2 2 .4-1.5 1.5.3 2L12 11l-1.8.9.3-2L9 8.4l2-.4Z',
+    summary:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
+    rank:'M3 20h18M3 20V10h6v10m0 0V4h6v16m0 0v-7h6v7',
+    help:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2m0 3.1v.05'
+  };
+  const svg=id=>`<svg class="${id}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
+  const arrow=svg('arrow');
+  const cup=n=>`<span class="cupPic">${img('cup')}<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(cupNumber(n))}"></span>`;
+  const tabs={cup:local('Vitrina','Showcase','奖杯馆'),medals:local('Medallas','Medals','勋章'),summary:local('Detalles','Details','积分详情'),rank:local('Clasificación','Rankings','排行榜')};
+  const name=local('Mi actividad','My activity','我的活跃度'),close=local('Cerrar','Close','关闭');
+  const days=n=>local(n+(n===1?' día':' días'),n+(n===1?' day':' days'),n+' 天');
+  const season=n=>local('Temporada '+n,'Season '+n,'第 '+n+' 赛季');
+  const place=n=>n?local(n+'.º puesto','Rank #'+n,'第 '+n+' 名'):local('Sin puesto','Unranked','未上榜');
+  const me=local('Vos','You','你');
+  const tiebreak=local('En caso de empate, gana quien participó en más rondas. Si siguen iguales, gana quien llegó antes al puntaje final.','Ties go to the player who joined more rounds, then to whoever reached the final score first.','若积分相同，参与轮次较多者获胜。若仍相同，则先达到最终积分者获胜。');
+  const btn=(key,label,cls='full')=>`<button type="button" class="${cls}" data-go="${key}">${label}</button>`;
+  const title=(label,pa)=>`<div class="spread heading"><h2>${label}</h2><span class="row lime bold">${img('pa')}${pa} PA</span></div>`;
+  const info=p=>`<p class="footnote">${p}</p>`;
+  const empty=p=>`<p class="empty">${p}</p>`;
+  const formula=entries=>'<div class="formula">'+entries.map(([k,v],i)=>`<div><small>${k}</small><strong class="${i===2?'lime':''}">${v}</strong></div>`).join('')+'</div>';
+  const rarity=[local('Común','Common','普通'),local('Poco común','Uncommon','罕见'),local('Rara','Rare','稀有'),local('Épica','Epic','史诗'),local('Legendario','Legendary','传说'),local('Exclusiva','Exclusive','限定'),local('Distinción','Honor','荣誉')];
+  const colors$1=['#c6d1d5','#66e6c4','#79c9ff','#d5a4ff','#ffbf6a','#ffce76','#76ded2'];
+  const acts={v:local('Votar o rescatar','Vote or rescue','投票或救援'),p:local('Hacer una predicción','Predict a winner','预测获胜者'),m:local('Jugar al misterio','Play the mystery','参与神秘吉祥物挑战'),d:local('Descubrir al personaje','Solve the mystery','猜中神秘角色')};
+  const secret=local('Logro secreto','Secret achievement','隐藏成就');
+  const present=local('¡Presente!','Checked in!','每日签到');
+  const dailyRules=local('Cada cinco días seguidos cargás una barra. El aumento se aplica al día siguiente, hasta 10 PA diarios. Si faltás, conservás tu récord y los PA. Volvés a sumar al superarlo.','Every five consecutive days fill one segment. The rate goes up the next day, to a maximum of 10 PA per day. After a missed day you keep your best and your points. Beat your record to earn more.','连续登录每满五天点亮一格，次日起提高奖励，每天最多 10 PA。中断后保留最高纪录和已得积分，再次打破纪录才可继续获得积分。');
+  const dailyOnly=local('Solo cuenta la primera visita del día. La asistencia suma al total personal y queda fuera de la temporada.','Only your first visit each day counts. Check-ins add to your lifetime score only.','每天首次登录计入签到。签到积分仅计入个人总分，不计入赛季排名。');
+  const first=local('Primer voto','First vote','首票');
+  const winningVote=local('Voto ganador','Winning Vote','押中冠军');
+  const oracle=local('Oráculo','Oracle','先知');
+  const vision=local('Triple visión','Triple Vision','三重预见');
+  const rescuer=local('Rescatista','Rescuer','救援者');
+  const hitLabel=local('Aciertos','Hits','猜中');
+  const streakLabel=local('Racha','Streak','连中');
+  const visionRule=local('Cada tres aciertos seguidos en el Oráculo ganás otra medalla. Si fallás, la racha vuelve a cero y conservás tus medallas, tus PA y tu récord. Saltarte una predicción mantiene la racha.','Every three correct predictions in a row earn another medal. A miss resets your streak. You keep your medals, PA and best streak. Skipping a prediction preserves your streak.','先知预测每连续猜中三次就获得一枚勋章。猜错时仅当前连中次数归零，已获得的勋章、积分和最高纪录都会保留。跳过预测不会中断连中。');
+  const comboAwards=[
+   ['doble-intuicion',local('Doble intuición','Double Intuition','双重直觉'),2,'doble',
+    local('Votá por el ganador y acertá la predicción del Oráculo en la misma ronda. Podés elegirlo al votar o por separado.','Cast a regular vote for the winner and predict that same winner in the same round. You can submit both together or separately.','在同一轮中，用普通票支持冠军并正确预测冠军。可以同时提交，也可以分开操作。')],
+   ['bendito-rng',local('BENDITO RNG!','BLESSED RNG!','骰运天降！'),2,'rng',
+    local('Votá por el campeón que gane el desempate por dados. Solo cuenta el ganador definitivo.','Cast a regular vote for the champion who wins the dice tiebreaker. Only the final result counts.','用普通票支持在掷骰决胜中获胜的角色。仅以最终结果为准。')]
+  ];
+  const careerAwards=[
+   ['clarividencia',local('Clarividencia','Clairvoyance','未卜先知'),4,
+    local('Acertá seis predicciones seguidas en el Oráculo. El récord se conserva aunque después falles.','Predict six winners in a row. Your best streak still counts after a miss.','连续六次预测正确。之后即使猜错，最高纪录仍然有效。')],
+   ['miembro-ejemplar',local('Miembro ejemplar','Model Member','模范成员'),3,
+    local('Ingresá con tu cuenta durante 30 días consecutivos. Cuenta tu mejor racha de asistencia.','Check in for 30 consecutive days. Your best check-in streak counts.','连续签到 30 天。以最高连续签到纪录为准。')],
+   ['lealtad-absoluta',local('Lealtad absoluta','Unwavering Loyalty','忠贞不渝'),4,
+    local('Alcanzá 100 días consecutivos de asistencia. Conservás también la medalla de los 30 días.','Reach 100 consecutive check-ins. You keep your 30-day medal too.','连续签到 100 天。你也会保留 30 天签到勋章。')],
+   ['veterano-axn',local('Veterano AXN','AXN Veteran','AXN 元老'),3,
+    local('Sumá PA de temporada en 25 rondas distintas con resultado confirmado. Podés completarlas en varias temporadas.','Earn season PA in 25 different completed rounds across any number of seasons.','在 25 个已结算的不同轮次获得赛季积分，可跨赛季累计。')],
+   ['dinastia',local('Dinastía','Dynasty','王朝'),4,
+    local('Ganá tres copas de temporada. No hace falta que sean consecutivas.','Win three season trophies. They do not have to be consecutive.','累计获得三座赛季奖杯，无需连续夺冠。')]
+  ];
+  const secretAwards=[
+   ['primera-vista',local('Amor a primera vista','Love at First Sight','一见钟情'),'flechazo',
+    local('Descubriste a la mascota misteriosa y le diste tu voto normal en la misma ronda, en cualquier orden.','You solved the mystery and cast your regular vote for that same character in one round, in either order.','你在同一轮内猜出了神秘吉祥物，也把普通票投给了该角色，先后顺序不限。')],
+   ['good-boy','Good Boy','goodBoy',
+    local('Durante siete días seguidos completaste lo disponible. Cuentan el voto o rescate y el Oráculo de la ronda, más una pista o respuesta por día hasta resolver el misterio. Con la ronda cerrada basta con entrar, pero al menos un día tiene que ser de juego.','Complete all available activities for seven days in a row. Vote or rescue and predict once per round. Use a clue or guess daily until you solve the mystery. Visiting during a closed round counts, but at least one day must include play.','连续七天完成可参与的活动。每轮投票或救援一次并预测冠军，每天使用线索或回答一次，直到猜出神秘角色。轮次结束后登录即可延续天数，但七天中至少有一天须参与活动。')],
+   ['elegido',local('El Elegido','The Chosen One','天选之人'),'elegido',
+    local('En una sola ronda emitiste el primer voto, votaste por el ganador, acertaste el Oráculo y descubriste a la mascota misteriosa.','You cast the first vote, backed the winner, predicted the result and solved the mystery in a single round.','你在同一轮投出首票、支持冠军、预测正确并猜出了神秘吉祥物。')],
+   ['no-correspondido',local('Amor no correspondido','Unrequited Love','单相思'),'desamor',
+    local('Votaste cinco veces por el mismo campeón sin que ganara en ninguna de esas cinco ocasiones.','You voted for the same champion five times without a win on any of those occasions.','你五次投票支持同一名角色，而该角色在这五次都未获胜。')]
+  ];
+  function catalog$1(personal,stats,extra,seasons=[]){
+    const rows=[],labels={};
+    const add=(id,label,grade,qty,each,desc,hide=false)=>{
+      if(!hide)labels[id]=label;
+      if(qty>0)rows.push({id,label,grade,qty,each,desc,hidden:hide,pa:qty*each});
+    };
+    add('primer-voto',first,2,count(stats.primer_voto_ronda),rates.f,local('Registraste el primer voto normal de una ronda. Una sola persona puede ganarla por ronda.','You cast the first regular vote. Only one player can earn this medal each round.','你投出了本轮第一张普通选票。每轮只有一人可获得。'));
+    const hits=count(stats.predicciones_acertadas);
+    add('voto-ganador',winningVote,2,count(personal.g),rates.g,local('Votaste por quien ganó la ronda, incluso si se decidió por dados. Solo cuenta tu voto normal. Podés ganar esta medalla sin hacer una predicción.','Your regular vote went to the winner, even if a dice roll broke the tie. You can earn this medal without making a prediction.','你在普通投票中支持的角色最终获胜，掷骰决胜也算。无需参与预测，救援票另计。'));
+    add('oraculo',oracle,1,hits,rates.h,local('Cada vez que predecís al ganador sumás una medalla de Oráculo. Tus aciertos se acumulan, aunque votes por otro campeón o falles más adelante.','Each correct prediction earns an Oracle medal. Your hits add up even if you vote for someone else or miss a later prediction.','每次猜中冠军都可获得一枚先知勋章。即使投票给其他角色或之后猜错，已猜中的次数也会保留。'));
+    const triples=visionMedals(personal.s,stats);
+    add('triple-vision',vision,3,triples,rates.s,visionRule);
+    for(const [id,name,grade,key,desc] of comboAwards)add(id,name,grade,count(personal[key]),rates[key],desc);
+    const progress=milestones(personal,stats,seasons);
+    for(const [id,name,grade,desc] of careerAwards)add(id,name,grade,progress[id]>=goals[id]?1:0,oneTime[id],desc);
+    for(const [id,name,key,desc] of secretAwards)add(id,name,4,personal[key]?1:0,oneTime[id],desc,true);
+    add('rescatista',rescuer,2,count(personal.r),rates.r,local('Apoyaste un rescate ganador. Cada apoyo se premia una vez, aunque pase a otra ronda.','You supported a successful rescue. Each rescue counts once, even if it carries over.','你参与了成功救援。每次支援只奖励一次，即使跨轮保留也不重复计算。'));
+    add('cumlicker','Certified CUMLicker',4,count(extra.cert),rates.c,local('Cada cinco misterios resueltos en rondas diferentes ganás otra medalla.','Earn a medal for every five mysteries solved in different rounds.','每在五个不同的轮次中解开谜题，即可再获得一枚勋章。'),true);
+    add('boyfriend','BoyFriend',4,extra.boyfriend?1:0,25,local('Después de revelar a la mascota completaste sus cinco diálogos especiales. Es un premio personal que se obtiene una sola vez.','After revealing the mascot, you unlocked all five special lines. A one-time lifetime reward.','揭晓吉祥物后，你解锁了全部五段特殊对话。仅奖励一次，只计入个人总分。'),true);
+    const record=count(personal.asistencia?.record);
+    add('daily',present,0,1,points$1(record),dailyRules);
+    if(extra.leader)add('lider',local('Líder','Leader','会长'),6,1,0,local('Liderás el clan.','You lead the clan.','你是公会会长。'));
+    if(extra.deputy)add('sublider',local('Sublíder','Deputy','副会长'),6,1,0,local('Ayudás a dirigir el clan.','You help lead the clan.','你协助管理公会。'));
+    if(extra.top)add('support',local('Más rescates','Top supporter','救援之星'),6,1,0,local('Estás entre quienes más rescates apoyaron.','You are among the most active rescue supporters.','你是参与救援次数最多的成员之一。'));
+    const actions=Object.entries(acts).map(([k,label])=>({label,each:rates[k],qty:count(personal[k]),pa:rates[k]*count(personal[k])}));
+    const sum=arr=>arr.reduce((a,r)=>a+r.pa,0),base=sum(actions),bonus=sum(rows);
+    return {rows,labels,actions,base,bonus,total:base+bonus,record,hits,triples,progress,streak:count(stats.streak_actual),best:bestStreak(stats)};
+  }
+  function entry(){
+    return btn('cup',img('pa')+'<span><small>'+name+'</small><b id="paValue">…</b></span><i>↗</i>','pa-primary')+
+      btn('medals',svg('medals')+tabs.medals,'pa-link')+btn('rank',svg('rank')+tabs.rank,'pa-link')+'<div class="pa-info" role="status"></div>';
+  }
+  function skeleton(){
+   const x=btn('close','×','close');
+   return `<dialog id="hub" aria-label="${name}"><div class="shell">
+ <header class="top">${img('pa')}<h2>${name}</h2>${btn('guide',svg('help')+local('Cómo sumar','Earn points','积分规则'),'btn')}${x}</header>
+ <section class="hero"><div><button class="editHero" id="editHero" type="button" aria-label="${editLabel}" data-go="profile"></button><div class="identity"><h1></h1>${btn('summary','','score')}</div><button data-go="rank" id="seasonQuick"></button><button type="button" data-go="checkin" id="dailyJump"></button></div><div class="pics" aria-hidden="true"><i></i><i></i><i></i></div></section>
+ <main><div class="content"><nav aria-label="${name}">${Object.keys(tabs).map(key=>btn(key,svg(key)+tabs[key],'navKey')).join('')}</nav><div id="view"></div></div><aside id="attendance"></aside></main>
+ </div></dialog><dialog id="sheet" aria-labelledby="dialogTitle">${x}<div id="inside"></div></dialog>`;
+  }
+  const closeText=close;
+  function live(s){
+   const n=s.points.length;
+   const progress=Array.from({length:perSeason},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
+   return `<button class="seasonPanel ongoing" data-go="t${s.id}"><span class="laurel" aria-hidden="true"></span>${cup(s.id)}<span class="seasonInfo"><span class="cap statusDot">${local('En juego','In progress','进行中')}</span><strong class="seasonName">${season(s.id)}</strong><span class="scoreLine"><b>${s.confirmed} PA</b><span>${place(s.place)}</span></span><span class="roundProgress" aria-hidden="true">${progress}</span><span class="roundLabel">${local(n+' de 8 rondas cerradas',n+' of 8 rounds closed','已结束 '+n+'/8 轮')}</span></span>${arrow}</button>`;
+  }
+  function plot(s){
+   const peak=Math.max(1,...s.points);
+   return '<span class="roundPlot">'+s.points.map((v,i)=>`<span><b>${v}</b><i class="${v===peak?'peak':''}" style="height:${Math.round(46*v/peak)}px"></i><small>${local('R'+(i+1),'R'+(i+1),'第'+(i+1)+'轮')}</small></span>`).join('')+'</span>';
+  }
+  const champ=s=>s.board[0]?local('Campeón · ','Champion · ','冠军 · ')+escapeHTML(s.board[0].name):local('Sin campeón','No winner','无冠军');
+  const final=local('Tu puntaje final','Your final score','你的最终积分');
+  const rounds=s=>local(s.played+' de 8 rondas',s.played+' of 8 rounds','参与 '+s.played+'/8 轮');
+  function historyCup(s){
+   return `<button class="seasonPanel past" data-go="t${s.id}"><span class="pastTop">${cup(s.id)}<span class="seasonInfo"><span class="cap">${svg('cup')}${champ(s)}</span><strong class="seasonName">${season(s.id)}</strong><span class="finishLine">${place(s.place)} · ${rounds(s)}</span></span><span class="recordScore"><b>${s.confirmed} PA</b><small>${final}</small></span></span><span class="plotHead"><span class="cap">${local('Tus PA por ronda','Your PA per round','每轮获得的 PA')}</span><span>${local('Ver detalles','Details','查看详情')} ${arrow}</span></span>${plot(s)}</button>`;
+  }
+  function hall(all){
+   if(!all.length)return empty(local('La primera copa aparecerá cuando empiece la temporada.','The first trophy will appear when the season begins.','赛季开始后将显示首座奖杯。'));
+   const past=all.filter(x=>x.closed),won=past.filter(x=>x.won).length;
+   return `<div class="spread heading hall"><h2>${local('Copas de temporada','Season trophies','赛季奖杯')}</h2><span class="wins">${svg('cup')}${local(won+(won===1?' victoria':' victorias'),won+(won===1?' win':' wins'),won+' 次夺冠')}</span></div>${all.filter(s=>!s.closed).map(live).join('')}<div class="heading historyTitle"><h2>${local('Historial de temporadas','Season history','历史赛季')}</h2></div>${past.map(s=>'<div class="pastIssue">'+historyCup(s)+journalLink(s)+'</div>').join('')||coming(all[0])}`;
+  }
+  function trophyDetail(s){
+   const standing=s.closed?'<div class="finalBoard"><div class="cap">'+local('Clasificación final','Final standings','最终排名')+'</div>'+s.board.map((r,i)=>`<div class="finalRow ${i===s.place-1?'mine':''}"><span>#${i+1}</span><strong>${escapeHTML(r.name)}</strong><small>${r.played}/8</small><b>${r.points} PA</b></div>`).join('')+'</div>':'';
+   const note=s.won?local('Estos PA ya forman parte de tu actividad total.','These points are already included in your lifetime total.','这些积分已计入你的个人总分。'):s.closed?local('Tu resultado queda en el historial.','Your result stays in your history.','你的成绩已存入历史记录。'):local('Tras ocho rondas válidas la copa se entrega a una sola persona.','One player takes the trophy after eight valid rounds.','八轮有效投票结束后，只有一名玩家可获得奖杯。');
+   return `<div class="medalArt trophy trophyR4" style="--metal:#ffc569">${cup(s.id)}<div class="rarity">${s.closed?champ(s):rarity[5]}</div><h2 id="dialogTitle">${season(s.id)}</h2></div><div class="dialogBody trophyBody"><div class="finalScore"><small>${s.closed?final:local('Tu puntaje confirmado','Your confirmed score','你的已确认积分')}</small><strong>${s.confirmed} PA</strong><span>${place(s.place)} · ${rounds(s)}</span></div><p>${note}</p>${s.closed?journalLink(s):''}${standing}${info(tiebreak)}${btn(s.closed?'cup':'rank',s.closed?tabs.cup:tabs.rank)}</div>`;
+  }
+  function medalGrid(d,all){
+   const subtitle=id=>id==='oraculo'?hitLabel+' · ':id==='triple-vision'?streakLabel+' · ':'';
+   const cards=d.rows.filter(r=>r.id!=='daily'||d.record).map(r=>`<button class="medal" data-tier="${tier(r)}" data-go="m-${r.id}" style="--metal:${colors$1[r.grade]}"><span class="spread"><span class="rarity">${rarity[r.grade]}</span><span class="qty">${r.id==='daily'?days(d.record):'×'+r.qty}</span></span>${medalPicture(r)}<h3>${r.label}</h3><span class="medalAmount">${subtitle(r.id)}${r.pa?r.pa+' PA':rarity[6]}</span>${arrow}</button>`).join('');
+   const trophies=all.filter(s=>s.won).map(s=>`<button class="medal trophyCard" data-go="t${s.id}" style="--metal:#f6cd70"><span class="spread"><span class="rarity">${rarity[5]}</span><span class="qty">#1</span></span>${cup(s.id)}<h3>${season(s.id)}</h3><span class="earnedScore">${s.confirmed} PA · ${local('Temporada','Season','赛季')}</span>${arrow}</button>`).join('');
+   const progress=!d.triples?'<div class="nextVision">'+img('triple-vision')+'<div>'+visionProgress(d)+'<p>'+local('Acertá tres predicciones seguidas para ganar tu primera medalla de racha (+15 PA).','Get three predictions right in a row for your first streak medal (+15 PA).','连续猜中三次预测即可获得首枚连中勋章（+15 PA）。')+'</p></div></div>':'';
+   return title(local('Mis medallas','My medals','我的勋章'),d.bonus)+'<div class="collection">'+cards+trophies+'</div>'+info(cards||trophies?local('Elegí una medalla para ver cómo la ganaste.','Select a medal to see how you earned it.','选择一枚勋章，查看获得方式。'):local('Acá aparecerán tus medallas.','Your medals will appear here.','你的勋章将在此显示。'))+progress;
+  }
+  function visionProgress(d){
+   const progress=d.streak%visionSize;
+   const gems=Array.from({length:visionSize},(_,i)=>'<i class="'+(i<progress?'lit':'')+'"></i>').join('');
+   const next=local('Próxima Triple visión','Next Triple Vision','下一枚三重预见');
+   const stats=[[hitLabel,d.hits],[streakLabel,d.streak],[local('Récord','Best','最高纪录'),d.best]];
+   return `<div class="visionMeter"><div class="spread"><b>${next}</b><strong>${progress}/${visionSize}</strong></div><div class="visionTrack" aria-hidden="true">${gems}</div><div class="visionStats">${stats.map(([label,n])=>'<small>'+label+' <b>'+n+'</b></small>').join('')}</div></div>`;
+  }
+  function medalDetail(r,d){
+   const progress=r.id==='oraculo'?visionProgress(d):
+    oneTime[r.id]?info(local('Una vez por cuenta · Solo suma al total personal','Once per account · Lifetime PA only','每个账号仅可获得一次 · 仅计入个人总分')):
+    comboAwards.some(([id])=>id===r.id)?info(local('Acumulable · Suma al total personal y a la temporada','Repeatable · Counts toward lifetime and season PA','可重复获得 · 计入个人总分和赛季积分')):'';
+   return `<div class="medalArt" data-tier="${tier(r)}" style="--metal:${colors$1[r.grade]}">${medalPicture(r)}<div class="rarity">${rarity[r.grade]}</div><h2 id="dialogTitle">${r.label}</h2></div><div class="dialogBody">${r.hidden?'<strong class="secretTag">'+secret+'</strong>':''}<p>${r.desc}</p>${progress}${evolution(r)}${r.each?formula([[local('Cantidad','Owned','数量'),'×'+r.qty],[local('Por medalla','Per medal','每枚积分'),r.each+' PA'],[local('Total','Total','合计'),r.pa+' PA']]):''}</div>`;
+  }
+  const recordLabel=local('Tu récord','Best streak','最高纪录'),currentLabel=local('Racha actual','Current streak','当前连续天数');
+  function dailyDetail(d,now){
+   const table='<table class="levels"><thead><tr><th>'+local('Días de récord','Record days','连续天数')+'</th><th>'+local('PA diarios','Daily PA','每日 PA')+'</th><th>'+local('Acumulado','Total','累计')+'</th></tr></thead><tbody>'+levels.map((r,i)=>`<tr class="${Math.min(5,Math.floor(d.record/5))===i?'lit':''}"><td>${i===5?'26+':(5*i+1)+'–'+(5*i+5)}</td><td>+${r} PA</td><td>${i===5?'115+':points$1(5*(i+1))} PA</td></tr>`).join('')+'</tbody></table>';
+   return `<div class="medalArt dailyArt" style="--metal:#c6d1d5">${img('daily')}<div class="rarity">${rarity[0]}</div><h2 id="dialogTitle">${present}</h2></div><div class="dialogBody dailyText"><p>${dailyRules}</p>${formula([[currentLabel,days(now)],[recordLabel,days(d.record)],[local('Tu aporte','Lifetime','累计'),points$1(d.record)+' PA']])}${table}${info(dailyOnly)}${btn('close',close)}</div>`;
+  }
+  function attendanceBox(d,now,s,pending,problem){
+   const frozen=now<d.record,level=Math.min(5,Math.floor(now/5)),max=level===5,left=(level+1)*5-now;
+   const condition=frozen?local('Récord congelado','Record frozen','纪录已保留'):max?local('Carga máxima','Fully charged','能量已满'):local('Carga ','Charge ','能量 ')+level+'/5';
+   const next=frozen?0:nextRate(now);
+   const tip=frozen?local('Para igualar tu récord faltan ','Match your record in ','距离追平纪录还差 ')+days(d.record-now):max?local('Mantené la racha para sumar 10 PA diarios.','Keep your streak for 10 PA a day.','保持连续登录，每天可获得 10 PA。'):local('En '+days(left)+' desbloqueás +'+levels[level+1]+' PA por día.','Unlock +'+levels[level+1]+' PA per day in '+days(left)+'.','再连续登录 '+left+' 天，每日奖励将提高至 '+levels[level+1]+' PA。');
+   const track=levels.slice(1).map((_,i)=>`<i class="${i<level?'filled':''}"><b style="--left:${(5-Math.max(0,Math.min(5,now-i*5)))*20}%"></b></i>`).join('');
+   const ticks=levels.slice(1).map((_,i)=>`<span class="${i<level?'done':''}">${(i+1)*5}</span>`).join('');
+   const open=s&&!s.closed;
+   const personalScore=open?`<div class="passNote"><div class="spread"><span>${local('Esta ronda','This round','本轮积分')}</span><strong>${s.provisional} PA</strong></div><p>${local('La clasificación se actualiza al cierre de cada ronda.','Rankings update at the end of each round.','每轮结束后更新排名。')}</p></div>`:'';
+   return `<div class="sideHead"><span class="cap">${local('Asistencia diaria','Daily check-in','每日签到')}</span></div><div class="calendar"><button data-go="m-daily" aria-label="${present}">${img('daily')}</button><div><div class="rarity">${rarity[0]}</div><h2>${present}</h2><p>${points$1(d.record)} PA · ${local('Total','Lifetime','累计')}</p></div></div>
+ <div class="stats ${frozen?'frozen':max?'charged':''}"><div class="row"><div><small>${currentLabel}</small><strong>${days(now)}</strong></div><div><small>${recordLabel}</small><strong class="lime">${days(d.record)}</strong></div></div>
+ <div class="spread powerHead"><span id="condition">${condition}</span>${btn('m-daily',local('Ver niveles','View tiers','奖励等级')+arrow,'tiersLink')}</div>
+ <div class="power" role="progressbar" aria-label="${present}" aria-valuemin="0" aria-valuemax="25" aria-valuenow="${Math.min(25,now)}"><div class="track">${track}</div></div><div class="ticks">${ticks}</div>
+ <div class="spread reward"><span>${local('Mañana','Tomorrow','明日')}</span><strong>+${next} PA</strong></div><small id="upcoming">${tip}</small></div>${info(problem||(!pending?dailyOnly:local('Sincronizando asistencia…','Syncing check-in…','签到同步中…')))}${personalScore}`;
+  }
+  function breakdown(d){
+   const line=(label,sub,pa)=>`<div class="listline"><div>${label}<small>${sub}</small></div><span class="bold">${pa} PA</span></div>`;
+   const normal=r=>line(r.label,r.qty+' × '+r.each+' PA',r.pa);
+   const medals=d.rows.filter(r=>r.pa&&!r.hidden&&r.id!=='daily').map(normal);
+   const other=d.rows.filter(r=>r.hidden).reduce((a,r)=>a+r.pa,0);
+   if(other)medals.push(line(local('Otras medallas','Other medals','其他勋章'),local('Detalles en Medallas','See Medals for details','详见勋章'),other));
+   if(d.record)medals.push(line(present,recordLabel+' · '+days(d.record),points$1(d.record)));
+   return title(local('Actividad total','Lifetime activity','累计活跃度'),d.total)+`<div class="pair"><div><span>${local('Por participar','Participation','参与')}</span><strong class="bold lime">${d.base} PA</strong></div><div><span>${tabs.medals}</span><strong class="bold">${d.bonus} PA</strong></div></div><div class="split"><i style="flex:${d.base}"></i><i style="flex:${d.bonus}"></i></div><div class="list">${d.actions.map(normal).join('')}</div>`+title(tabs.medals,d.bonus)+(medals.length?'<div class="list">'+medals.join('')+'</div>':'')+info(local('El total se conserva entre temporadas.','Your lifetime points carry over to new seasons.','个人总积分跨赛季保留。'));
+  }
+  const waiting=local('La tabla se completa al cerrar la primera ronda con puntos.','Rankings appear after the first scoring round closes.','首个有积分的轮次结束后将显示排名。');
+  function ranking(s,profiles){
+   if(!s)return empty(waiting);
+   const board=s.board.map((r,i)=>`<div class="listline ${i===s.place-1?'me':''}"><span class="row"><span class="position">#${i+1}</span><span class="badgeInitial" aria-hidden="true">${face(profiles[r.id]?.foto,r.name)}</span><span class="rankName"><strong>${escapeHTML(r.name)}${i===s.place-1?' · '+me:''}</strong><small>${profileTitle(profiles[r.id]?.titulo)}</small></span></span><span class="bold">${r.points} PA</span></div>`).join('');
+   return title(season(s.id),s.confirmed)+info(local('Rondas cerradas','Rounds completed','已结束轮次')+' · '+s.points.length+'/8')+(board?'<div class="list">'+board+'</div>':empty(waiting))+info(tiebreak);
+  }
+  function guide(d){
+   const meter=id=>{
+     const max=goals[id],n=Math.min(max,d.progress[id]);
+     return `<div class="goalTrack"><span aria-hidden="true"><i style="width:${n*100/max}%"></i></span><b>${n===max?'✓ ':''}${n} / ${max}</b></div>`;
+   };
+   const row=(k,v)=>`<div class="row earn"><span>${k}</span><strong>+${v} PA</strong></div>`;
+   const award=(id,label,rate,rule)=>`<div class="earnMedal">${img(id)}<div>${row(label,rate)}<small>${rule}</small></div></div>`;
+   return `<div class="guide"><div class="cap lime">AXCEND LATAM</div><h2 id="dialogTitle">${local('Puntos de actividad','Activity points','活跃积分')} · PA</h2><p>${local('Cada acción suma una vez por ronda, hasta 40 PA antes de las medallas. En el misterio cuenta la primera pista o respuesta.','Each action counts once per round, up to 40 PA before medals. Your first clue or guess counts as playing.','每项行动每轮只计一次，获得勋章前每轮最多可得 40 PA。使用首个提示或首次提交答案即算参与挑战。')}</p>${Object.entries(acts).map(([k,v])=>row(v,rates[k])).join('')}
+ <h3>${local('Medallas acumulables','Repeatable medals','可重复获得的勋章')}</h3><p>${visualNote}</p>
+ ${award('primer-voto',first,rates.f,local('Sé el primero en emitir un voto normal.','Cast the first regular vote of the round.','投出本轮第一张普通选票。'))}
+ ${award('voto-ganador',winningVote,rates.g,local('Votá por el campeón que gane la ronda. Solo cuentan los votos normales.','Cast a regular vote for the round winner. Rescue votes count separately.','用普通票支持本轮冠军，救援票另计。'))}
+ ${award('rescatista',rescuer,rates.r,local('Apoyá un rescate que llegue a la meta.','Back a rescue that reaches its target.','参与一次成功的救援。'))}
+ ${award('oraculo',oracle,rates.h,local('Acertá el ganador con tu predicción. Podés ganar también Voto ganador en la misma ronda.','Predict the winner. You can also earn Winning Vote in the same round.','猜中本轮冠军。可与「押中冠军」在同一轮获得。'))}
+ ${award('triple-vision',vision,rates.s,visionRule)}${visionProgress(d)}
+ ${comboAwards.map(([id,label,,key,rule])=>award(id,label,rates[key],rule)).join('')}
+ <h3>${local('Hitos personales','Personal milestones','个人里程碑')}</h3>
+ <p>${local('Cada hito se premia una vez por cuenta. Sus PA solo se suman a tu total personal.','Each milestone earns a one-time reward for your lifetime score only.','每个里程碑仅奖励一次，积分只计入个人总分。')}</p>
+ ${careerAwards.map(([id,label,,rule])=>award(id,label,oneTime[id],rule)+meter(id)).join('')}
+ <h3>${present}</h3><p>${dailyRules} ${dailyOnly}</p><h3>${tabs.cup}</h3><p>${local('La tabla se actualiza al cierre. Cada ocho rondas con puntos se entrega una copa al primer puesto. La copa conserva el puntaje final sin volver a sumarlo.','Rankings update at the close of each round. Every eight scoring rounds the top player receives a trophy displaying their final score, with no duplicate points.','每轮结束后更新排名。每八个有积分的轮次结束后，第一名可获得一座显示最终积分的奖杯，积分不会重复计算。')} ${tiebreak}</p>${btn('close',close)}</div>`;
+  }
+  function sheetContent(key,model){
+   const {d,all,now}=model;
+   if(key==='guide')return guide(d);
+   if(key.startsWith('chronicle-')){
+     const season=all.find(s=>s.closed&&'chronicle-'+s.id===key);
+     return season?chronicle(season,model.results,cup):'';
+   }
+   if(key==='m-daily')return dailyDetail(d,now);
+   const row=d.rows.find(r=>'m-'+r.id===key);
+   if(row)return medalDetail(row,d);
+   const s=all.find(x=>'t'+x.id===key);
+   return s?trophyDetail(s):'';
+  }
+  function draw$1(root,tab,model){
+   const {d,all,now,pending,problem,display}=model,s=all[0],q=selector=>root.querySelector(selector);
+   q('h1').textContent=display;
+   q('.score').innerHTML=img('pa')+'<span class="bold">'+d.total+' PA</span>'+arrow;
+   q('#seasonQuick').innerHTML=svg('cup')+(s?season(s.id)+' · '+place(s.place)+' · '+s.confirmed+' PA':tabs.rank);
+   for(const b of root.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.go===tab));
+   q('#dailyJump').textContent=local('Asistencia','Check-in','签到')+' · '+days(now)+' ↓';
+   q('#view').innerHTML=tab==='cup'?hall(all):tab==='summary'?breakdown(d):tab==='medals'?medalGrid(d,all):ranking(s,model.profiles);
+   q('#attendance').innerHTML=attendanceBox(d,now,s,pending,problem);
+  }
+
+  const panel=document.getElementById('activityEntry');
+  const root=document.getElementById('activityHost').attachShadow({mode:'open'});
+  root.innerHTML=skeleton();
+  root.prepend(document.getElementById('activityTemplate').content.cloneNode(true));
+  const hub=root.getElementById('hub'),sheet=root.getElementById('sheet');
+  for(const x of root.querySelectorAll('.close'))x.setAttribute('aria-label',closeText);
+  const offline$1=local('Actividad sin sincronizar. Revisá la conexión.','Activity not synced. Check your connection.','活跃度尚未同步，请检查网络连接。');
+  let cfg=null,online=false,account$1=null,tab='cup',detail='',queued=false;
+  let results={};
+  function updateResults(data){results=data;schedule$1();}
+  const editor=profileEditor(root,async(a,titulo,foto,prev)=>{
+   const failure=msg=>{throw Object.assign(Error(msg),{userMessage:msg})};
+   await roundWrite(db,async()=>{
+     const path='actividad/perfiles/'+a.id;
+     const [pin,p]=await Promise.all([get(ref(db,'usuarios/'+a.id+'/pin_hash')),get(ref(db,path))]);
+     if(account$1!==a||!pin.exists()||!pin.val())throw Error('session');
+     const current=p.val()||{};
+     if(current.titulo!==prev.titulo||current.foto!==prev.foto)
+       failure(local('El perfil cambió. Volvé a abrir el editor.','Profile changed. Reopen the editor.','资料已更改，请重新打开编辑器。'));
+     if(!eligible(model(a).d,titulo))
+       failure(local('Ese título ya no está disponible. Elegí otro.','This title is no longer available. Choose another.','该称号已不可用，请选择其他称号。'));
+     return {[path]:!titulo&&!foto?null:{titulo:titulo||null,foto:foto||null}};
+   });
+  });
+  document.getElementById('profileOpen').addEventListener('click',()=>choose('profile'));
+  // Verificamos solo el contador del título en uso que pueda variar por correcciones.
+  const reversible=new Map([['doble-intuicion','doble'],['bendito-rng','rng'],['rescatista','r'],
+   ['voto-ganador','g'],['triple-vision','s'],['primera-vista','flechazo'],['good-boy','goodBoy'],
+   ['elegido','elegido'],['no-correspondido','desamor']]);
+  function visibleProfiles(a,all,d){
+   const profiles={};
+   for(const r of all[0]?.board||[]){
+     const p=a.profiles[r.id];
+     if(!p)continue;
+     let ok=true;
+     if(r.id===a.id)ok=eligible(d,p.titulo);
+     else if(p.titulo&&!['axn','cumlicker','boyfriend','miembro-ejemplar','lealtad-absoluta'].includes(p.titulo)){
+       const record=a.checks.get(r.id),personal=record?{[record.key]:record.value}:{};
+       const seasons=['dinastia','veterano-axn'].includes(p.titulo)?all.map(s=>({
+         played:s.board.find(row=>row.id===r.id)?.played||0,won:s.closed&&s.board[0]?.id===r.id
+       })):[];
+       ok=eligible(catalog$1(personal,a.clan?.[r.id]||{},{},seasons),p.titulo);
+     }
+     profiles[r.id]=ok?p:{foto:p.foto};
+   }
+   return profiles;
+  }
+  function releaseRank(a){
+   a?.rankingStop?.();
+   if(!a)return;
+   a.rankingStop=null;a.profiles={};
+   for(const check of a.checks.values())check.stop();
+   a.checks.clear();
+  }
+  function watchRanking(){
+   const a=account$1;
+   if(!a)return;
+   if(!hub.open||tab!=='rank'){
+     releaseRank(a);return;
+   }
+   if(!a.rankingStop)a.rankingStop=onValue(ref(db,'actividad/perfiles'),snap=>{
+     if(a!==account$1||!hub.open||tab!=='rank')return;
+     a.profiles=snap.val()||{};
+     for(const [id,c] of a.checks){
+       if(reversible.get(a.profiles[id]?.titulo)!==c.key){c.stop();a.checks.delete(id);}
+     }
+     for(const [id,p] of Object.entries(a.profiles)){
+       const key=reversible.get(p?.titulo);
+       if(!key||id===a.id||a.checks.has(id))continue;
+       const check={key};a.checks.set(id,check);
+       check.stop=onValue(ref(db,'actividad/personal/'+id+'/'+key),value=>{
+         check.value=value.val();if(a===account$1)schedule$1();
+       },()=>{check.value=null;schedule$1();});
+     }
+     schedule$1();
+   },()=>{if(account$1===a){a.profiles={};schedule$1();}});
+  }
+  function model(a){
+   const today=clanDay(now());
+   const all=cfg?seasonList(a.history,roundId(cfg),!closed$1(cfg,now()),a.id,a.current):[];
+   const d=catalog$1(a.personal,a.stats,a.extra,all);
+   return {
+    display:a.display,d,all,results,profiles:tab==='rank'&&hub.open?visibleProfiles(a,all,d):{},
+    now:activeDays(a.personal.asistencia,today),pending:a.personal.asistencia?.dia!==today,
+    problem:a.failed||!online?offline$1:''
+   };
+  }
+  function paint$1(){
+   const a=account$1;
+   if(!a)return;
+   const data=model(a);
+   const identity=renderIdentity(a,data.d);
+   const loading=!a.profileReady||!a.statsReady||a.ready.size!==3;
+   document.getElementById('profileOpen').disabled=loading;
+   root.getElementById('editHero').disabled=loading;
+   panel.querySelector('#paValue').textContent=a.ready.size===3?data.d.total+' PA':a.failed?'—':'…';
+   panel.querySelector('.pa-info').textContent=data.problem;
+   if(!hub.open)return;
+   root.getElementById('editHero').innerHTML=identity;
+   const focused=root.activeElement?.dataset.go;
+   draw$1(root,tab,data);
+   if(sheet.open){
+     const content=sheetContent(detail,data);
+     if(content)root.getElementById('inside').innerHTML=content;
+     else sheet.close();
+   }
+   if(focused&&!root.activeElement?.dataset.go)
+     [...root.querySelectorAll('[data-go]')].find(b=>b.dataset.go===focused&&b.getClientRects().length)?.focus({preventScroll:true});
+  }
+  function schedule$1(){
+   if(queued)return;
+   queued=true;
+   queueMicrotask(()=>{queued=false;paint$1();});
+  }
+  function choose(key){
+   if(!account$1||!key)return;
+   if(key==='profile'){editor.open(account$1,model(account$1).d);return}
+   if(key==='checkin'){root.getElementById('attendance').scrollIntoView({block:'start'});root.querySelector('#attendance button').focus({preventScroll:true});return}
+   if(key==='close'){(sheet.open?sheet:hub).close();return}
+   if(['cup','medals','summary','rank'].includes(key)){
+     if(sheet.open)sheet.close();
+     tab=key;
+     if(!hub.open){
+       root.querySelectorAll('.pics i').forEach((node,i)=>{
+         const image=document.querySelectorAll('#grid .card img')[[2,35,40][i]];
+         if(image&&!node.firstChild){const copy=new Image();copy.alt='';copy.src=image.src;node.append(copy);}
+       });
+       hub.showModal();document.body.classList.add('pa-open');
+     }
+     watchRanking();hub.scrollTop=0;paint$1();return;
+   }
+   const content=sheetContent(key,model(account$1));
+   if(!content)return;
+   detail=key;
+   sheet.classList.toggle('wide',key.startsWith('chronicle-'));
+   root.getElementById('inside').innerHTML=content;
+   if(!sheet.open)sheet.showModal();
+   sheet.scrollTop=0;
+  }
+  function clicked(e){choose(e.target.closest('[data-go]')?.dataset.go);}
+  root.addEventListener('click',clicked);
+  panel.addEventListener('click',clicked);
+  for(const dlg of [hub,sheet])dlg.addEventListener('click',e=>{
+   if(e.target!==dlg)return;
+   const r=dlg.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+  });
+  hub.addEventListener('close',()=>{if(!hub.open){document.body.classList.remove('pa-open');watchRanking();}});
+  sheet.addEventListener('close',()=>{if(!sheet.open){detail='';root.getElementById('inside').replaceChildren();}});
+  function visit(){
+   const a=account$1;
+   if(!a||!online||!cfg||cfg.mantenimiento||a.busy||document.hidden||!a.ready.has('personal')||a.personal.asistencia?.dia>=clanDay(now()))return;
+   a.busy=true;
+   roundWrite(db,async()=>{
+     if(account$1!==a||document.hidden||!online||cfg?.mantenimiento)return;
+     const time=now();
+     return markVisit(db,a.id,clanDay(time),time);
+   }).then(()=>{if(account$1===a){a.failed=a.ready.size!==3&&a.denied;schedule$1();}}).catch(()=>{
+     if(account$1!==a)return;
+     a.failed=true;schedule$1();
+     clearTimeout(a.retry);a.retry=setTimeout(visit,12000);
+   }).finally(()=>{a.busy=false;});
+  }
+  onValue(ref(db,'.info/connected'),snap=>{online=snap.val()===true;schedule$1();if(online)visit();});
+  function resume(){if(account$1&&!document.hidden){schedule$1();visit();}}
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('pageshow',resume);
+  let checked='';
+  function interacted(e){
+   if(!account$1||!e.isTrusted||document.hidden)return;
+   const today=clanDay(now());
+   if(checked!==today){checked=today;resume();}
+  }
+  document.addEventListener('pointerdown',interacted,{passive:true});
+  document.addEventListener('keydown',interacted);
+  function configureActivity(next){cfg=next;visit();schedule$1();}
+  function releaseActivity(){
+   const a=account$1;account$1=null;checked='';
+   editor.close();releaseRank(a);
+   document.getElementById('upAvatar').textContent='?';
+   document.getElementById('upTitle').textContent='';
+   root.getElementById('editHero').replaceChildren();
+   if(a){clearTimeout(a.retry);a.stops.forEach(stop=>stop());}
+   if(sheet.open)sheet.close();
+   if(hub.open)hub.close();
+   panel.replaceChildren();
+   for(const key of ['view','attendance','inside'])root.getElementById(key).replaceChildren();
+   root.querySelector('h1').textContent='';
+   root.querySelector('.score').replaceChildren();
+   root.getElementById('seasonQuick').replaceChildren();
+  }
+  function connectActivity(id,display,notify){
+   if(account$1?.id===id)return;
+   releaseActivity();
+   const a=account$1={id,display,stats:{},extra:{},personal:{},current:{},history:{},profiles:{},profile:{},stops:[],ready:new Set()};
+   a.checks=new Map();
+   panel.innerHTML=entry();
+   a.stops.push(onValue(ref(db,'actividad/perfiles/'+id),snap=>{
+     if(account$1===a){a.profileReady=true;a.profile=snap.val()||{};schedule$1();}
+   },()=>{if(account$1===a){a.profile={};notify(offline$1,'error');schedule$1();}}));
+   for(const [key,path] of [['personal','personal/'+id],['current','actual/'+id],['history','historial']]){
+     a.stops.push(onValue(ref(db,'actividad/'+path),snap=>{
+       if(account$1!==a)return;
+       const value=snap.val()||{};
+       if(key==='personal'&&a.ready.has(key)){
+         if(count(value.s)>count(a.personal.s))notify(local('¡Triple visión!','Triple Vision!','获得三重预见勋章！')+' ×'+value.s,'oracle','triple-vision');
+         if(count(value.g)>count(a.personal.g))notify(local('¡Voto ganador!','Winning Vote!','获得押中冠军勋章！')+' ×'+value.g,'badge','voto-ganador');
+         if(count(value.doble)>count(a.personal.doble))notify(local('¡Doble intuición!','Double Intuition!','双重直觉！')+' ×'+value.doble,'badge','doble-intuicion');
+         if(count(value.rng)>count(a.personal.rng))notify(local('BENDITO RNG!','BLESSED RNG!','骰运天降！')+' ×'+value.rng,'badge','bendito-rng');
+       }
+       a[key]=value;a.ready.add(key);schedule$1();
+       if(key==='personal')visit();
+     },()=>{if(account$1===a){a.denied=true;a.failed=true;schedule$1();}}));
+   }
+   schedule$1();
+  }
+  function refreshActivity(stats,extra,clan,ready){
+   if(account$1){account$1.stats=stats;account$1.extra=extra;account$1.clan=clan;account$1.statsReady=ready;schedule$1();}
+  }
+
+  // Algunos visores móviles restringen el almacenamiento a la pestaña actual.
+  function storage(name) {
+    const memory = new Map();
+    let native;
+    try {
+      native = window[name];
+      native.setItem('axcend_storage_probe','1');
+      native.removeItem('axcend_storage_probe');
+    } catch { native = null; }
+    return {
+      getItem(key) {
+        try { if (native) return native.getItem(key); } catch { native = null; }
+        return memory.get(key) ?? null;
+      },
+      setItem(key,value) {
+        memory.set(key,String(value));
+        try { native?.setItem(key,String(value)); } catch { native = null; }
+      },
+      removeItem(key) {
+        memory.delete(key);
+        try { native?.removeItem(key); } catch { native = null; }
+      }
+    };
+  }
+  const preferences = storage('localStorage');
+  const session = storage('sessionStorage');
+  async function pinDigest(text) {
+    if (!globalThis.crypto?.subtle) return window.sha256(text);
+    const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const active = new Set();
+
+  function animate(element, frames, duration) {
+    if (!element?.animate || reducedMotion.matches || document.hidden) return;
+    const animation = element.animate(frames, {duration, easing:'cubic-bezier(.2,.75,.24,1)'});
+    active.add(animation);
+    const done = () => active.delete(animation);
+    animation.addEventListener('finish', done, {once:true});
+    animation.addEventListener('cancel', done, {once:true});
+    return animation;
+  }
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) for (const animation of active) animation.cancel();
+  });
+
+  // La ceremonia empieza al ver el podio; las actualizaciones de datos conservan su tarjeta.
+  let releasePodium;
+  function stopWatchingAward() { releasePodium?.(); releasePodium = null; }
+  function presentAward(card, key) {
+    stopWatchingAward();
+    if (session.getItem('woofia_award_seen') === key) return;
+    let inView = !('IntersectionObserver' in window);
+    const overlays = document.querySelectorAll('dialog,[role="dialog"],#diceOverlay,#maintenanceOverlay,#lightbox');
+    const reveal = () => {
+      if (!inView || !card.isConnected || document.hidden || [...overlays].some(el => el.getClientRects().length)) return;
+      stopWatchingAward();
+      session.setItem('woofia_award_seen', key);
+      if (reducedMotion.matches) return;
+      const settle = event => {
+        if (event.animationName !== 'award-sheen') return;
+        card.classList.remove('awarding');
+        card.removeEventListener('animationend', settle);
+        card.removeEventListener('animationcancel', settle);
+      };
+      card.addEventListener('animationend', settle);
+      card.addEventListener('animationcancel', settle);
+      card.classList.add('awarding');
+    };
+    const covers = new MutationObserver(reveal);
+    overlays.forEach(el => covers.observe(el,{attributes:true,attributeFilter:['class','style','open']}));
+    const viewport = inView ? null : new IntersectionObserver(entries => {
+      inView = entries[entries.length-1].intersectionRatio >= .15;
+      reveal();
+    }, {threshold:.15});
+    document.addEventListener('visibilitychange',reveal);
+    releasePodium = () => {
+      viewport?.disconnect();
+      covers.disconnect();
+      document.removeEventListener('visibilitychange',reveal);
+    };
+    viewport?.observe(card);
+    reveal();
+  }
+
+  // Las frases dependen de la ronda y del momento del juego, nunca del personaje.
+  const lines = {
+    start:[tr("¿Te animás a romper el hielo con la lengua?"), tr("Ese vidrio pide un lengüetazo. ¿Quién se atreve?"), tr("Acercate un poquito. El primer movimiento es tuyo.")],
+    waiting:[tr("¿Te quedaste con ganas de seguir lamiendo a este macho? Mañana te espera acá."), tr("Guardate esas ganas para mañana. Él sabe esperarte."), tr("Por hoy lo dejaste con la intriga. Mañana tienen otra cita.")],
+    ready:[tr("Todavía te queda lengua para otra pasada. ¿Seguís o te la jugás?"), tr("Ese vidrio aguanta otra pasada. ¿Y vos?"), tr("Te guardaste un lengüetazo. Qué lindo momento para usarlo.")],
+    finalists:[tr("Quedan tres. Si te quedaste con ganas, mañana podés limpiar más."), tr("Podés decir su nombre hoy o seguir lamiendo mañana."), tr("Llegaste a los tres finalistas. Mañana ese vidrio vuelve a ser tuyo.")],
+    final:[tr("Ya quedó impecable. Ahora decime su nombre."), tr("A esta altura ya hay confianza. ¿Cómo se llama?"), tr("Lo tenés frente a vos. ¿Te animás a decir su nombre?")],
+    missed:[tr("Ese nombre no era. Mañana tenés revancha, si te animás."), tr("Te hiciste desear. Volvé mañana a probar con otro nombre."), tr("Hoy te dejó con la duda. Mañana podés volver a jugártela.")],
+    solved:[tr("Lo tenías en la punta de la lengua."), tr("Con que ya se conocían… Bien jugado."), tr("Te acordaste de su nombre. Eso suma puntos.")]
+  };
+  function shadowVoice(token, passes, balance, solved=false, missed=false) {
+    const mood=solved?'solved':missed?'missed':glassIsClean(passes)?'final':passes===openingPasses && !balance?'finalists':passes===0 && balance?'start':balance?'ready':'waiting';
+    let seed=passes;
+    for(const ch of String(token)) seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+    return lines[mood][seed%lines[mood].length];
   }
 
   const glass=document.getElementById('shadowCanvas').parentElement;
@@ -4133,7 +5222,7 @@
         const current=personalCase(existing,round);
         if(requestedPass && ((current.pistas || 0)+(current.extras || 0)!==requestedPass-1 || Boolean(current.acertado)!==Boolean(before.acertado))) throw Error(tr("El progreso cambió. Revisá tu reserva antes de dar otra pasada."));
         const state=act(existing,round,portrait,localDay,action,choice,editionOf(cfg),reserveLimit(cfg),catalogFor(cfg),dailyAmount(cfg));
-        return {['usuarios/'+who+'/sombra']:state};
+        return stageMystery(db,{['usuarios/'+who+'/sombra']:state},who,account.val(),round,state,cfg,localDay);
       });
       if(committed && generation===binding && token===round && action==='guess') {
         guess.value='';
@@ -4803,7 +5892,6 @@
     let statsUsuarios = {};
     let statsLoaded = false;
     let rolesActuales = { lider: "", sublider: "" };
-    let primerVotanteConfig = null;
     let prediccionesResueltasToken = "";
     let personajeSeleccionadoPred = null;
 
@@ -5171,6 +6259,7 @@
     window.confirmarCambiarUsuario = function() {
       cerrarModalCambiarUsuario();
       detenerListenersUsuario();
+      releaseActivity();
       session.removeItem(SESSION_AUTH_KEY);
       session.removeItem(USER_ORIG_KEY);
       setThemeAccount(null);
@@ -5289,6 +6378,7 @@
       });
       setThemeAccount(userAlIniciar);
       setShadowAccount(userAlIniciar);
+      connectActivity(userAlIniciar,usernameOriginalActual || userAlIniciar,mostrarToast);
       unsubscribeVotanteActual = onValue(ref(db, 'votantes/' + usernameActual), (snap) => {
         if (userAlIniciar !== usernameActual) return;
         if (snap.exists()) {
@@ -5512,39 +6602,67 @@
     }
     setInterval(actualizarContadoresCd, 1000);
 
-    function abrirModal(nombre, imgSrc) {
+    const confirmBox=document.getElementById('modalConfirm');
+    const oracleCheck=document.getElementById('voteOracle');
+    const confirmBtn=document.getElementById('modalConfirmBtn');
+    const cancelBtn=confirmBox.querySelector('.modal-btn-cancel');
+    function updateVoteOracle(){
+      if(!confirmBox.classList.contains('active'))return;
+      const saved=prediccionesActuales[usernameActual];
+      const locked=saved?.resetToken===tokenModal;
+      const rescue=accionModal==='salvar';
+      const choice=championName(rescue?rescatePendiente:votoPendiente);
+      if(locked&&document.activeElement===oracleCheck)cancelBtn.focus({preventScroll:true});
+      oracleCheck.disabled=locked;
+      if(locked)oracleCheck.checked=false;
+      const both=oracleCheck.checked;
+      document.getElementById('voteOracleTitle').textContent=locked
+        ? local('Predicción registrada','Prediction saved','已提交预测')
+        : local('Predecir también con el Oráculo','Also predict with Oracle','同时使用先知预测');
+      document.getElementById('voteOracleHint').textContent=locked
+        ? local('Se mantiene tu elección de ','Keeping your pick of ','保留原预测 · ')+championName(saved.personaje)
+        : both?choice+' · +10\u00a0PA'
+        : local('Opcional · +10 PA por predecir','Optional · +10 PA for predicting','可选 · 参与预测 +10 PA');
+      confirmBtn.textContent=rescue
+        ? (both?local('Rescatar y predecir','Rescue & predict','救援并预测'):local('Rescatar','Rescue','救援'))
+        : (both?local('Votar y predecir','Vote & predict','投票并预测'):tr('Sí, votar'));
+    }
+    oracleCheck.addEventListener('change',updateVoteOracle);
+    function abrirModal(nombre, imgSrc, rescue=false) {
       tokenModal = resetToken;
-      accionModal = "votar"; votoPendiente = nombre;
+      accionModal=rescue?'salvar':'votar';
+      votoPendiente=rescue?'':nombre;
+      rescatePendiente=rescue?nombre:'';
       document.getElementById("modalImg").src = imgSrc;
       const label = championName(nombre);
       document.getElementById("modalName").textContent = label;
       document.getElementById("modalImg").alt = label;
-      document.getElementById("modalText").textContent = `${tr("¿Confirmas tu voto por \"")}${label}${tr("\"? Solo se puede votar una vez. Si votas aquí, ya no podrás rescatar a nadie.")}`;
-      const btn = document.getElementById("modalConfirmBtn");
-      btn.textContent = tr("Sí, votar"); btn.className = "modal-btn modal-btn-confirm";
-      document.querySelector(".modal-content").classList.remove("cd-modal");
-      document.getElementById("modalConfirm").classList.add("active");
+      document.getElementById('voteHeading').textContent=rescue
+        ? local('Confirmá tu rescate','Confirm your rescue','确认救援')
+        : local('Confirmá tu voto','Confirm your vote','确认投票');
+      document.getElementById('modalText').textContent=rescue
+        ? local('Este rescate usa tu único voto de la ronda y no se puede cambiar.','This rescue uses your only vote this round and cannot be changed.','救援会用掉本轮唯一的投票机会，确认后无法更改。')
+        : local('Tu voto es definitivo. Si votás, ya no podrás rescatar en esta ronda.','Your vote is final. Voting uses your chance to rescue this round.','确认后无法改票，本轮也将无法参与救援。');
+      confirmBtn.className='modal-btn '+(rescue?'modal-btn-cd':'modal-btn-confirm');
+      const content=confirmBox.querySelector('.modal-content');
+      content.classList.toggle('cd-modal',rescue);
+      oracleCheck.checked=false;
+      confirmBox.classList.add('active');
+      updateVoteOracle();
+      content.scrollTop=0;
     }
-    function abrirModalRescate(nombre, imgSrc) {
-      tokenModal = resetToken;
-      accionModal = "salvar"; rescatePendiente = nombre;
-      document.getElementById("modalImg").src = imgSrc;
-      const label = championName(nombre);
-      document.getElementById("modalName").textContent = label;
-      document.getElementById("modalImg").alt = label;
-      document.getElementById("modalText").textContent = `${tr("¿Usar tu voto de rescate en \"")}${label}${tr("\"? El rescate usa tu único voto de la ronda.")}`;
-      const btn = document.getElementById("modalConfirmBtn");
-      btn.textContent = tr("🔥 Sí, rescatar"); btn.className = "modal-btn modal-btn-cd";
-      document.querySelector(".modal-content").classList.add("cd-modal");
-      document.getElementById("modalConfirm").classList.add("active");
-    }
+    const abrirModalRescate=(nombre,imgSrc)=>abrirModal(nombre,imgSrc,true);
     window.cerrarModal = function() {
-      document.getElementById("modalConfirm").classList.remove("active");
+      confirmBox.classList.remove('active');
+      oracleCheck.checked=false;
       votoPendiente = ""; rescatePendiente = "";
     };
     window.confirmarVoto = function() {
-      if (accionModal === "salvar") { const n = rescatePendiente; cerrarModal(); if (n) ejecutarRescate(n); }
-      else { const n = votoPendiente; cerrarModal(); if (n) ejecutarVoto(n); }
+      const rescue=accionModal==='salvar';
+      const n=rescue?rescatePendiente:votoPendiente;
+      const withOracle=oracleCheck.checked&&!oracleCheck.disabled;
+      cerrarModal();
+      if(n)enviarEleccion(rescue?'rescate':'voto',n,tokenModal,withOracle);
     };
 
     function marcarEleccion(tipo, nombre) {
@@ -5562,7 +6680,7 @@
     }
 
     const receipts = {voto:tr("Voto registrado"),rescate:tr("Rescate registrado"),prediccion:tr("Predicción guardada")};
-    function confirmarEleccion(tipo,nombre) {
+    function confirmarEleccion(tipo,nombre,withOracle) {
       if (tipo !== 'prediccion') marcarEleccion(tipo,nombre);
       const toast = document.createElement('div');
       toast.className = 'toast receipt ' + tipo;
@@ -5571,7 +6689,9 @@
       mark.setAttribute('aria-hidden','true');
       const copy = document.createElement('span');
       const title = document.createElement('strong');
-      title.textContent = receipts[tipo];
+      title.textContent = !withOracle?receipts[tipo]:tipo==='voto'
+        ? local('Voto y predicción registrados','Vote and prediction saved','已投票并提交预测')
+        : local('Rescate y predicción registrados','Rescue and prediction saved','已救援并提交预测');
       const who = document.createElement('span');
       who.textContent = championName(nombre);
       copy.append(title, ' ', who);
@@ -5581,21 +6701,19 @@
     }
 
     let tokenModal = "", tokenPred = "", enviando = false;
-    async function enviarEleccion(tipo,nombre,token) {
+    async function enviarEleccion(tipo,nombre,token,withOracle=false) {
       if (enviando) return false;
       if (!estaAutenticado()) { mostrarLoginModal(); return false; }
       enviando = true;
       const user = usernameActual;
       try {
-        await participate(db,tipo,nombre,user,usernameOriginalActual,getVoterId(),token);
+        await participate(db,tipo,nombre,user,usernameOriginalActual,getVoterId(),token,withOracle);
         if (usernameActual !== user || resetToken !== token) return false;
-        confirmarEleccion(tipo,nombre);
+        confirmarEleccion(tipo,nombre,withOracle);
         return true;
       } catch (err) { mostrarToast(err.message, 'error'); return false; }
       finally { enviando = false; }
     }
-    const ejecutarVoto = nombre => enviarEleccion('voto',nombre,tokenModal);
-    const ejecutarRescate = nombre => enviarEleccion('rescate',nombre,tokenModal);
 
     document.querySelectorAll("#grid .vote-btn").forEach(function(btn) {
       btn.addEventListener("click", function() {
@@ -5664,7 +6782,7 @@
       },13500);
       onValue(ref(db,'config'), snapshot => {
         clearTimeout(deadline);
-        if (!snapshot.exists()) { setShadowRound(null); reportConfig(tr("Todavía no hay una ronda configurada.")); return; }
+        if (!snapshot.exists()) { configureActivity(null); setShadowRound(null); reportConfig(tr("Todavía no hay una ronda configurada.")); return; }
         reportConfig();
         const cfg = snapshot.val();
         finVotacion = cfg.fin_votacion || 0;
@@ -5679,6 +6797,7 @@
         }
         resetToken = roundId(cfg);
         setShadowRound(cfg);
+        configureActivity(cfg);
         const message = document.getElementById('mensaje');
         message.textContent = cfg.mensaje || '';
         message.classList.toggle('visible',Boolean(message.textContent.trim()));
@@ -5713,12 +6832,14 @@
       });
       onValue(ref(db, 'historial'), (snap) => {
         historialActual = snap.val() || {};
+        updateResults(historialActual);
         renderHallOfFame();
       });
 
       onValue(ref(db, 'predicciones'), (snap) => {
         prediccionesActuales = snap.val() || {};
         actualizarPrediccionRow();
+        updateVoteOracle();
 
       });
       onValue(ref(db, 'stats_usuarios'), (snap) => {
@@ -5731,7 +6852,7 @@
         renderBadges();
       });
       onValue(ref(db, 'config/primer_votante'), (snap) => {
-        primerVotanteConfig = snap.val() || null;
+        snap.val() || null;
         renderBadges();
       });
 
@@ -6222,42 +7343,6 @@
       return false;
     }
 
-    function calcularBadgesUsuario() {
-      if (!estaAutenticado()) return [];
-      const badges = [];
-      const miStats = statsUsuarios[usernameActual] || {};
-      if (rolesActuales.lider === usernameActual) badges.push({ cls: 'lider', text: tr("Líder"), title: tr("Líder del clan") });
-      if (esSubLider(rolesActuales, usernameActual)) badges.push({ cls: 'sublider', text: tr("Sublíder"), title: tr("Sublíder del clan") });
-
-      const primerVotoCount = miStats.primer_voto_ronda || 0;
-      if (primerVotoCount > 0) {
-        const esEstaRonda = primerVotanteConfig && primerVotanteConfig.resetToken === resetToken && primerVotanteConfig.username === usernameActual;
-        const titulo = local(
-          (esEstaRonda?'¡Primer voto de esta ronda! ':'')+'Veces que votaste primero · '+primerVotoCount,
-          (esEstaRonda?'First this round! ':'')+'Times you voted first · '+primerVotoCount,
-          (esEstaRonda?'本轮首票！':'')+'累计首票 '+primerVotoCount+' 次');
-        badges.push({cls:'primer-voto',text:tr('Primer voto')+(primerVotoCount>1?' ×'+primerVotoCount:''),title:titulo});
-      }
-      const topRescatistas = calcularRescatistaTop();
-      if (topRescatistas.includes(usernameActual) && miStats.rescates_emitidos>0) {
-        badges.push({cls:'rescatista',text:local('Rescatista','Rescuer','救援者')+' ×'+miStats.rescates_emitidos,title:tr('El que más rescates ha emitido')});
-      }
-      const streak=miStats.streak_actual || 0;
-      if (streak>=3) {
-        badges.push({cls:'racha',text:local('Racha','Streak','连中')+' ×'+streak,title:local('Predicciones consecutivas acertadas','Consecutive correct predictions','连续猜中次数')+' · '+streak});
-      }
-      const hits=miStats.predicciones_acertadas || 0;
-      if (hits>0) {
-        const title=local('Predicciones acertadas','Correct predictions','猜中次数')+' · '+hits;
-        badges.push({cls:'oraculo',text:tr('Oráculo')+' ×'+hits,title});
-        badges.push({cls:'aciertos',text:local('Aciertos','Hits','命中')+' ×'+hits,title});
-      }
-      if (hasBoyFriend()) badges.push({cls:'boyfriend',text:'BoyFriend',title:tr('Logro secreto del misterio'),icon:document.querySelector('#shadowBoyfriend img').src});
-      const certificates=Math.floor(shadowMarks()/certificateSize);
-      if (certificates) badges.push({cls:'cumlicker',text:certificateName+' ×'+certificates,title:certificateName});
-      return badges;
-    }
-
     document.getElementById('profileLink').addEventListener('click', () => {
       const panel = document.getElementById('userPanel');
       const accent = getComputedStyle(panel).getPropertyValue('--accent').trim();
@@ -6269,9 +7354,7 @@
       const stats = statsUsuarios[usernameActual] || {};
       const current = {
         oraculo: stats.predicciones_acertadas || 0,
-        racha: stats.streak_actual || 0,
-        primerVoto: stats.primer_voto_ronda || 0,
-        rescatista: stats.rescates_emitidos || 0
+        primerVoto: stats.primer_voto_ronda || 0
       };
       if (prevBadgeStats === null) { prevBadgeStats = current; return; }
       if (current.oraculo > prevBadgeStats.oraculo) {
@@ -6280,18 +7363,14 @@
       if (current.primerVoto > prevBadgeStats.primerVoto) {
         mostrarToast(local('¡Primer voto de la ronda!','First vote of the round!','本轮首票！')+' ×'+current.primerVoto,'badge','primer-voto');
       }
-      if (current.racha >= 3 && current.racha > prevBadgeStats.racha) {
-        mostrarToast(local('¡Racha de aciertos!','Prediction streak!','连续猜中！')+' ×'+current.racha,'oracle','racha');
-      }
       prevBadgeStats = current;
     }
 
     document.addEventListener('shadowmedal',renderBadges);
     function renderBadges() {
       const panel = document.getElementById('userPanel');
-      const avatar = document.getElementById('upAvatar');
       const nameEl = document.getElementById('upName');
-      const badgesRow = document.getElementById('badgesRow');
+
       const layout = document.getElementById('mainLayout');
       if (!panel) return;
 
@@ -6299,22 +7378,20 @@
         panel.style.display = 'none';
         if (layout) layout.classList.add('no-user');
         prevBadgeStats = null;
-        badgesRow?.replaceChildren();
+
         return;
       }
       panel.style.display = 'flex';
       if (layout) layout.classList.remove('no-user');
 
       const nombreMostrar = usernameOriginalActual || usernameActual;
-      if (avatar) avatar.textContent = (nombreMostrar.charAt(0) || '?').toUpperCase();
       if (nameEl) nameEl.textContent = nombreMostrar;
 
-      const badges = calcularBadgesUsuario();
-      if (badgesRow) {
-        badgesRow.style.display = badges.length ? 'flex' : 'block';
-        updateMedals(badgesRow,badges);
-      }
-
+      refreshActivity(statsUsuarios[usernameActual]||{},{
+        leader:rolesActuales.lider===usernameActual,deputy:esSubLider(rolesActuales,usernameActual),
+        top:calcularRescatistaTop().includes(usernameActual),
+        boyfriend:hasBoyFriend(),cert:Math.floor(shadowMarks()/certificateSize)
+      },statsUsuarios,statsLoaded);
       checkNewBadges();
     }
 

@@ -1,3 +1,4 @@
+import {stageMystery} from './activity-data.js';
 import {championName, paintChampionName} from './champion-names.js';
 import {tr, local} from './language.js';
 import {db} from './common.js';
@@ -175,7 +176,7 @@ async function submit(action) {
       const current=personalCase(existing,round);
       if(requestedPass && ((current.pistas || 0)+(current.extras || 0)!==requestedPass-1 || Boolean(current.acertado)!==Boolean(before.acertado))) throw Error(tr("El progreso cambió. Revisá tu reserva antes de dar otra pasada."));
       const state=act(existing,round,portrait,localDay,action,choice,editionOf(cfg),reserveLimit(cfg),catalogFor(cfg),dailyAmount(cfg));
-      return {['usuarios/'+who+'/sombra']:state};
+      return stageMystery(db,{['usuarios/'+who+'/sombra']:state},who,account.val(),round,state,cfg,localDay);
     });
     if(committed && generation===binding && token===round && action==='guess') {
       guess.value='';

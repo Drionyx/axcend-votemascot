@@ -1,11 +1,12 @@
+import {connectActivity,refreshActivity,releaseActivity,configureActivity,updateResults} from './activity.js';
 import {championName, matchesChampion, paintChampionName} from './champion-names.js';
 import {tr, local, quantity} from './language.js';
-import {animate, presentAward, stopWatchingAward, reducedMotion, updateMedals} from './motion.js';
+import {animate, presentAward, stopWatchingAward, reducedMotion} from './motion.js';
 import {preferences, session, pinDigest} from "./client.js";
 import {db, safeHTML, escapeHTML, roundUnavailable, reportConfig} from "./common.js";
 import {roster as PERSONAJES, normalized, roundId, now, watchTime, participate, settle} from "./round.js";
 import {ref, runTransaction, get, onValue, push} from "./vendor/firebase-database.js";
-import {certificateName, certificateSize} from './shadow-achievement.js';
+import {certificateSize} from './shadow-achievement.js';
 import {setShadowAccount, setShadowRound, shadowMarks, hasBoyFriend} from './shadow.js';
 import {setThemeAccount,clearAccountTheme} from "./themes.js";
 import "./cover.js";
@@ -421,6 +422,7 @@ watchTime(db);
   window.confirmarCambiarUsuario = function() {
     cerrarModalCambiarUsuario();
     detenerListenersUsuario();
+    releaseActivity();
     session.removeItem(SESSION_AUTH_KEY);
     session.removeItem(USER_ORIG_KEY);
     setThemeAccount(null);
@@ -539,6 +541,7 @@ watchTime(db);
     });
     setThemeAccount(userAlIniciar);
     setShadowAccount(userAlIniciar);
+    connectActivity(userAlIniciar,usernameOriginalActual || userAlIniciar,mostrarToast);
     unsubscribeVotanteActual = onValue(ref(db, 'votantes/' + usernameActual), (snap) => {
       if (userAlIniciar !== usernameActual) return;
       if (snap.exists()) {
@@ -762,39 +765,67 @@ watchTime(db);
   }
   setInterval(actualizarContadoresCd, 1000);
 
-  function abrirModal(nombre, imgSrc) {
+  const confirmBox=document.getElementById('modalConfirm');
+  const oracleCheck=document.getElementById('voteOracle');
+  const confirmBtn=document.getElementById('modalConfirmBtn');
+  const cancelBtn=confirmBox.querySelector('.modal-btn-cancel');
+  function updateVoteOracle(){
+    if(!confirmBox.classList.contains('active'))return;
+    const saved=prediccionesActuales[usernameActual];
+    const locked=saved?.resetToken===tokenModal;
+    const rescue=accionModal==='salvar';
+    const choice=championName(rescue?rescatePendiente:votoPendiente);
+    if(locked&&document.activeElement===oracleCheck)cancelBtn.focus({preventScroll:true});
+    oracleCheck.disabled=locked;
+    if(locked)oracleCheck.checked=false;
+    const both=oracleCheck.checked;
+    document.getElementById('voteOracleTitle').textContent=locked
+      ? local('Predicción registrada','Prediction saved','已提交预测')
+      : local('Predecir también con el Oráculo','Also predict with Oracle','同时使用先知预测');
+    document.getElementById('voteOracleHint').textContent=locked
+      ? local('Se mantiene tu elección de ','Keeping your pick of ','保留原预测 · ')+championName(saved.personaje)
+      : both?choice+' · +10\u00a0PA'
+      : local('Opcional · +10 PA por predecir','Optional · +10 PA for predicting','可选 · 参与预测 +10 PA');
+    confirmBtn.textContent=rescue
+      ? (both?local('Rescatar y predecir','Rescue & predict','救援并预测'):local('Rescatar','Rescue','救援'))
+      : (both?local('Votar y predecir','Vote & predict','投票并预测'):tr('Sí, votar'));
+  }
+  oracleCheck.addEventListener('change',updateVoteOracle);
+  function abrirModal(nombre, imgSrc, rescue=false) {
     tokenModal = resetToken;
-    accionModal = "votar"; votoPendiente = nombre;
+    accionModal=rescue?'salvar':'votar';
+    votoPendiente=rescue?'':nombre;
+    rescatePendiente=rescue?nombre:'';
     document.getElementById("modalImg").src = imgSrc;
     const label = championName(nombre);
     document.getElementById("modalName").textContent = label;
     document.getElementById("modalImg").alt = label;
-    document.getElementById("modalText").textContent = `${tr("¿Confirmas tu voto por \"")}${label}${tr("\"? Solo se puede votar una vez. Si votas aquí, ya no podrás rescatar a nadie.")}`;
-    const btn = document.getElementById("modalConfirmBtn");
-    btn.textContent = tr("Sí, votar"); btn.className = "modal-btn modal-btn-confirm";
-    document.querySelector(".modal-content").classList.remove("cd-modal");
-    document.getElementById("modalConfirm").classList.add("active");
+    document.getElementById('voteHeading').textContent=rescue
+      ? local('Confirmá tu rescate','Confirm your rescue','确认救援')
+      : local('Confirmá tu voto','Confirm your vote','确认投票');
+    document.getElementById('modalText').textContent=rescue
+      ? local('Este rescate usa tu único voto de la ronda y no se puede cambiar.','This rescue uses your only vote this round and cannot be changed.','救援会用掉本轮唯一的投票机会，确认后无法更改。')
+      : local('Tu voto es definitivo. Si votás, ya no podrás rescatar en esta ronda.','Your vote is final. Voting uses your chance to rescue this round.','确认后无法改票，本轮也将无法参与救援。');
+    confirmBtn.className='modal-btn '+(rescue?'modal-btn-cd':'modal-btn-confirm');
+    const content=confirmBox.querySelector('.modal-content');
+    content.classList.toggle('cd-modal',rescue);
+    oracleCheck.checked=false;
+    confirmBox.classList.add('active');
+    updateVoteOracle();
+    content.scrollTop=0;
   }
-  function abrirModalRescate(nombre, imgSrc) {
-    tokenModal = resetToken;
-    accionModal = "salvar"; rescatePendiente = nombre;
-    document.getElementById("modalImg").src = imgSrc;
-    const label = championName(nombre);
-    document.getElementById("modalName").textContent = label;
-    document.getElementById("modalImg").alt = label;
-    document.getElementById("modalText").textContent = `${tr("¿Usar tu voto de rescate en \"")}${label}${tr("\"? El rescate usa tu único voto de la ronda.")}`;
-    const btn = document.getElementById("modalConfirmBtn");
-    btn.textContent = tr("🔥 Sí, rescatar"); btn.className = "modal-btn modal-btn-cd";
-    document.querySelector(".modal-content").classList.add("cd-modal");
-    document.getElementById("modalConfirm").classList.add("active");
-  }
+  const abrirModalRescate=(nombre,imgSrc)=>abrirModal(nombre,imgSrc,true);
   window.cerrarModal = function() {
-    document.getElementById("modalConfirm").classList.remove("active");
+    confirmBox.classList.remove('active');
+    oracleCheck.checked=false;
     votoPendiente = ""; rescatePendiente = "";
   };
   window.confirmarVoto = function() {
-    if (accionModal === "salvar") { const n = rescatePendiente; cerrarModal(); if (n) ejecutarRescate(n); }
-    else { const n = votoPendiente; cerrarModal(); if (n) ejecutarVoto(n); }
+    const rescue=accionModal==='salvar';
+    const n=rescue?rescatePendiente:votoPendiente;
+    const withOracle=oracleCheck.checked&&!oracleCheck.disabled;
+    cerrarModal();
+    if(n)enviarEleccion(rescue?'rescate':'voto',n,tokenModal,withOracle);
   };
 
   function marcarEleccion(tipo, nombre) {
@@ -812,7 +843,7 @@ watchTime(db);
   }
 
   const receipts = {voto:tr("Voto registrado"),rescate:tr("Rescate registrado"),prediccion:tr("Predicción guardada")};
-  function confirmarEleccion(tipo,nombre) {
+  function confirmarEleccion(tipo,nombre,withOracle) {
     if (tipo !== 'prediccion') marcarEleccion(tipo,nombre);
     const toast = document.createElement('div');
     toast.className = 'toast receipt ' + tipo;
@@ -821,7 +852,9 @@ watchTime(db);
     mark.setAttribute('aria-hidden','true');
     const copy = document.createElement('span');
     const title = document.createElement('strong');
-    title.textContent = receipts[tipo];
+    title.textContent = !withOracle?receipts[tipo]:tipo==='voto'
+      ? local('Voto y predicción registrados','Vote and prediction saved','已投票并提交预测')
+      : local('Rescate y predicción registrados','Rescue and prediction saved','已救援并提交预测');
     const who = document.createElement('span');
     who.textContent = championName(nombre);
     copy.append(title, ' ', who);
@@ -831,21 +864,19 @@ watchTime(db);
   }
 
   let tokenModal = "", tokenPred = "", enviando = false;
-  async function enviarEleccion(tipo,nombre,token) {
+  async function enviarEleccion(tipo,nombre,token,withOracle=false) {
     if (enviando) return false;
     if (!estaAutenticado()) { mostrarLoginModal(); return false; }
     enviando = true;
     const user = usernameActual;
     try {
-      await participate(db,tipo,nombre,user,usernameOriginalActual,getVoterId(),token);
+      await participate(db,tipo,nombre,user,usernameOriginalActual,getVoterId(),token,withOracle);
       if (usernameActual !== user || resetToken !== token) return false;
-      confirmarEleccion(tipo,nombre);
+      confirmarEleccion(tipo,nombre,withOracle);
       return true;
     } catch (err) { mostrarToast(err.message, 'error'); return false; }
     finally { enviando = false; }
   }
-  const ejecutarVoto = nombre => enviarEleccion('voto',nombre,tokenModal);
-  const ejecutarRescate = nombre => enviarEleccion('rescate',nombre,tokenModal);
 
   document.querySelectorAll("#grid .vote-btn").forEach(function(btn) {
     btn.addEventListener("click", function() {
@@ -914,7 +945,7 @@ watchTime(db);
     },13500);
     onValue(ref(db,'config'), snapshot => {
       clearTimeout(deadline);
-      if (!snapshot.exists()) { setShadowRound(null); reportConfig(tr("Todavía no hay una ronda configurada.")); return; }
+      if (!snapshot.exists()) { configureActivity(null); setShadowRound(null); reportConfig(tr("Todavía no hay una ronda configurada.")); return; }
       reportConfig();
       const cfg = snapshot.val();
       finVotacion = cfg.fin_votacion || 0;
@@ -929,6 +960,7 @@ watchTime(db);
       }
       resetToken = roundId(cfg);
       setShadowRound(cfg);
+      configureActivity(cfg);
       const message = document.getElementById('mensaje');
       message.textContent = cfg.mensaje || '';
       message.classList.toggle('visible',Boolean(message.textContent.trim()));
@@ -963,12 +995,14 @@ watchTime(db);
     });
     onValue(ref(db, 'historial'), (snap) => {
       historialActual = snap.val() || {};
+      updateResults(historialActual);
       renderHallOfFame();
     });
 
     onValue(ref(db, 'predicciones'), (snap) => {
       prediccionesActuales = snap.val() || {};
       actualizarPrediccionRow();
+      updateVoteOracle();
 
     });
     onValue(ref(db, 'stats_usuarios'), (snap) => {
@@ -1472,42 +1506,6 @@ watchTime(db);
     return false;
   }
 
-  function calcularBadgesUsuario() {
-    if (!estaAutenticado()) return [];
-    const badges = [];
-    const miStats = statsUsuarios[usernameActual] || {};
-    if (rolesActuales.lider === usernameActual) badges.push({ cls: 'lider', text: tr("Líder"), title: tr("Líder del clan") });
-    if (esSubLider(rolesActuales, usernameActual)) badges.push({ cls: 'sublider', text: tr("Sublíder"), title: tr("Sublíder del clan") });
-
-    const primerVotoCount = miStats.primer_voto_ronda || 0;
-    if (primerVotoCount > 0) {
-      const esEstaRonda = primerVotanteConfig && primerVotanteConfig.resetToken === resetToken && primerVotanteConfig.username === usernameActual;
-      const titulo = local(
-        (esEstaRonda?'¡Primer voto de esta ronda! ':'')+'Veces que votaste primero · '+primerVotoCount,
-        (esEstaRonda?'First this round! ':'')+'Times you voted first · '+primerVotoCount,
-        (esEstaRonda?'本轮首票！':'')+'累计首票 '+primerVotoCount+' 次');
-      badges.push({cls:'primer-voto',text:tr('Primer voto')+(primerVotoCount>1?' ×'+primerVotoCount:''),title:titulo});
-    }
-    const topRescatistas = calcularRescatistaTop();
-    if (topRescatistas.includes(usernameActual) && miStats.rescates_emitidos>0) {
-      badges.push({cls:'rescatista',text:local('Rescatista','Rescuer','救援者')+' ×'+miStats.rescates_emitidos,title:tr('El que más rescates ha emitido')});
-    }
-    const streak=miStats.streak_actual || 0;
-    if (streak>=3) {
-      badges.push({cls:'racha',text:local('Racha','Streak','连中')+' ×'+streak,title:local('Predicciones consecutivas acertadas','Consecutive correct predictions','连续猜中次数')+' · '+streak});
-    }
-    const hits=miStats.predicciones_acertadas || 0;
-    if (hits>0) {
-      const title=local('Predicciones acertadas','Correct predictions','猜中次数')+' · '+hits;
-      badges.push({cls:'oraculo',text:tr('Oráculo')+' ×'+hits,title});
-      badges.push({cls:'aciertos',text:local('Aciertos','Hits','命中')+' ×'+hits,title});
-    }
-    if (hasBoyFriend()) badges.push({cls:'boyfriend',text:'BoyFriend',title:tr('Logro secreto del misterio'),icon:document.querySelector('#shadowBoyfriend img').src});
-    const certificates=Math.floor(shadowMarks()/certificateSize);
-    if (certificates) badges.push({cls:'cumlicker',text:certificateName+' ×'+certificates,title:certificateName});
-    return badges;
-  }
-
   document.getElementById('profileLink').addEventListener('click', () => {
     const panel = document.getElementById('userPanel');
     const accent = getComputedStyle(panel).getPropertyValue('--accent').trim();
@@ -1519,9 +1517,7 @@ watchTime(db);
     const stats = statsUsuarios[usernameActual] || {};
     const current = {
       oraculo: stats.predicciones_acertadas || 0,
-      racha: stats.streak_actual || 0,
-      primerVoto: stats.primer_voto_ronda || 0,
-      rescatista: stats.rescates_emitidos || 0
+      primerVoto: stats.primer_voto_ronda || 0
     };
     if (prevBadgeStats === null) { prevBadgeStats = current; return; }
     if (current.oraculo > prevBadgeStats.oraculo) {
@@ -1530,18 +1526,14 @@ watchTime(db);
     if (current.primerVoto > prevBadgeStats.primerVoto) {
       mostrarToast(local('¡Primer voto de la ronda!','First vote of the round!','本轮首票！')+' ×'+current.primerVoto,'badge','primer-voto');
     }
-    if (current.racha >= 3 && current.racha > prevBadgeStats.racha) {
-      mostrarToast(local('¡Racha de aciertos!','Prediction streak!','连续猜中！')+' ×'+current.racha,'oracle','racha');
-    }
     prevBadgeStats = current;
   }
 
   document.addEventListener('shadowmedal',renderBadges);
   function renderBadges() {
     const panel = document.getElementById('userPanel');
-    const avatar = document.getElementById('upAvatar');
     const nameEl = document.getElementById('upName');
-    const badgesRow = document.getElementById('badgesRow');
+
     const layout = document.getElementById('mainLayout');
     if (!panel) return;
 
@@ -1549,22 +1541,20 @@ watchTime(db);
       panel.style.display = 'none';
       if (layout) layout.classList.add('no-user');
       prevBadgeStats = null;
-      badgesRow?.replaceChildren();
+
       return;
     }
     panel.style.display = 'flex';
     if (layout) layout.classList.remove('no-user');
 
     const nombreMostrar = usernameOriginalActual || usernameActual;
-    if (avatar) avatar.textContent = (nombreMostrar.charAt(0) || '?').toUpperCase();
     if (nameEl) nameEl.textContent = nombreMostrar;
 
-    const badges = calcularBadgesUsuario();
-    if (badgesRow) {
-      badgesRow.style.display = badges.length ? 'flex' : 'block';
-      updateMedals(badgesRow,badges);
-    }
-
+    refreshActivity(statsUsuarios[usernameActual]||{},{
+      leader:rolesActuales.lider===usernameActual,deputy:esSubLider(rolesActuales,usernameActual),
+      top:calcularRescatistaTop().includes(usernameActual),
+      boyfriend:hasBoyFriend(),cert:Math.floor(shadowMarks()/certificateSize)
+    },statsUsuarios,statsLoaded);
     checkNewBadges();
   }
 

@@ -1,3 +1,4 @@
+import {removeChoice,bookKey,count,visionMedals} from './activity-data.js';
 import {accountRemoval} from './account-removal.js';
 import {bonusLicks,reserveLimit,dailyAmount} from './shadow-wallet.js';
 import {startPractice} from './shadow-practice.js';
@@ -35,6 +36,7 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
   let rolesActuales = { lider: "", sublider: "" };
   let prediccionesActuales = {};
   let statsUsuarios = {};
+  let premiosActividad = {};
   let primerVotanteConfig = null;
   let backupsCache = {};
   let mantenimientoActivo = false;
@@ -244,7 +246,7 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     }
   }
 
-  const BACKUP_KEYS = ['votos', 'votantes', 'cooldowns', 'rescates', 'rescatadores', 'predicciones', 'stats_usuarios', 'historial', 'roles', 'config', 'usuarios'];
+  const BACKUP_KEYS = ['votos', 'votantes', 'cooldowns', 'rescates', 'rescatadores', 'predicciones', 'stats_usuarios', 'historial', 'roles', 'config', 'usuarios', 'actividad'];
 
   async function crearBackup(tipo, cambios = {}) {
     let backupKey;
@@ -254,9 +256,13 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
       const ts = now();
       backupKey = ts+'_'+tipo;
       const backup = Object.fromEntries(BACKUP_KEYS.filter(k => datos[k] != null).map(k => [k,datos[k]]));
-      backup._meta = {version:2,fecha:ts,tipo,resumen:resumenBackup(datos)};
+      backup._meta = {version:3,fecha:ts,tipo,resumen:resumenBackup(datos)};
       const cambiosConCopia = {...cambios,['backups/'+backupKey]:backup};
       const nuevaRonda = cambios['config/reset_token'];
+      if (nuevaRonda) {
+        cambiosConCopia['actividad/actual']=null;
+        cambiosConCopia['actividad/premios']=null;
+      }
       if (nuevaRonda) cambiosConCopia['config/sombra'] = nextMystery(datos.config || {},nuevaRonda);
       const anteriores = Object.keys(datos.backups || {}).sort().reverse();
       anteriores.slice(4).forEach(k => { cambiosConCopia['backups/'+k] = null; });
@@ -281,6 +287,7 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
   async function restaurarBackup(backupKey) {
     if (!isAdmin) return;
     const backup = backupsCache[backupKey];
+    if (backup && !(backup._meta?.version>=3) && !confirm('Esta copia es anterior al sistema de actividad. Restaurarla también revertirá los PA y las temporadas a la fecha de la copia. ¿Continuar?')) return;
     if (!backup) { alert("Backup no encontrado."); return; }
 
     const meta = backup._meta || {};
@@ -614,6 +621,10 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     listen(ref(db, "predicciones"), (snap) => {
       prediccionesActuales = snap.val() || {};
       renderPredicciones();
+    });
+    listen(ref(db,'actividad/personal'),snap=>{
+      premiosActividad=snap.val()||{};
+      renderPersonasList();
     });
     listen(ref(db, "stats_usuarios"), (snap) => {
       statsUsuarios = snap.val() || {};
@@ -979,7 +990,13 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
       badges.push({ cls: 'primer-voto', html: 'Primer voto' });
     }
     const stats = statsUsuarios[username] || {};
-    if ((stats.streak_actual || 0) >= 3) badges.push({ cls: 'racha', html: `Racha x${stats.streak_actual}` });
+    const pa=premiosActividad[username]||{};
+    if(count(pa.g))badges.push({cls:'voto-ganador',html:'Voto ganador ×'+count(pa.g)});
+    if(count(pa.doble))badges.push({cls:'doble-intuicion',html:'Doble intuición ×'+count(pa.doble)});
+    if(count(pa.rng))badges.push({cls:'bendito-rng',html:'BENDITO RNG! ×'+count(pa.rng)});
+    const triples=visionMedals(pa.s,stats);
+    if(triples)badges.push({cls:'triple-vision',html:'Triple visión ×'+triples});
+    if(count(pa.r))badges.push({cls:'rescatista',html:'Rescatista ×'+count(pa.r)});
     if ((stats.predicciones_acertadas || 0) > 0) badges.push({ cls: 'oraculo', html: `Oráculo x${stats.predicciones_acertadas}` });
     if (tienePin(username)) badges.push({ cls: 'pin', html: '🔐 PIN' });
     return badges;
@@ -1015,7 +1032,7 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
       const badges = calcularBadgesPersona(p.username);
       if (topRescatistas.includes(p.username)) {
         const r = (statsUsuarios[p.username] && statsUsuarios[p.username].rescates_emitidos) || 0;
-        if (r > 0) badges.push({ cls: 'rescatista', html: `Rescatista (${r})` });
+        if (r > 0) badges.push({ cls: 'support', html: `Más rescates (${Number(r)})` });
       }
       const badgesHTML = badges.map(b => `<span class="badge-mini ${b.cls}"${b.cls==='pin'?'':' data-medal="'+b.cls+'"'}>${b.html}</span>`).join('');
       return `
@@ -1053,6 +1070,18 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     counter.innerHTML = safeHTML(`<b>${nVotantes}</b> de ${totalMiembros} han votado · <b class="resc">${nRescatadores}</b> rescate${nRescatadores !== 1 ? 's' : ''}`);
   }
 
+  // Al corregir un voto no hace falta descargar todas las copias ni los PIN.
+  async function datosCorreccion() {
+    const read=async path=>(await get(ref(db,path))).val()||{};
+    const [config,votantes,stats_usuarios,actual,personal,premios]=await Promise.all([
+      read('config'),read('votantes'),read('stats_usuarios'),read('actividad/actual'),read('actividad/personal'),read('actividad/premios')
+    ]);
+    const book=bookKey(roundId(config));
+    const result=await read('actividad/historial/'+book);
+    const usuarios=Object.fromEntries(Object.keys(votantes).filter(k=>Object.hasOwn(usuariosCache,k)).map(k=>[k,true]));
+    return {config,votantes,stats_usuarios,usuarios,actividad:{actual,premios,personal,historial:{[book]:result}}};
+  }
+
   async function eliminarVotante(username) {
     if (!isAdmin) return;
     const v = votantesActuales[username];
@@ -1071,6 +1100,8 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
           const countPath = 'votos/'+name;
           changes[countPath] = Math.max(0,((await get(ref(db,countPath))).val() || 0)-1);
         }
+        const snapshot=await datosCorreccion();
+        removeChoice(snapshot,username,changes,false);
         return changes;
       });
       votosRevelados.delete(username);
@@ -1099,6 +1130,8 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
           const countPath = 'rescates/'+name;
           changes[countPath] = Math.max(0,((await get(ref(db,countPath))).val() || 0)-1);
         }
+        const snapshot=await datosCorreccion();
+        removeChoice(snapshot,username,changes,true);
         return changes;
       });
       rescatesRevelados.delete(username);
@@ -1263,7 +1296,13 @@ onValue(ref(db,'config/total_miembros'),()=>{},()=>{});
     if (!confirm("⚠️ Esto borrará TODOS los votos de rescate y permitirá a los rescatadores votar de nuevo.\n\n¿Continuar?")) return;
     if (!confirm("¿Estás seguro?")) return;
     try {
-      await roundWrite(db,async () => ({rescates:null,rescatadores:null}));
+      await roundWrite(db,async () => {
+        const data=(await get(ref(db))).val()||{};
+        const changes={rescates:null,rescatadores:null};
+        if(!data.config?.ganador_rescate&&!data.config?.ganador_final)
+          for(const id of Object.keys(data.rescatadores||{}))removeChoice(data,id,changes,true);
+        return changes;
+      });
       rescatesRevelados.clear();
       await agregarLog('rescate', 'reset', '🗑 Todos los votos de rescate fueron reseteados', {});
       alert("✅ Rescates reseteados.");

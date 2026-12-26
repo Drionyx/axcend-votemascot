@@ -1,9 +1,11 @@
-import {tr} from './language.js';
+import {stage,finishActivity,undoActivity,count,bestStreak} from './activity-data.js';
+import {tr,local} from './language.js';
+import {clanDay} from './shadow-round.js';
 import {ref, get, update, push, remove, onValue, onDisconnect, runTransaction, increment} from './vendor/firebase-database.js';
 
 export const roster = ['Akaoni Atsushi', 'Aldun', 'Baade', 'Baiel', 'Beernox', 'Byun Woogyu', 'Capt Locke', 'Choi Yuhee', 'Choi Yuhyun', 'Code B', 'Code K', 'Croc Nile', 'Dallawan', 'Damian', 'Fogue', 'Gandope', 'Guala', 'Hakui', 'Jeffery', 'Ju Chenhan', 'Kagekuni', 'Kantos', 'Khafka', 'Kumoyama', 'Kyrian', 'Leo von Narcis', 'Meng', 'Mikeroo', 'Model AZ', 'Muwatakha', 'Orem', 'Owlbert', 'Paddy', 'Paul the Bear', 'Racles', 'Shibahiko', 'Spunk', 'Sylas', 'Tayangsuyi', 'Thug Ed', 'Tyrantino', 'Ya Namhyun', 'Yan Jiming', 'Yorick', 'Yugo'];
-export const normalized = value => value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_').replace(/[^a-z0-9_-]/g,'');
-export const roundId = cfg => cfg.reset_token || 'inicial';
+import {normalized,roundId} from './round-keys.js';
+export {normalized,roundId};
 const val = async (db, path) => (await get(ref(db,path))).val();
 const inCd = (cd, time) => cd?.activo && cd.hasta > time;
 export const closed = (cfg,time) => cfg.ganador_final || cfg.ganador_rescate || (cfg.fin_votacion > 0 && cfg.fin_votacion <= time);
@@ -78,10 +80,10 @@ export function rollTie(names, random=Math.random) {
   return {rondas,ganador:candidates[0],empate:names,fecha:now(),totalRondas:rondas.length};
 }
 
-async function finish(db,cfg,nombre,metodo,votos,rescates,existing=false) {
+async function finish(db,cfg,nombre,metodo,votos,rescates,existing=false,extra={}) {
   const token = roundId(cfg);
   const date = now();
-  const changes = {'config/predicciones_resueltas_token':token};
+  const changes = {...extra,'config/predicciones_resueltas_token':token};
   if (!existing) {
     changes['config/'+(metodo === 'rescate' ? 'ganador_rescate' : 'ganador_final')] = nombre;
     changes['config/ganador_metodo'] = metodo;
@@ -92,45 +94,62 @@ async function finish(db,cfg,nombre,metodo,votos,rescates,existing=false) {
   const hist = 'historial/'+token+'_'+nombre;
   if (!(await val(db,hist))) changes[hist] = {ganador:nombre,metodo,fecha:date,votos:votos[nombre] || 0,votosFinales:votos,rescatesFinales:rescates,totalMiembros:cfg.total_miembros || 41,participantes:sum(votos)+sum(rescates)};
   const predictions = await val(db,'predicciones') || {};
+  // El rescate que alcanza el umbral puede traer una predicción en esta misma operación.
+  for(const [path,pred] of Object.entries(extra)){
+    if(path.startsWith('predicciones/'))predictions[path.split('/')[1]]=pred;
+  }
   for (const [user,p] of Object.entries(predictions)) {
     if (p.resetToken !== token || p.resuelta) continue;
     const stats = await val(db,'stats_usuarios/'+user) || {};
     const right = p.personaje === nombre;
-    const streak = right ? (stats.streak_actual || 0)+1 : 0;
-    changes['predicciones/'+user] = {...p,resuelta:true,acertada:right,rachaAntes:stats.streak_actual || 0,maxAntes:stats.streak_maximo || 0};
+    const streak = right ? count(stats.streak_actual)+1 : 0;
+    const previousBest=bestStreak(stats);
+    changes['predicciones/'+user] = {...p,resuelta:true,acertada:right,rachaAntes:count(stats.streak_actual),maxAntes:previousBest};
     changes['stats_usuarios/'+user+'/streak_actual'] = streak;
-    changes['stats_usuarios/'+user+'/streak_maximo'] = Math.max(streak,stats.streak_maximo || 0);
+    changes['stats_usuarios/'+user+'/streak_maximo'] = Math.max(streak,previousBest);
     if (right) changes['stats_usuarios/'+user+'/predicciones_acertadas'] = increment(1);
   }
+  if(!existing) await finishActivity(db,changes,token,nombre,metodo,date);
   return {...changes,...audit(db,metodo === 'rng' ? 'rng':'admin','resultado','Ganador por '+metodo+': '+nombre,{ganador:nombre,metodo,resetToken:token})};
 }
 
-export async function participate(db, kind, name, user, display, voterId, token) {
+export async function participate(db, kind, name, user, display, voterId, token, withOracle=false) {
   if (!roster.includes(name) || !user || !['voto','rescate','prediccion'].includes(kind)) throw Error(tr("Elección inválida."));
   await roundWrite(db,async () => {
     const [cfg,account,normal,rescue,cd] = await Promise.all(['config','usuarios/'+user,'votantes/'+user,'rescatadores/'+user,'cooldowns/'+name].map(p=>val(db,p)));
     if (!cfg || roundId(cfg) !== token || closed(cfg,now()) || cfg.mantenimiento) throw Error(tr("La ronda cambió o ya está cerrada."));
     if (!account?.pin_hash) throw Error(tr("Ingresá con tu nombre y PIN."));
     const record = {personaje:name,nombreOriginal:display,fecha:now(),voterId};
-    const log = audit(db,kind === 'prediccion' ? 'admin':kind,kind,display+' · '+kind+' · '+name,{username:user,personaje:name});
-    if (kind === 'prediccion') {
+    const logFor = action=>audit(db,action==='prediccion'?'admin':action,action,display+' · '+action+' · '+name,{username:user,personaje:name});
+    const changes={};
+    if (kind === 'prediccion'||withOracle) {
       const prev = await val(db,'predicciones/'+user);
+      if (prev?.resetToken===token&&kind!=='prediccion') throw Error(local(
+        'Ya tenés una predicción. Confirmá de nuevo solo tu voto.',
+        'You already have a prediction. Confirm your vote again on its own.',
+        '你已提交预测，请重新确认本次投票。'));
       if (prev?.resetToken === token) throw Error(tr("Ya registraste una predicción en esta ronda."));
-      return {...log,['predicciones/'+user]:{...record,resetToken:token},['stats_usuarios/'+user+'/predicciones_totales']:increment(1)};
+      Object.assign(changes,logFor('prediccion'));
+      changes['predicciones/'+user]={...record,resetToken:token};
+      changes['stats_usuarios/'+user+'/predicciones_totales']=increment(1);
+      if(kind==='prediccion')return stage(db,changes,user,account.nombreOriginal,token,['p'],cfg,clanDay(record.fecha));
     }
     if (normal || rescue) throw Error(tr("Ya usaste tu voto en esta ronda."));
     const saving = kind === 'rescate';
     if (Boolean(inCd(cd,now())) !== saving) throw Error(tr("El estado del campeón cambió. Revisá la sala de rescate."));
-    const changes = {...log,[(saving?'rescatadores/':'votantes/')+user]:record,[(saving?'rescates/':'votos/')+name]:increment(1)};
+    Object.assign(changes,logFor(kind));
+    changes[(saving?'rescatadores/':'votantes/')+user]=record;
+    changes[(saving?'rescates/':'votos/')+name]=increment(1);
     if (!saving && cfg.primer_votante?.resetToken !== token) {
       changes['config/primer_votante'] = {username:user,usernameOriginal:display,fecha:now(),resetToken:token};
       changes['stats_usuarios/'+user+'/primer_voto_ronda'] = increment(1);
     }
+    await stage(db,changes,user,account.nombreOriginal,token,['v',withOracle&&'p',changes['config/primer_votante']&&'f'],cfg,clanDay(record.fecha));
     if (saving) {
       changes['stats_usuarios/'+user+'/rescates_emitidos'] = increment(1);
       const rescates = await val(db,'rescates') || {};
       rescates[name] = (rescates[name] || 0)+1;
-      if (rescates[name] >= Math.ceil((cfg.total_miembros || 41)/2)) Object.assign(changes, await finish(db,cfg,name,'rescate',await val(db,'votos') || {},rescates));
+      if (rescates[name] >= Math.ceil((cfg.total_miembros || 41)/2)) return finish(db,cfg,name,'rescate',await val(db,'votos') || {},rescates,false,changes);
     }
     return changes;
   });
@@ -164,6 +183,7 @@ export function reopen(db) {
     const winner = cfg.ganador_rescate || cfg.ganador_final;
     const changes = {'config/fin_votacion':0,'config/ganador_rescate':'','config/ganador_final':'','config/ganador_metodo':'','config/rng_resultado':null,'config/rng_trigger_at':0,'config/predicciones_resueltas_token':null};
     if (winner) {
+      await undoActivity(db,changes,token);
       changes['historial/'+token+'_'+winner] = null;
       for (const [user,p] of Object.entries(await val(db,'predicciones') || {})) {
         if (p.resetToken !== token || !p.resuelta || !Object.hasOwn(p,'rachaAntes')) continue;

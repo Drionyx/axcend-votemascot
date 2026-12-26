@@ -68,8 +68,8 @@ h1{color:var(--accent);margin:0;font-size:clamp(24px,5.5vw,42px);letter-spacing:
 .badge-chip.sublider{background:rgba(154,160,181,.15);color:#c0c0d0;border-color:rgba(154,160,181,.5)}
 .badge-chip.rescatista{background:rgba(255,152,0,.15);color:#ff9800;border-color:rgba(255,152,0,.5)}
 .badge-chip.oraculo{background:rgba(168,85,247,.15);color:#a855f7;border-color:rgba(168,85,247,.5)}
-.badge-chip.aciertos{background:rgba(6,182,212,.15);color:#06b6d4;border-color:rgba(6,182,212,.5)}
-.badge-chip.racha{background:rgba(76,175,80,.15);color:#4CAF50;border-color:rgba(76,175,80,.5)}
+.badge-chip.triple-vision{background:#ba89ff21;color:#d3abff;border-color:#c692ff85}
+.badge-chip.voto-ganador{background:#18bcab20;color:#5fe7d2;border-color:#12c6a777}
 .badge-chip.primer-voto{background:rgba(245,197,66,.12);color:#f5c542;border-color:rgba(245,197,66,.4)}
 
 /* Los dos desafíos comparten la franja entre la portada y los campeones. */

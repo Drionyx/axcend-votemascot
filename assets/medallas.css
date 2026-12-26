@@ -1,9 +1,12 @@
 /* Una misma ilustración para el perfil, el panel y los avisos del logro. */
 [data-medal="primer-voto"] { --medal-art:url(medallas/primer-voto.webp); }
-[data-medal="racha"] { --medal-art:url(medallas/racha.webp); }
+[data-medal="voto-ganador"] { --medal-art:url(medallas/voto-ganador.webp); }
+[data-medal="doble-intuicion"] { --medal-art:url(medallas/doble-intuicion.webp); }
+[data-medal="bendito-rng"] { --medal-art:url(medallas/bendito-rng.webp); }
 [data-medal="oraculo"] { --medal-art:url(medallas/oraculo.webp); }
-[data-medal="aciertos"] { --medal-art:url(medallas/aciertos.webp); }
+[data-medal="triple-vision"] { --medal-art:url(medallas/triple-vision.webp); }
 [data-medal="rescatista"] { --medal-art:url(medallas/rescatista.webp); }
+[data-medal="support"] { --medal-art:url(medallas/support.webp); }
 [data-medal="cumlicker"] { --medal-art:url(medallas/cumlicker.webp); }
 [data-medal="lider"] { --medal-art:url(medallas/lider.webp); }
 [data-medal="sublider"] { --medal-art:url(medallas/sublider.webp); }

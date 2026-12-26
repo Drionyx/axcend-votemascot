@@ -238,6 +238,53 @@ html[lang="zh-Hans"] .pred-item.en-cd .pred-name::after {content:" (冷却中)";
 html[lang="zh-Hans"] .cd-panel h2 {font-size:26px;}
 html[lang="zh-Hans"] :is(.shadow-heading p,.teaser-copy small,.oracle-copy small,.round-clock small) {letter-spacing:.03em;}
 .arena-page :is(.modal-text,.lm-desc,.shadow-voice,.up-name,.award-details,.theme-panorama) {overflow-wrap:anywhere;}
+
+/* Una elección por ronda. El Oráculo se confirma con el mismo botón. */
+#modalConfirm{padding:12px}
+#modalConfirm .modal-content{
+  --tone:var(--accent);max-width:408px;max-height:calc(100dvh - 24px);
+  background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--tone) 10%,transparent),transparent 54%),var(--card);
+  padding:clamp(16px,3.4vw,24px);overscroll-behavior:contain;box-shadow:0 18px 90px #0005
+}
+#modalConfirm .cd-modal{--tone:var(--rescue);border:1px solid var(--rescue)}
+.vote-heading{color:var(--tone);display:flex;justify-content:center;align-items:center;gap:10px;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700}
+.vote-heading::before,.vote-heading::after{content:"";width:22px;border-top:1px solid;opacity:.75}
+#modalConfirm .modal-img-wrap{width:clamp(100px,22dvh,166px);max-width:55%;margin:16px auto 12px;box-shadow:0 5px 15px #0003}
+#modalConfirm #modalName{color:var(--text);font:800 32px/1.1 var(--display);margin:0 0 6px;overflow-wrap:anywhere}
+#modalConfirm .modal-text{margin:0 auto 17px;max-width:310px;text-wrap:balance;line-height:1.4;font-size:15px}
+.vote-oracle{display:grid;grid-template-columns:40px 1fr auto;gap:12px;text-align:left;align-items:center;
+  background:var(--bg);padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.vote-oracle strong,.vote-oracle small{display:block;overflow-wrap:anywhere}
+.vote-oracle strong{color:var(--text);font-weight:700;font-size:15px;line-height:1.22}
+.vote-oracle small{color:var(--sub);font-size:13px;line-height:1.32;margin-top:4px;text-wrap:balance}
+.vote-oracle img{object-fit:contain;width:100%;height:auto}
+.vote-oracle input{appearance:none;width:23px;height:23px;margin:0;cursor:pointer;display:grid;place-items:center;
+  border-radius:6px;background:var(--card);border:2px solid var(--sub)}
+.vote-oracle input:checked{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+.vote-oracle input:checked::before{content:"";height:10px;width:5px;transform:translateY(-1px) rotate(45deg);border:solid currentColor;border-width:0 2.5px 2.5px 0}
+.vote-oracle:has(:checked),.vote-oracle:has(:enabled):hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.vote-oracle:has(:checked) strong{color:var(--accent)}
+.vote-oracle:has(:disabled){cursor:default;grid-template-columns:40px 1fr}
+.vote-oracle:has(:disabled) input{display:none}
+#modalConfirm .modal-buttons{margin-top:15px;display:grid;grid-template-columns:1fr 1.55fr}
+#modalConfirm .modal-btn{min-height:44px;padding:10px 6px;border-radius:8px;font-size:15px}
+#modalConfirm .modal-btn-confirm{background:var(--signal);color:var(--on-signal)}
+#modalConfirm .modal-btn-cd{background:#ffb764;color:#351d0c}
+@media(max-width:380px),(max-height:640px){
+ #modalConfirm .modal-content{padding:14px}
+ .vote-oracle{gap:8px;padding:10px;grid-template-columns:32px 1fr auto}
+ #modalConfirm .modal-text{font-size:14px;margin-bottom:12px}
+ #modalConfirm .modal-btn{font-size:14px}
+ #modalConfirm #modalName{font-size:27px}
+ #modalConfirm .modal-img-wrap{margin:11px auto;width:clamp(75px,19dvh,130px)}
+}
+@media(max-height:480px) and (min-width:530px){
+ #modalConfirm .modal-content{max-width:590px;display:grid;grid-template-columns:minmax(88px,28%) minmax(0,1fr);column-gap:16px;align-items:center}
+ #modalConfirm .modal-img-wrap{grid-column:1;grid-row:1/6;width:100%;max-width:100%;margin:0}
+ #modalConfirm #modalName{margin:5px 0;font-size:24px}
+ #modalConfirm .modal-buttons{margin-top:10px}
+}
+@media(forced-colors:active){.vote-oracle input{appearance:auto}}
 .arena-page .shadow-ribbon {white-space:normal;text-align:center;line-height:1.2;}
 @media (max-width:900px) {
   .arena-page .hero-landscape {mask-image:linear-gradient(90deg,#0004,#0005 77%,#0009);}

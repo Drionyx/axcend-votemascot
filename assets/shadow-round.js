@@ -4,7 +4,7 @@ import {bonusLicks,dailyReserve} from './shadow-wallet.js';
 import {openingPasses,pigmentOf} from './shadow-stages.js';
 import {certificateBook, creditRound} from './shadow-achievement.js';
 import {clues} from './shadow-clues.js';
-import {roundId, normalized} from './round.js';
+import {roundId, normalized} from './round-keys.js';
 
 export const names = Object.keys(clues).sort();
 // Las rondas anteriores conservan su respuesta y sus sospechosos originales.

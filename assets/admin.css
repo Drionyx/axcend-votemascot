@@ -97,8 +97,10 @@ input:focus{border-color:var(--accent)}
 .badge-mini.lider{background:linear-gradient(135deg,rgba(245,197,66,.25),rgba(255,152,0,.15));color:var(--accent);border:1px solid rgba(245,197,66,.5)}
 .badge-mini.sublider{background:rgba(154,160,181,.15);color:#c0c0d0;border:1px solid rgba(154,160,181,.5)}
 .badge-mini.rescatista{background:rgba(255,152,0,.15);color:#ff9800;border:1px solid rgba(255,152,0,.5)}
+.badge-mini.support{background:linear-gradient(115deg,#13cbb526,#f4c05d14);border:1px solid #56dcc880}
 .badge-mini.oraculo{background:rgba(168,85,247,.15);color:#a855f7;border:1px solid rgba(168,85,247,.5)}
-.badge-mini.racha{background:rgba(76,175,80,.15);color:#4CAF50;border:1px solid rgba(76,175,80,.5)}
+.badge-mini.triple-vision{background:#ba89ff21;color:#d3abff;border:1px solid #c692ff85}
+.badge-mini.voto-ganador{background:#18bcab20;color:#5fe7d2;border:1px solid #12c6a777}
 .badge-mini.primer-voto{background:rgba(245,197,66,.12);color:#f5c542;border:1px solid rgba(245,197,66,.4)}
 .badge-mini.pin{background:rgba(6,182,212,.15);color:#06b6d4;border:1px solid rgba(6,182,212,.5)}
 
